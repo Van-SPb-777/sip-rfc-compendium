@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc4733.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -746,6 +783,20 @@ Category: Standards Track                                         Nortel</div></
    1852 Lorraine Ave
    Ottawa, Ontario  K1H 6Z8
    Canada</div></div></div><div id="b384" class="row"><div class="col"><div class="txt en defitem">EMail: taylor@nortel.com Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: taylor@nortel.com Полное заявление об авторских правах</div></div></div><div id="b385" class="row"><div class="col"><div class="txt en">Copyright (C) The IETF Trust (2006).</div></div><div class="col"><div class="txt ru">Copyright (C) The IETF Trust (2006).</div></div></div><div id="b386" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">Настоящий документ подпадает под права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением изложенного в нём, авторы сохраняют все свои права.</div></div></div><div id="b387" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY, THE IETF TRUST, AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Настоящий документ и содержащаяся в нём информация предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРУЮ ОН ИЛИ ОНА ПРЕДСТАВЛЯЕТ ИЛИ КОТОРАЯ ЕГО ИЛИ ЕЁ СПОНСИРУЕТ (ЕСЛИ ТАКОВАЯ ИМЕЕТСЯ), INTERNET SOCIETY, IETF TRUST И INTERNET ENGINEERING TASK FORCE ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, ПОМИМО ПРОЧЕГО, ЛЮБУЮ ГАРАНТИЮ ТОГО, ЧТО ИСПОЛЬЗОВАНИЕ ИНФОРМАЦИИ, СОДЕРЖАЩЕЙСЯ В НАСТОЯЩЕМ ДОКУМЕНТЕ, НЕ НАРУШИТ КАКИХ-ЛИБО ПРАВ, А ТАКЖЕ ЛЮБЫЕ ПОДРАЗУМЕВАЕМЫЕ ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ.</div></div></div><div id="b388" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b389" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции в отношении действительности или объёма любых прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, либо степени, в которой какая-либо лицензия на такие права может быть или не быть доступна; она также не заявляет, что предпринимала какие-либо независимые усилия для выявления таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b390" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий прав интеллектуальной собственности (IPR), сделанных Секретариату IETF, и любые заверения о том, что лицензии будут предоставлены, либо результат попытки получить общую лицензию или разрешение на использование таких исключительных прав разработчиками или пользователями настоящей спецификации можно получить в онлайн-репозитории IPR IETF по адресу http://www.ietf.org/ipr.</div></div></div><div id="b391" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf-ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону довести до её сведения любые авторские права, патенты или заявки на патенты, а также иные исключительные права, которые могут охватывать технологию, необходимую для реализации настоящего стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div><div id="b392" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Благодарность</div></div></div><div id="b393" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is currently provided by the Internet Society.</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC в настоящее время обеспечивается Internet Society.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc4733.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=4733;window.ORIG_TXT="txt/rfc4733.txt";window.BLOCK_LINES=[[0,6],[1,13],[3,17],[5,25],[7,29],[8,33],[9,41],[12,178],[13,182],[14,184],[15,186],[16,188],[17,190],[18,192],[19,194],[20,196],[22,200],[23,213],[24,235],[25,237],[26,240],[27,245],[28,253],[29,262],[30,270],[31,290],[32,302],[33,310],[34,316],[35,324],[36,326],[37,353],[38,361],[39,367],[40,379],[41,398],[43,402],[44,410],[45,417],[47,421],[49,430],[51,437],[52,439],[53,445],[55,456],[57,463],[59,470],[61,475],[63,485],[64,494],[65,514],[66,517],[67,519],[68,523],[69,533],[70,538],[71,540],[72,546],[73,550],[74,552],[75,572],[76,576],[77,579],[79,583],[80,587],[81,589],[82,591],[83,598],[84,601],[85,609],[86,627],[87,635],[88,643],[89,652],[90,661],[91,663],[92,665],[93,685],[94,691],[95,698],[96,705],[97,712],[98,719],[99,734],[100,736],[101,748],[102,750],[103,758],[104,761],[105,764],[106,772],[107,774],[108,779],[109,800],[110,804],[111,811],[112,813],[113,819],[114,822],[115,828],[116,846],[117,848],[118,853],[119,855],[120,857],[121,862],[122,864],[123,876],[124,885],[125,911],[126,914],[127,916],[128,920],[129,923],[130,925],[131,934],[132,938],[133,943],[134,962],[135,969],[136,973],[137,978],[138,985],[139,987],[140,997],[141,1014],[142,1016],[143,1025],[144,1027],[146,1039],[147,1043],[148,1045],[149,1070],[150,1072],[151,1075],[152,1079],[153,1083],[154,1086],[155,1088],[156,1090],[157,1093],[158,1095],[159,1100],[161,1105],[162,1110],[163,1129],[164,1131],[165,1135],[166,1147],[167,1156],[168,1164],[169,1170],[170,1186],[171,1192],[172,1194],[173,1207],[174,1217],[175,1227],[176,1238],[177,1247],[178,1255],[179,1265],[180,1268],[181,1275],[182,1277],[184,1281],[185,1296],[186,1305],[187,1310],[188,1312],[189,1316],[190,1319],[191,1326],[192,1334],[193,1355],[195,1365],[196,1370],[197,1381],[198,1383],[199,1406],[201,1410],[202,1416],[203,1423],[204,1429],[205,1436],[206,1440],[207,1443],[208,1462],[209,1464],[210,1471],[211,1493],[212,1495],[214,1499],[216,1505],[218,1520],[219,1527],[220,1531],[221,1533],[222,1550],[223,1552],[224,1559],[225,1564],[226,1574],[227,1579],[228,1586],[229,1590],[230,1599],[231,1603],[232,1605],[234,1611],[235,1614],[236,1616],[237,1638],[238,1642],[239,1651],[240,1653],[241,1660],[242,1662],[244,1688],[245,1696],[246,1701],[247,1785],[248,1798],[249,1804],[250,1845],[251,1854],[252,1862],[253,1872],[254,1880],[255,1885],[256,1928],[257,1931],[258,1957],[259,1966],[260,1969],[261,1980],[262,2022],[263,2037],[264,2048],[265,2058],[266,2078],[267,2080],[268,2087],[269,2092],[270,2096],[271,2099],[272,2102],[274,2109],[275,2114],[276,2119],[277,2122],[278,2134],[279,2137],[280,2149],[281,2156],[282,2161],[283,2166],[284,2169],[286,2172],[287,2174],[288,2175],[289,2190],[290,2213],[291,2215],[292,2217],[294,2221],[295,2223],[297,2227],[298,2250],[299,2255],[300,2259],[301,2261],[302,2263],[303,2265],[307,2272],[308,2274],[310,2281],[311,2285],[312,2287],[313,2302],[314,2304],[317,2310],[319,2314],[320,2318],[321,2323],[322,2327],[323,2329],[324,2331],[325,2333],[329,2341],[330,2343],[332,2362],[333,2364],[335,2371],[336,2376],[338,2390],[339,2392],[340,2395],[341,2399],[342,2403],[343,2414],[344,2418],[345,2421],[346,2425],[347,2428],[348,2431],[349,2435],[350,2439],[351,2441],[352,2444],[353,2447],[354,2450],[355,2453],[356,2456],[357,2470],[358,2474],[359,2478],[360,2482],[361,2486],[362,2490],[363,2494],[364,2498],[365,2502],[366,2506],[367,2510],[368,2511],[369,2512],[370,2526],[371,2528],[372,2536],[373,2546],[374,2556],[375,2563],[376,2588],[377,2594],[378,2608],[379,2629],[381,2640],[382,2648],[383,2651],[384,2657],[385,2696],[386,2698],[387,2702],[389,2713],[390,2722],[391,2729],[393,2737]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -756,6 +807,450 @@ Category: Standards Track                                         Nortel</div></
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

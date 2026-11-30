@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc3313.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -281,6 +318,20 @@ Category: Informational                                     January 2003</div></
     |---(19)200 (PRACK) -----------------------&gt;|
     |           |               |               |--(20)200 (PRACK)--&gt;
     |           |               |               |</div></div></div><div id="b70" class="row"><div class="col"><div class="txt en">              Figure 3 - Media Authorization with RSVP (UAS)</div></div><div class="col"><div class="txt ru">Рисунок 3 – Авторизация носителя с помощью RSVP (UAS)</div></div></div><div id="b71" class="row"><div class="col"><div class="txt en">PDP-t stores the authorized media description in its local store, generates an authorization token that points to this description, and returns the authorization token to DP. The token is placed in the (4)INVITE message and forwarded to the UAS. Assuming that the call is not forwarded, the UAS sends a (5)18x response to the initial INVITE message, which is forwarded back to UAC. At the same time, the UAS sends a (7)RSVP-PATH message which includes the previously stored P-Media-Authorization-Token as a Policy-Element.</div></div><div class="col"><div class="txt ru">PDP-t сохраняет авторизованное описание носителя в своем локальном хранилище, генерирует токен авторизации, указывающий на это описание, и возвращает токен авторизации в DP. Токен помещается в сообщение (4)INVITE и пересылается на БПЛА. Предполагая, что вызов не переадресован, UAS отправляет ответ (5)18x на исходное сообщение INVITE, которое пересылается обратно в UAC. В то же время БПЛА отправляет сообщение (7)RSVP-PATH, которое включает ранее сохраненное P-Media-Authorization-Token в качестве Policy-Element.</div></div></div><div id="b72" class="row"><div class="col"><div class="txt en">ER-t, upon receiving the (7)RSVP-PATH message checks the authorization through a PDP-t COPS message exchange. PDP-t checks the authorization using the stored authorized media description that was linked to the authorization token it returned to DP. If authorization is successful, PDP-t returns an &quot;install&quot; Decision, (9)DEC.</div></div><div class="col"><div class="txt ru">ER-t после получения сообщения (7)RSVP-PATH проверяет авторизацию посредством обмена сообщениями PDP-t COPS. PDP-t проверяет авторизацию, используя сохраненное авторизованное описание носителя, которое было связано с токеном авторизации, который он вернул в DP. Если авторизация прошла успешно, PDP-t возвращает «install» Решение, (9)DEC.</div></div></div><div id="b73" class="row"><div class="col"><div class="txt en">ER-t checks the admissibility for the request, and if admission succeeds, it forwards the (10)RSVP-PATH message.</div></div><div class="col"><div class="txt ru">ER-t проверяет допустимость запроса и, если прием успешен, пересылает сообщение (10)RSVP-PATH.</div></div></div><div id="b74" class="row"><div class="col"><div class="txt en">Once the UAS receives the (11)RSVP-PATH message, it sends the (12)RSVP-RESV message to reserve the network resources.</div></div><div class="col"><div class="txt ru">Как только БПЛА получает сообщение (11)RSVP-PATH он отправляет сообщение (12)RSVP-RESV для резервирования сетевых ресурсов.</div></div></div><div id="b75" class="row"><div class="col"><div class="txt en">ER-t, upon reception of the (12)RSVP-RESV message, checks the authorization through a PDP-t COPS message exchange. PDP-t checks the authorization using the stored authorized media description that was linked to the authorization token that it returned to DP. If authorization is successful, PDP-t returns an &quot;install&quot; Decision, (14)DEC.</div></div><div class="col"><div class="txt ru">ER-t после получения сообщения (12)RSVP-RESV проверяет авторизацию посредством обмена сообщениями PDP-t COPS. PDP-t проверяет авторизацию, используя сохраненное авторизованное описание носителя, которое было связано с токеном авторизации, который он вернул в DP. Если авторизация прошла успешно, PDP-t возвращает «install» Решение, (14)DEC.</div></div></div><div id="b76" class="row"><div class="col"><div class="txt en">ER-t checks the admissibility for the request and if admission succeeds, it forwards the (15)RSVP-RESV message.</div></div><div class="col"><div class="txt ru">ER-t проверяет допустимость запроса и, если прием успешен, пересылает сообщение (15)RSVP-RESV.</div></div></div><div id="b77" class="row"><div class="col"><div class="txt en">Upon receiving the (16)RSVP-RESV message, network resources have been reserved in both directions.</div></div><div class="col"><div class="txt ru">После получения сообщения (16)RSVP-RESV сетевые ресурсы были зарезервированы в обоих направлениях.</div></div></div><div id="b78" class="row"><div class="col"><div class="txt en">For completeness, we show the (17)PRACK message for the (5) 18x response and the resulting (19) 200 response acknowledging the PRACK.</div></div><div class="col"><div class="txt ru">Для полноты мы показываем сообщение (17)PRACK для ответа (5) 18x и результирующий ответ (19) 200, подтверждающий PRACK.</div></div></div><div id="b79" class="row head"><div class="col"><div class="txt en">7. Advantages of the Proposed Approach</div></div><div class="col"><div class="txt ru">7. Преимущества предлагаемого подхода.</div></div></div><div id="b80" class="row"><div class="col"><div class="txt en">The use of media authorization makes it possible to control the usage of network resources. In turn, this makes IP Telephony more robust against denial of service attacks and various kinds of service frauds. By using the authorization capability, the number of flows, and the amount of network resources reserved can be controlled, thereby making the IP Telephony system dependable in the presence of scarce resources.</div></div><div class="col"><div class="txt ru">Использование медиа-авторизации позволяет контролировать использование сетевых ресурсов. В свою очередь, это делает IP-телефонию более устойчивой к атакам типа «отказ в обслуживании» и различным видам мошенничества с услугами. Используя возможность авторизации, можно контролировать количество потоков и объем зарезервированных сетевых ресурсов, тем самым делая систему IP-телефонии надежной при наличии ограниченных ресурсов.</div></div></div><div id="b81" class="row head"><div class="col"><div class="txt en">8. Security Considerations</div></div><div class="col"><div class="txt ru">8. Вопросы безопасности</div></div></div><div id="b82" class="row"><div class="col"><div class="txt en">In order to control access to QoS, a QoS enabled proxy should authenticate the UA before providing it with a media authorization token. Both the method and policy associated with such authentication are outside the scope of this document, however it could, for example, be done by using standard SIP authentication mechanisms, as described in [3].</div></div><div class="col"><div class="txt ru">Чтобы контролировать доступ к QoS, прокси с поддержкой QoS должен аутентифицировать UA перед предоставлением ему токена авторизации мультимедиа. И метод, и политика, связанные с такой аутентификацией, выходят за рамки этого документа, однако это можно сделать, например, с использованием стандартных механизмов аутентификации SIP, как описано в [3].</div></div></div><div id="b83" class="row"><div class="col"><div class="txt en">Media authorization tokens sent in the P-Media-Authorization header from a QoS enabled proxy to a UA MUST be protected from eavesdropping and tampering. This can, for example, be done through a mechanism such as IPSec or TLS. However, this will only provide hop-by-hop security. If there is one or more intermediaries (e.g., proxies), between the UA and the QoS enabled proxy, these intermediaries will have access to the P-Media-Authorization header field value, thereby compromising confidentiality and integrity. This will enable both theft-of-service and denial-of-service attacks against the UA. Consequently, the P-Media-Authorization header field MUST NOT be available to any untrusted intermediary in the clear or without integrity protection. There is currently no mechanism defined in SIP that would satisfy these requirements. Until such a mechanism exists, proxies MUST NOT send P-Media-Authorization headers through untrusted intermediaries, which might reveal or modify the contents of this header. (Note that S/MIME-based encryption in SIP is not available to proxy servers, as proxies are not allowed to add message bodies.)</div></div><div class="col"><div class="txt ru">Токены авторизации мультимедиа, отправляемые в заголовке P-Media-Authorization от прокси с поддержкой QoS к UA, ДОЛЖНЫ быть защищены от подслушивания и подделки. Это можно, например, сделать с помощью такого механизма, как IPSec или TLS. Однако это обеспечит только поэтапную безопасность. Если существует один или несколько посредников (например, прокси) между UA и прокси с включенным QoS, эти посредники будут иметь доступ к значению поля заголовка P-Media-Authorization, тем самым ставя под угрозу конфиденциальность и целостность. Это позволит проводить как кражу обслуживания, так и атаки типа «отказ в обслуживании» против UA. Следовательно, поле заголовка P-Media-Authorization НЕ ДОЛЖНО быть доступно какому-либо недоверенному посреднику в открытом виде или без защиты целостности. В настоящее время в SIP не определен механизм, удовлетворяющий этим требованиям. Пока такой механизм не существует, прокси НЕ ДОЛЖНЫ отправлять заголовки P-Media-Authorization через ненадежных посредников, которые могут раскрыть или изменить содержимое этого заголовка. (Обратите внимание, что шифрование S/MIME-based в SIP недоступно для прокси, поскольку прокси не разрешено добавлять тела сообщений.)</div></div></div><div id="b84" class="row"><div class="col"><div class="txt en">QoS enabled proxies may need to inspect message bodies describing media streams (e.g., SDP). Consequently, such message bodies should not be encrypted. In turn, this will prevent end-to-end confidentiality of the said message bodies, which lowers the overall security possible.</div></div><div class="col"><div class="txt ru">Прокси с поддержкой QoS может потребоваться проверка тел сообщений, описывающих медиапотоки (например, SDP). Следовательно, такие тела сообщений не должны шифроваться. В свою очередь, это предотвратит сквозную конфиденциальность упомянутых тел сообщений, что снижает возможную общую безопасность.</div></div></div><div id="b85" class="row head"><div class="col"><div class="txt en">9. IANA Considerations</div></div><div class="col"><div class="txt ru">9. Вопросы IANA</div></div></div><div id="b86" class="row"><div class="col"><div class="txt en">This document defines a new private SIP header for media authorization, &quot;P-Media-Authorization&quot;. This header has been registered by the IANA in the SIP header registry, using the RFC number of this document as its reference.</div></div><div class="col"><div class="txt ru">Этот документ определяет новый частный SIP-заголовок для авторизации мультимедиа, «P-Media-Authorization». Этот заголовок был зарегистрирован IANA в реестре заголовков SIP с использованием номера RFC этого документа в качестве ссылки.</div></div></div><div id="b87" class="row head"><div class="col"><div class="txt en">10. Notice Regarding Intellectual Property Rights</div></div><div class="col"><div class="txt ru">10. Уведомление о правах интеллектуальной собственности</div></div></div><div id="b88" class="row"><div class="col"><div class="txt en">The IETF has been notified of intellectual property rights claimed in regard to some or all of the specification contained in this document. For more information consult the online list of claimed rights.</div></div><div class="col"><div class="txt ru">IETF была уведомлена об интеллектуальных правах, заявленных в отношении некоторой или всей спецификации, содержащейся в настоящем документе. Для получения дополнительной информации обратитесь к онлайн-списку заявленных прав.</div></div></div><div id="b89" class="row head"><div class="col"><div class="txt en">11. Normative References</div></div><div class="col"><div class="txt ru">11. Нормативные ссылки</div></div></div><div id="b90" class="row"><div class="col"><div class="txt en">[1] Bradner, S., &quot;The Internet Standards Process -- Revision 3&quot;, BCP</div></div><div class="col"><div class="txt ru">[1] Bradner, S., «The Internet Standards Process -- Revision 3», BCP</div></div></div><div id="b91" class="row"><div class="col"><div class="pre">        9, RFC 2026, October 1996.</div></div><div class="col"><div class="pre">        9, RFC 2026, October 1996.</div></div></div><div id="b92" class="row"><div class="col"><div class="txt en">[2] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[2] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b93" class="row"><div class="col"><div class="txt en">[3] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M. and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[3] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M. and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b94" class="row"><div class="col"><div class="txt en">[4] Crocker, D. and P. Overell, &quot;Augmented BNF for Syntax Specifications: ABNF&quot;, RFC 2234, November 1997.</div></div><div class="col"><div class="txt ru">[4] Crocker, D. and P. Overell, «Augmented BNF for Syntax Specifications: ABNF», RFC 2234, ноябрь 1997.</div></div></div><div id="b95" class="row"><div class="col"><div class="txt en">[5] Herzog, S., &quot;RSVP Extensions for Policy Control&quot;, RFC 2750, January 2000.</div></div><div class="col"><div class="txt ru">[5] Herzog, S., «RSVP Extensions for Policy Control», RFC 2750, январь 2000.</div></div></div><div id="b96" class="row head"><div class="col"><div class="txt en">12. Informative References</div></div><div class="col"><div class="txt ru">12. Информативные ссылки</div></div></div><div id="b97" class="row"><div class="col"><div class="txt en">[6] Yavatkar, R., Pendarakis, D. and R. Guerin, &quot;A Framework for Policy-based Admission Control&quot;, RFC 2753, January 2000.</div></div><div class="col"><div class="txt ru">[6] Yavatkar, R., Pendarakis, D. and R. Guerin, «A Framework for Policy-based Admission Control», RFC 2753, январь 2000.</div></div></div><div id="b98" class="row"><div class="col"><div class="txt en">[7] Braden, R., Zhang, L., Berson, S., Herzog, S. and S. Jamin, &quot;Resource Reservation Protocol (RSVP) -- Version 1 Functional Specification&quot;, RFC 2205, September 1997.</div></div><div class="col"><div class="txt ru">[7] Braden, R., Zhang, L., Berson, S., Herzog, S. and S. Jamin, «Resource Reservation Protocol (RSVP) -- Version 1 Functional Specification», RFC 2205, сентябрь 1997.</div></div></div><div id="b99" class="row"><div class="col"><div class="txt en">[8] Handley, M. and V. Jacobson, &quot;SDP: Session Description Protocol&quot;, RFC 2327, April 1998.</div></div><div class="col"><div class="txt ru">[8] Handley, M. and V. Jacobson, «SDP: Session Description Protocol», RFC 2327, апрель 1998.</div></div></div><div id="b100" class="row"><div class="col"><div class="txt en">[9] Rosenberg, J. and H. Schulzrinne, &quot;Reliability of Provisional Responses in Session Initiation Protocol (SIP)&quot;, RFC 3262, June 2002.</div></div><div class="col"><div class="txt ru">[9] Rosenberg, J. and H. Schulzrinne, «Reliability of Provisional Responses in Session Initiation Protocol (SIP)», RFC 3262, июнь 2002.</div></div></div><div id="b101" class="row"><div class="col"><div class="txt en">[10] Roach, A. B., &quot;Session Initiation Protocol (SIP)-Specific Event Notification&quot;, RFC 3265, June 2002.</div></div><div class="col"><div class="txt ru">[10] Roach, A. B., «Session Initiation Protocol (SIP)-Specific Event Notification», RFC 3265, июнь 2002.</div></div></div><div id="b102" class="row"><div class="col"><div class="txt en">[11] Donovan, S., &quot;The SIP INFO Method&quot;, RFC 2976, October 2000.</div></div><div class="col"><div class="txt ru">[11] Donovan, S., «The SIP INFO Method», RFC 2976, октябрь 2000.</div></div></div><div id="b103" class="row"><div class="col"><div class="txt en">[12] Rosenberg, J., &quot;The Session Initiation Protocol (SIP) UPDATE Method&quot;, RFC 3311, September 2002.</div></div><div class="col"><div class="txt ru">[12] Rosenberg, J., «The Session Initiation Protocol (SIP) UPDATE Method», RFC 3311, сентябрь 2002.</div></div></div><div id="b104" class="row head"><div class="col"><div class="txt en">13. Contributors</div></div><div class="col"><div class="txt ru">13. Участники</div></div></div><div id="b105" class="row"><div class="col"><div class="txt en">The following people contributed significantly and were co-authors on earlier versions of this document:</div></div><div class="col"><div class="txt ru">Следующие люди внесли значительный вклад и были соавторами более ранних версий этого документа:</div></div></div><div id="b106" class="row"><div class="col"><div class="txt en">Bill Marshall (AT&amp;T), K. K. Ramakrishnan (AT&amp;T), Ed Miller (Terayon), Glenn Russell (CableLabs), Burcak Beser (Juniper Networks), Mike Mannette (3Com), Kurt Steinbrenner (3Com), Dave Oran (Cisco), Flemming Andreasen (Cisco), John Pickens (Com21), Poornima Lalwaney (Nokia), Jon Fellows (Copper Mountain Networks), Doc Evans (Arris), and Keith Kelly (NetSpeak).</div></div><div class="col"><div class="txt ru">Билл Маршалл (AT&amp;T), К.К. Рамакришнан (AT&amp;T), Эд Миллер (Terayon), Гленн Рассел (CableLabs), Бурчак Бесер (Juniper Networks), Майк Маннетт (3Com), Курт Стейнбреннер (3Com), Дэйв Оран (Cisco), Флемминг Андреасен (Cisco), Джон Пикенс (Com21), Пурнима Лалвани (Nokia), Джон Товарищи (Copper Mountain Networks), Док Эванс (Аррис) и Кейт Келли (NetSpeak).</div></div></div><div id="b107" class="row head"><div class="col"><div class="txt en">14. Acknowledgments</div></div><div class="col"><div class="txt ru">14. Благодарности</div></div></div><div id="b108" class="row"><div class="col"><div class="txt en">The Distributed Call Signaling work in the PacketCable project is the work of a large number of people, representing many different companies. The contributors would like to recognize and thank the following for their assistance: John Wheeler, Motorola; David Boardman, Daniel Paul, Arris Interactive; Bill Blum, Jay Strater, Jeff Ollis, Clive Holborow, Motorola; Doug Newlin, Guido Schuster, Ikhlaq Sidhu, 3Com; Jiri Matousek, Bay Networks; Farzi Khazai, Nortel; John Chapman, Bill Guckel, Michael Ramalho, Cisco; Chuck Kalmanek, Doug Nortz, John Lawser, James Cheng, Tung-Hai Hsiao, Partho Mishra, AT&amp;T; Telcordia Technologies; and Lucent Cable Communications. Dean Willis and Rohan Mahy provided valuable feedback as well.</div></div><div class="col"><div class="txt ru">Работа по распределенной сигнализации вызовов в проекте PacketCable — это работа большого количества людей, представляющих множество разных компаний. Авторы хотели бы выразить признательность и поблагодарить за помощь следующих лиц: Джона Уиллера, Motorola; Дэвид Бордман, Дэниел Пол, Arris Interactive; Билл Блюм, Джей Стрейтер, Джефф Оллис, Клайв Холбороу, Моторола; Дуг Ньюлин, Гвидо Шустер, Ихлак Сидху, 3Com; Иржи Матоусек, Bay Networks; Фарзи Хазай, Nortel; Джон Чепмен, Билл Гакел, Майкл Рамальо, Cisco; Чак Калманек, Дуг Нортц, Джон Лоузер, Джеймс Ченг, Tung-Hai Сяо, Парто Мишра, AT&amp;T; Телкордия Технологии; и Lucent Cable Communications. Дин Уиллис и Рохан Мэхи также предоставили ценные отзывы.</div></div></div><div id="b109" class="row head"><div class="col"><div class="txt en">15. Editor&#x27;s Address</div></div><div class="col"><div class="txt ru">15. Адрес редактора</div></div></div><div id="b110" class="row"><div class="col"><div class="txt en">Bill Marshall AT&amp;T Florham Park, NJ 07932</div></div><div class="col"><div class="txt ru">Билл Маршалл AT&amp;T Флорхэм Парк, Нью-Джерси 07932</div></div></div><div id="b111" class="row"><div class="col"><div class="txt en defitem">EMail: wtm@research.att.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: wtm@research.att.com</div></div></div><div id="b112" class="row head"><div class="col"><div class="txt en">16. Full Copyright Statement</div></div><div class="col"><div class="txt ru">16. Полное заявление об авторских правах</div></div></div><div id="b113" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2003). All Rights Reserved.</div></div><div class="col"><div class="txt ru">Copyright (C) The Internet Society (2003). All Rights Reserved. (Все права защищены.)</div></div></div><div id="b114" class="row"><div class="col"><div class="txt en">This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not be modified in any way, such as by removing the copyright notice or references to the Internet Society or other Internet organizations, except as needed for the purpose of developing Internet standards in which case the procedures for copyrights defined in the Internet Standards process must be followed, or as required to translate it into languages other than English.</div></div><div class="col"><div class="txt ru">Настоящий документ и его переводы могут копироваться и предоставляться другим лицам, а производные работы, комментирующие его или иным образом разъясняющие его либо способствующие его реализации, могут подготавливаться, копироваться, публиковаться и распространяться целиком или частично без каких-либо ограничений, при условии что вышеуказанное уведомление об авторских правах и этот абзац включаются во все такие копии и производные работы. Однако сам документ не может быть изменён каким-либо образом, например путём удаления уведомления об авторских правах или ссылок на Internet Society или другие интернет-организации, за исключением случаев, когда это необходимо для целей разработки стандартов Интернета, и в этом случае должны соблюдаться процедуры для авторских прав, определённые в процессе разработки стандартов Интернета, либо когда это требуется для перевода его на языки, отличные от английского.</div></div></div><div id="b115" class="row"><div class="col"><div class="txt en">The limited permissions granted above are perpetual and will not be revoked by the Internet Society or its successors or assigns.</div></div><div class="col"><div class="txt ru">Ограниченные разрешения, предоставленные выше, являются бессрочными и не будут отозваны Internet Society или её правопреемниками или лицами, получающими права по указанию.</div></div></div><div id="b116" class="row"><div class="col"><div class="txt en">This document and the information contained herein is provided on an &quot;AS IS&quot; basis and THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Настоящий документ и содержащаяся в нём информация предоставляются на условиях «КАК ЕСТЬ», и INTERNET SOCIETY И INTERNET ENGINEERING TASK FORCE ОТКАЗЫВАЮТСЯ ОТ ЛЮБЫХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБУЮ ГАРАНТИЮ ТОГО, ЧТО ИСПОЛЬЗОВАНИЕ СОДЕРЖАЩЕЙСЯ ЗДЕСЬ ИНФОРМАЦИИ НЕ НАРУШИТ КАКИХ-ЛИБО ПРАВ, А ТАКЖЕ ЛЮБЫЕ ПОДРАЗУМЕВАЕМЫЕ ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ.</div></div></div><div id="b117" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Признательность</div></div></div><div id="b118" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is currently provided by the Internet Society.</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC в настоящее время обеспечивается Internet Society.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc3313.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=3313;window.ORIG_TXT="txt/rfc3313.txt";window.BLOCK_LINES=[[0,6],[1,11],[3,16],[5,22],[7,26],[8,64],[9,92],[10,103],[11,122],[12,124],[13,128],[14,130],[15,141],[16,148],[17,174],[18,188],[20,194],[21,198],[22,205],[23,211],[24,213],[26,232],[27,247],[28,254],[29,265],[31,271],[33,288],[34,298],[35,304],[37,318],[38,325],[40,347],[41,351],[42,363],[44,373],[45,376],[48,407],[50,415],[51,419],[52,423],[53,426],[54,431],[55,435],[56,454],[57,495],[58,497],[59,515],[60,519],[61,526],[62,529],[63,532],[64,539],[65,542],[67,547],[68,551],[69,566],[70,607],[71,609],[72,628],[73,635],[74,638],[75,641],[76,648],[77,651],[78,654],[79,657],[80,659],[81,678],[82,680],[83,687],[84,706],[86,714],[87,719],[88,721],[89,734],[90,736],[91,737],[92,739],[93,742],[94,746],[95,749],[96,752],[97,754],[98,757],[99,761],[100,764],[101,768],[102,771],[103,773],[105,792],[106,795],[108,804],[110,819],[111,823],[112,846],[113,848],[114,850],[115,864],[116,867],[118,876]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -291,6 +342,450 @@ Category: Informational                                     January 2003</div></
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

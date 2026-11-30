@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc2396.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -516,6 +553,20 @@ Category: Standards Track                                    U.C. Irvine
       http://www.ics.uci.edu/pub/ietf/uri/historical.html#WARNING</div></div><div class="col"><div class="pre">      http://www.w3.org/Addressing/
       ftp://ds.internic.net/rfc/
       http://www.ics.uci.edu/pub/ietf/uri/historical.html#WARNING</div></div></div><div id="b298" class="row head"><div class="col"><div class="txt en">F. Abbreviated URLs</div></div><div class="col"><div class="txt ru">F. Сокращённые URL</div></div></div><div id="b299" class="row"><div class="col"><div class="txt en">The URL syntax was designed for unambiguous reference to network resources and extensibility via the URL scheme. However, as URL identification and usage have become commonplace, traditional media (television, radio, newspapers, billboards, etc.) have increasingly used abbreviated URL references. That is, a reference consisting of only the authority and path portions of the identified resource, such as</div></div><div class="col"><div class="txt ru">Синтаксис URL был разработан для однозначной ссылки на сетевые ресурсы и расширяемости через схему URL. Однако по мере того как идентификация и использование URL стали обыденностью, традиционные медиа (телевидение, радио, газеты, рекламные щиты и т. д.) всё чаще используют сокращённые ссылки URL. То есть ссылку, состоящую только из частей authority и path</div></div></div><div id="b300" class="row"><div class="col"><div class="txt en">www.w3.org/Addressing/</div></div><div class="col"><div class="txt ru">идентифицированного</div></div></div><div id="b301" class="row"><div class="col"><div class="txt en">or simply the DNS hostname on its own. Such references are primarily intended for human interpretation rather than machine, with the assumption that context-based heuristics are sufficient to complete the URL (e.g., most hostnames beginning with &quot;www&quot; are likely to have a URL prefix of &quot;http://&quot;). Although there is no standard set of heuristics for disambiguating abbreviated URL references, many client implementations allow them to be entered by the user and heuristically resolved. It should be noted that such heuristics may change over time, particularly when new URL schemes are introduced.</div></div><div class="col"><div class="txt ru">ресурса, например www.w3.org/Addressing/ или просто имя хоста DNS само по себе. Такие ссылки предназначены в первую очередь для восприятия человеком, а не машиной, с допущением, что эвристик на основе контекста достаточно для дополнения URL (например, большинство имён хостов, начинающихся с «www», вероятно, имеют URL с префиксом «http://» и суффиксом «/»). Эти эвристики не являются частью синтаксиса URI и не должны использоваться программным обеспечением для автоматического дополнения ссылок.</div></div></div><div id="b302" class="row"><div class="col"><div class="txt en">Since an abbreviated URL has the same syntax as a relative URL path, abbreviated URL references cannot be used in contexts where relative URLs are expected. This limits the use of abbreviated URLs to places where there is no defined base URL, such as dialog boxes and off-line advertisements.</div></div><div class="col"><div class="txt ru">Поскольку сокращённый URL имеет тот же синтаксис, что и путь относительного URL, сокращённые ссылки URL не могут использоваться в контекстах, где ожидаются относительные URL. Это ограничивает использование сокращённых URL местами, где нет определённого базового URL, например в диалоговых окнах и офлайновой рекламе.</div></div></div><div id="b303" class="row head"><div class="col"><div class="txt en">G. Summary of Non-editorial Changes</div></div><div class="col"><div class="txt ru">G. Сводка изменений, не являющихся редакционными</div></div></div><div id="b304" class="row head"><div class="col"><div class="txt en">G.1. Additions</div></div><div class="col"><div class="txt ru">G.1. Дополнения</div></div></div><div id="b305" class="row"><div class="col"><div class="txt en">Section 4 (URI References) was added to stem the confusion regarding &quot;what is a URI&quot; and how to describe fragment identifiers given that they are not part of the URI, but are part of the URI syntax and parsing concerns. In addition, it provides a reference definition for use by other IETF specifications (HTML, HTTP, etc.) that have previously attempted to redefine the URI syntax in order to account for the presence of fragment identifiers in URI references.</div></div><div class="col"><div class="txt ru">Раздел 4 (ссылки URI) был добавлен, чтобы устранить путаницу относительно того, «что такое URI» и как описывать идентификаторы фрагментов, учитывая, что они не являются частью URI, но являются частью синтаксиса URI и вопросов разбора. Кроме того, он предоставляет справочное определение для использования другими спецификациями, которым нужно описывать ссылки URI и их разбор.</div></div></div><div id="b306" class="row"><div class="col"><div class="txt en">Section 2.4 was rewritten to clarify a number of misinterpretations and to leave room for fully internationalized URI.</div></div><div class="col"><div class="txt ru">Раздел 2.4 был переписан, чтобы прояснить ряд неверных толкований и оставить место для полностью интернационализированных URI.</div></div></div><div id="b307" class="row"><div class="col"><div class="txt en">Appendix F on abbreviated URLs was added to describe the shortened references often seen on television and magazine advertisements and explain why they are not used in other contexts.</div></div><div class="col"><div class="txt ru">Приложение F о сокращённых URL было добавлено, чтобы описать сокращённые ссылки, часто встречающиеся в телевизионной и журнальной рекламе, и объяснить, почему они не используются в других контекстах.</div></div></div><div id="b308" class="row head"><div class="col"><div class="txt en">G.2. Modifications from both RFC 1738 and RFC 1808</div></div><div class="col"><div class="txt ru">G.2. Изменения относительно RFC 1738 и RFC 1808</div></div></div><div id="b309" class="row"><div class="col"><div class="txt en">Changed to URI syntax instead of just URL.</div></div><div class="col"><div class="txt ru">Изменено на синтаксис URI вместо просто URL.</div></div></div><div id="b310" class="row"><div class="col"><div class="txt en">Confusion regarding the terms &quot;character encoding&quot;, the URI &quot;character set&quot;, and the escaping of characters with %&lt;hex&gt;&lt;hex&gt; equivalents has (hopefully) been reduced. Many of the BNF rule names regarding the character sets have been changed to more accurately describe their purpose and to encompass all &quot;characters&quot; rather than just US-ASCII octets. Unless otherwise noted here, these modifications do not affect the URI syntax.</div></div><div class="col"><div class="txt ru">Путаница относительно терминов «кодирование символов», «набор символов» URI и экранирования символов эквивалентами %&lt;hex&gt;&lt;hex&gt; (надеемся) уменьшена. Многие имена правил BNF относительно наборов символов были изменены, чтобы точнее описывать их назначение. В частности, были явно выделены правила для символов, допустимых в URI, и для символов, зарезервированных для определённых компонентов.</div></div></div><div id="b311" class="row"><div class="col"><div class="txt en">Both RFC 1738 and RFC 1808 refer to the &quot;reserved&quot; set of characters as if URI-interpreting software were limited to a single set of characters with a reserved purpose (i.e., as meaning something other than the data to which the characters correspond), and that this set was fixed by the URI scheme. However, this has not been true in practice; any character that is interpreted differently when it is escaped is, in effect, reserved. Furthermore, the interpreting engine on a HTTP server is often dependent on the resource, not just the URI scheme. The description of reserved characters has been changed accordingly.</div></div><div class="col"><div class="txt ru">И RFC 1738, и RFC 1808 ссылаются на «зарезервированный» набор символов так, как если бы программное обеспечение, интерпретирующее URI, было ограничено единственным набором символов с зарезервированным назначением (то есть означающим нечто иное, нежели данные, которым символы соответствуют), и этот набор был фиксирован. Теперь набор зарезервированных символов определяется каждым компонентом URI отдельно, так что один и тот же символ может быть зарезервирован в одном компоненте и незарезервирован в другом.</div></div></div><div id="b312" class="row"><div class="col"><div class="txt en">The plus &quot;+&quot;, dollar &quot;$&quot;, and comma &quot;,&quot; characters have been added to those in the &quot;reserved&quot; set, since they are treated as reserved within the query component. The tilde &quot;~&quot; character was added to those in the &quot;unreserved&quot; set, since it is extensively used on the Internet in spite of the difficulty to transcribe it with some keyboards.</div></div><div class="col"><div class="txt ru">Символы плюс «+», доллар «$» и запятая «,» были добавлены к тем, что входят в «зарезервированный» набор, поскольку они трактуются как зарезервированные внутри компонента запроса. Символ тильды «~» был добавлен к тем, что входят в «незарезервированный» набор, поскольку он широко используется в Интернете, несмотря на сложность его набора на некоторых клавиатурах.</div></div></div><div id="b313" class="row"><div class="col"><div class="txt en">The syntax for URI scheme has been changed to require that all schemes begin with an alpha character.</div></div><div class="col"><div class="txt ru">Синтаксис схемы URI был изменён так, чтобы требовать, чтобы все схемы начинались с алфавитного символа.</div></div></div><div id="b314" class="row"><div class="col"><div class="txt en">The &quot;user:password&quot; form in the previous BNF was changed to a &quot;userinfo&quot; token, and the possibility that it might be &quot;user:password&quot; made scheme specific. In particular, the use of passwords in the clear is not even suggested by the syntax.</div></div><div class="col"><div class="txt ru">Форма «user:password» в предыдущей BNF была изменена на лексему «userinfo», а возможность того, что это может быть «user:password», сделана специфичной для схемы. В частности, использование паролей в открытом виде даже не предполагается синтаксисом.</div></div></div><div id="b315" class="row"><div class="col"><div class="txt en">The question-mark &quot;?&quot; character was removed from the set of allowed characters for the userinfo in the authority component, since testing showed that many applications treat it as reserved for separating the query component from the rest of the URI.</div></div><div class="col"><div class="txt ru">Символ вопросительного знака «?» был удалён из набора допустимых символов для userinfo в компоненте authority, поскольку тестирование показало, что многие приложения трактуют его как зарезервированный для отделения компонента запроса от остальной части URI.</div></div></div><div id="b316" class="row"><div class="col"><div class="txt en">The semicolon &quot;;&quot; character was added to those stated as being reserved within the authority component, since several new schemes are using it as a separator within userinfo to indicate the type of user authentication.</div></div><div class="col"><div class="txt ru">Символ точки с запятой «;» был добавлен к тем, что указаны как зарезервированные внутри компонента authority, поскольку несколько новых схем используют его как разделитель внутри userinfo для указания типа аутентификации пользователя.</div></div></div><div id="b317" class="row"><div class="col"><div class="txt en">RFC 1738 specified that the path was separated from the authority portion of a URI by a slash. RFC 1808 followed suit, but with a fudge of carrying around the separator as a &quot;prefix&quot; in order to describe the parsing algorithm. RFC 1630 never had this problem, since it considered the slash to be part of the path. In writing this specification, it was found to be impossible to accurately describe and retain the difference between the two URI</div></div><div class="col"><div class="txt ru">RFC 1738 задавал, что путь отделяется от части authority URI косой чертой. RFC 1808 последовал этому, но с уловкой — нося разделитель как «префикс», чтобы описать алгоритм разбора. В RFC 1630 этой проблемы никогда не было, поскольку он рассматривал косую черту как часть пути. При написании настоящей спецификации было обнаружено, что невозможно точно описать и сохранить различие между двумя</div></div></div><div id="b318" class="row"><div class="col"><div class="pre">      &lt;foo:/bar&gt;   and   &lt;foo:bar&gt;</div></div><div class="col"><div class="pre">      &lt;foo:/bar&gt;   and   &lt;foo:bar&gt;</div></div></div><div id="b319" class="row"><div class="col"><div class="txt en">without either considering the slash to be part of the path (as corresponds to actual practice) or creating a separate component just to hold that slash. We chose the former.</div></div><div class="col"><div class="txt ru">не рассматривая косую черту как часть пути (что соответствует фактической практике) и не создавая отдельный компонент только для хранения этой косой черты. Мы выбрали первое.</div></div></div><div id="b320" class="row head"><div class="col"><div class="txt en">G.3. Modifications from RFC 1738</div></div><div class="col"><div class="txt ru">G.3. Изменения относительно RFC 1738</div></div></div><div id="b321" class="row"><div class="col"><div class="txt en">The definition of specific URL schemes and their scheme-specific syntax and semantics has been moved to separate documents.</div></div><div class="col"><div class="txt ru">Определение конкретных схем URL и их специфичного для схемы синтаксиса и семантики было перенесено в отдельные документы.</div></div></div><div id="b322" class="row"><div class="col"><div class="txt en">The URL host was defined as a fully-qualified domain name. However, many URLs are used without fully-qualified domain names (in contexts for which the full qualification is not necessary), without any host (as in some file URLs), or with a host of &quot;localhost&quot;.</div></div><div class="col"><div class="txt ru">Хост URL был определён как полностью определённое доменное имя. Однако многие URL используются без полностью определённых доменных имён (в контекстах, для которых полная квалификация не нужна), вовсе без хоста (как в некоторых file-URL) или с хостом «localhost».</div></div></div><div id="b323" class="row"><div class="col"><div class="txt en">The URL port is now *digit instead of 1*digit, since systems are expected to handle the case where the &quot;:&quot; separator between host and port is supplied without a port. The recommendations for delimiting URI in context (Appendix E) have been adjusted to reflect current practice.</div></div><div class="col"><div class="txt ru">Порт URL теперь *digit вместо 1*digit, поскольку ожидается, что системы будут обрабатывать случай, когда разделитель «:» между хостом и портом присутствует без порта. Рекомендации по разграничению URI в контексте (Приложение E) были скорректированы, чтобы отражать текущую практику.</div></div></div><div id="b324" class="row head"><div class="col"><div class="txt en">G.4. Modifications from RFC 1808</div></div><div class="col"><div class="txt ru">G.4. Изменения относительно RFC 1808</div></div></div><div id="b325" class="row"><div class="col"><div class="txt en">RFC 1808 (Section 4) defined an empty URL reference (a reference containing nothing aside from the fragment identifier) as being a reference to the base URL. Unfortunately, that definition could be interpreted, upon selection of such a reference, as a new retrieval action on that resource. Since the normal intent of such references is for the user agent to change its view of the current document to the beginning of the specified fragment within that document, not to make an additional request of the resource, a description of how to correctly interpret an empty reference has been added in Section 4.</div></div><div class="col"><div class="txt ru">RFC 1808 (раздел 4) определял пустую ссылку URL (ссылку, не содержащую ничего, кроме идентификатора фрагмента) как ссылку на базовый URL. К сожалению, это определение могло быть истолковано при выборе такой ссылки как новое действие извлечения по этому ресурсу. Поскольку обычное намерение таких ссылок состоит в том, чтобы пользовательский агент изменил представление текущего документа на начало указанного фрагмента внутри этого документа, а не сделал дополнительный запрос к ресурсу, в разделе 4 было добавлено описание того, как правильно интерпретировать пустую ссылку.</div></div></div><div id="b326" class="row"><div class="col"><div class="txt en">The description of the mythical Base header field has been replaced with a reference to the Content-Location header field defined by MHTML [RFC2110].</div></div><div class="col"><div class="txt ru">Описание мифического поля заголовка Base было заменено ссылкой на поле заголовка Content-Location, определённое в MHTML [RFC2110].</div></div></div><div id="b327" class="row"><div class="col"><div class="txt en">RFC 1808 described various schemes as either having or not having the properties of the generic URI syntax. However, the only requirement is that the particular document containing the relative references have a base URI that abides by the generic URI syntax, regardless of the URI scheme, so the associated description has been updated to reflect that.</div></div><div class="col"><div class="txt ru">RFC 1808 описывал различные схемы как обладающие или не обладающие свойствами общего синтаксиса URI. Однако единственное требование состоит в том, чтобы конкретный документ, содержащий относительные ссылки, имел базовый URI, подчиняющийся общему синтаксису URI, независимо общему синтаксису URI, независимо от схемы URI, поэтому соответствующее описание обновлено, чтобы это отразить.</div></div></div><div id="b328" class="row"><div class="col"><div class="txt en">The BNF term &lt;net_loc&gt; has been replaced with &lt;authority&gt;, since the latter more accurately describes its use and purpose. Likewise, the authority is no longer restricted to the IP server syntax.</div></div><div class="col"><div class="txt ru">Термин BNF &lt;net_loc&gt; был заменён на &lt;authority&gt;, поскольку последний точнее описывает его использование и назначение. Аналогично authority больше не ограничен синтаксисом IP-сервера.</div></div></div><div id="b329" class="row"><div class="col"><div class="txt en">Extensive testing of current client applications demonstrated that the majority of deployed systems do not use the &quot;;&quot; character to indicate trailing parameter information, and that the presence of a semicolon in a path segment does not affect the relative parsing of that segment. Therefore, parameters have been removed as a separate component and may now appear in any path segment. Their influence has been removed from the algorithm for resolving a relative URI reference. The resolution examples in Appendix C have been modified to reflect this change.</div></div><div class="col"><div class="txt ru">Обширное тестирование существующих клиентских приложений показало, что большинство развёрнутых систем не используют символ «;» для указания завершающей информации о параметрах и что присутствие точки с запятой в сегменте пути не влияет на относительный разбор этого сегмента. Поэтому символ «;» больше не трактуется как завершающий сегмент пути при относительном разборе, хотя по-прежнему зарезервирован внутри сегмента пути.</div></div></div><div id="b330" class="row"><div class="col"><div class="txt en">Implementations are now allowed to work around misformed relative references that are prefixed by the same scheme as the base URI, but only for schemes known to use the &lt;hier_part&gt; syntax.</div></div><div class="col"><div class="txt ru">Реализациям теперь разрешено обходить некорректные относительные ссылки, которым предшествует та же схема, что и у базового URI, но только для схем, о которых известно, что они используют синтаксис &lt;hier_part&gt;.</div></div></div><div id="b331" class="row head"><div class="col"><div class="txt en">H. Full Copyright Statement</div></div><div class="col"><div class="txt ru">H. Полное заявление об авторских правах</div></div></div><div id="b332" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (1998). All Rights Reserved.</div></div><div class="col"><div class="txt ru">Copyright (C) The Internet Society (1998). All Rights Reserved. (Все права защищены.)</div></div></div><div id="b333" class="row"><div class="col"><div class="txt en">This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not be modified in any way, such as by removing the copyright notice or references to the Internet Society or other Internet organizations, except as needed for the purpose of developing Internet standards in which case the procedures for copyrights defined in the Internet Standards process must be followed, or as required to translate it into languages other than English.</div></div><div class="col"><div class="txt ru">Настоящий документ и его переводы могут копироваться и предоставляться другим лицам, а производные работы, комментирующие его или иным образом разъясняющие его либо способствующие его реализации, могут подготавливаться, копироваться, публиковаться и распространяться целиком или частично без каких-либо ограничений, при условии что вышеуказанное уведомление об авторских правах и настоящее положение включаются во все такие копии и производные работы. Однако сам документ не может быть изменён каким-либо образом, например путём удаления уведомления об авторских правах или ссылок на Internet Society или другие интернет-организации, за исключением случаев, когда это необходимо для целей разработки стандартов Интернета, и в этом случае должны соблюдаться процедуры для авторских прав, определённые в процессе разработки стандартов Интернета, либо когда это требуется для перевода его на языки, отличные от английского.</div></div></div><div id="b334" class="row"><div class="col"><div class="txt en">The limited permissions granted above are perpetual and will not be revoked by the Internet Society or its successors or assigns.</div></div><div class="col"><div class="txt ru">Ограниченные разрешения, предоставленные выше, являются бессрочными и не будут отозваны Internet Society или её правопреемниками или лицами, получающими права по указанию.</div></div></div><div id="b335" class="row"><div class="col"><div class="txt en">This document and the information contained herein is provided on an &quot;AS IS&quot; basis and THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Настоящий документ и содержащаяся в нём информация предоставляются на условиях «КАК ЕСТЬ», и INTERNET SOCIETY И INTERNET ENGINEERING TASK FORCE ОТКАЗЫВАЮТСЯ ОТ ЛЮБЫХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБУЮ ГАРАНТИЮ ТОГО, ЧТО ИСПОЛЬЗОВАНИЕ СОДЕРЖАЩЕЙСЯ ЗДЕСЬ ИНФОРМАЦИИ НЕ НАРУШИТ КАКИХ-ЛИБО ПРАВ, А ТАКЖЕ ЛЮБЫЕ ПОДРАЗУМЕВАЕМЫЕ ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc2396.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=2396;window.ORIG_TXT="txt/rfc2396.txt";window.BLOCK_LINES=[[0,6],[1,15],[3,19],[5,27],[7,31],[9,41],[10,47],[12,64],[13,74],[14,84],[16,88],[18,91],[19,103],[20,120],[21,125],[22,130],[24,136],[25,145],[26,156],[27,182],[29,192],[30,194],[31,197],[32,200],[33,203],[34,206],[35,209],[36,212],[37,214],[38,238],[39,240],[40,249],[41,257],[42,259],[43,262],[44,268],[45,272],[46,290],[47,292],[48,296],[49,298],[50,303],[51,313],[52,322],[53,324],[54,347],[55,349],[56,351],[57,359],[58,361],[60,369],[61,376],[62,378],[63,383],[64,405],[65,412],[66,422],[67,426],[68,428],[69,435],[70,438],[71,460],[72,462],[73,467],[74,471],[76,477],[78,485],[79,490],[80,494],[81,496],[82,514],[83,522],[84,530],[85,532],[86,536],[87,540],[88,542],[89,548],[90,550],[91,557],[92,570],[93,572],[94,575],[95,577],[96,580],[97,582],[98,586],[99,592],[100,594],[101,598],[102,600],[103,608],[104,622],[105,626],[106,628],[107,631],[109,637],[110,643],[111,650],[112,652],[113,656],[114,658],[115,664],[116,666],[117,683],[118,685],[119,689],[120,692],[121,694],[122,698],[123,700],[124,704],[125,706],[126,709],[127,712],[128,717],[129,721],[130,737],[131,749],[132,753],[134,761],[135,765],[136,774],[138,792],[140,797],[142,802],[143,814],[144,816],[145,822],[146,824],[148,833],[149,851],[150,855],[151,857],[152,869],[153,871],[154,877],[155,884],[156,887],[157,889],[158,906],[159,916],[160,920],[161,922],[162,926],[163,930],[164,933],[165,938],[166,946],[167,962],[168,972],[169,975],[170,977],[171,984],[172,989],[173,1014],[174,1016],[175,1023],[176,1030],[177,1037],[178,1039],[179,1046],[180,1048],[182,1057],[183,1074],[184,1080],[185,1082],[186,1085],[187,1094],[188,1096],[189,1099],[190,1105],[191,1110],[192,1130],[193,1136],[194,1139],[195,1144],[196,1148],[197,1151],[198,1154],[199,1157],[200,1163],[201,1167],[202,1169],[203,1185],[204,1186],[205,1212],[206,1217],[207,1223],[208,1229],[209,1238],[210,1240],[211,1251],[212,1253],[213,1264],[214,1276],[215,1280],[216,1298],[218,1306],[220,1315],[221,1318],[222,1323],[223,1326],[224,1329],[225,1332],[226,1335],[228,1338],[229,1350],[230,1353],[231,1355],[232,1358],[233,1362],[234,1365],[235,1368],[237,1408],[238,1414],[239,1418],[240,1423],[241,1427],[242,1432],[243,1462],[244,1464],[245,1490],[246,1525],[247,1574],[248,1576],[249,1583],[250,1586],[251,1589],[252,1594],[253,1596],[254,1598],[255,1608],[256,1612],[257,1618],[258,1630],[259,1632],[261,1640],[263,1665],[264,1669],[266,1673],[267,1686],[268,1689],[269,1695],[270,1698],[271,1705],[272,1708],[273,1715],[274,1723],[275,1742],[276,1747],[277,1798],[278,1800],[279,1807],[280,1814],[281,1822],[282,1825],[283,1827],[284,1854],[285,1856],[286,1864],[288,1870],[289,1872],[290,1876],[291,1880],[292,1887],[293,1890],[294,1894],[296,1915],[297,1917],[299,1968],[301,1978],[302,1988],[303,2022],[305,2026],[306,2034],[307,2037],[308,2041],[309,2043],[310,2045],[311,2053],[312,2064],[313,2082],[314,2085],[315,2090],[316,2095],[317,2100],[318,2107],[319,2108],[320,2112],[321,2114],[322,2117],[323,2122],[324,2137],[325,2139],[326,2149],[327,2153],[328,2160],[329,2164],[330,2174],[331,2190],[332,2192],[333,2194],[334,2208],[335,2211]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -526,6 +577,450 @@ Category: Standards Track                                    U.C. Irvine
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

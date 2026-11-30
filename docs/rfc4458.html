@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc4458.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -481,6 +518,20 @@ Category: Informational                                         F. Audet
       ____________________________________________
       target          No                 [RFC4458]
       cause           Yes                [RFC4458]</div></div></div><div id="b116" class="row head"><div class="col"><div class="txt en">8. Security Considerations</div></div><div class="col"><div class="txt ru">8. Вопросы безопасности</div></div></div><div id="b117" class="row"><div class="col"><div class="txt en">This document discusses transactions involving at least three parties, which increases the complexity of the privacy issues.</div></div><div class="col"><div class="txt ru">В этом документе обсуждаются транзакции с участием как минимум трех сторон, что усложняет вопросы конфиденциальности.</div></div></div><div id="b118" class="row"><div class="col"><div class="txt en">The new URI parameters defined in this document are generally sent from a Proxy or call control system to a Unified Messaging (UM) system or to a gateway to the PSTN and then to a voicemail system. These new parameters tell the UM what service the proxy wishes to have performed. Just as any message sent from the proxy to the UM needs to be integrity protected, these messages need to be integrity protected to stop attackers from, for example, causing a voicemail meant for a company&#x27;s CEO to go to an attacker&#x27;s mailbox. RFC 3261 provides a TLS mechanism suitable for performing this integrity protection.</div></div><div class="col"><div class="txt ru">Новые параметры URI, определенные в этом документе, обычно отправляются из прокси или системы управления вызовами в систему единой системы обмена сообщениями (UM) или на шлюз PSTN, а затем в систему голосовой почты. Эти новые параметры сообщают единой системе обмена сообщениями, какую услугу желает выполнять прокси. Точно так же, как любое сообщение, отправленное с прокси в единую систему обмена сообщениями, должно быть защищено целостности, эти сообщения должны быть защищены целостности, чтобы помешать злоумышленникам, например, заставить голосовое сообщение, предназначенное для генерального директора компании, попасть в почтовый ящик злоумышленника. RFC 3261 предоставляет механизм TLS, подходящий для реализации этой защиты целостности.</div></div></div><div id="b119" class="row"><div class="col"><div class="txt en">The signaling from the Proxy to the UM or gateway will reveal who is calling whom and possibly some information about a user&#x27;s presence based on whether the call was answered or sent to voicemail. This information can be protected by encrypting the SIP traffic between the Proxy and UM or gateway. Again, RFC 3261 contains mechanisms for accomplishing this using TLS.</div></div><div class="col"><div class="txt ru">Сигнализация от прокси к единой системе обмена сообщениями или шлюзу покажет, кто кому звонит, и, возможно, некоторую информацию о присутствии пользователя в зависимости от того, был ли на вызов дан ответ или он был отправлен на голосовую почту. Эту информацию можно защитить путем шифрования SIP-трафика между прокси и единой системой обмена сообщениями или шлюзом. Опять же, RFC 3261 содержит механизмы для выполнения этого с использованием TLS.</div></div></div><div id="b120" class="row"><div class="col"><div class="txt en">Implementations should implement and use TLS.</div></div><div class="col"><div class="txt ru">Реализации должны реализовывать и использовать TLS.</div></div></div><div id="b121" class="row head"><div class="col"><div class="txt en">8.1. Integrity Protection of Forwarding in SIP</div></div><div class="col"><div class="txt ru">8.1. Защита целостности пересылки в SIP</div></div></div><div id="b122" class="row"><div class="col"><div class="txt en">The forwarding of a call in SIP brings up a very strange trust issue. Consider the normal case -- A calls B and the call gets forwarded to C by a network element in B&#x27;s domain, and then C answers the call. A has called B but ended up talking to C. This scenario may be hard to separate from a man-in-the-middle attack.</div></div><div class="col"><div class="txt ru">Переадресация вызова в SIP вызывает очень странную проблему доверия. Рассмотрим нормальный случай: A звонит B, и вызов пересылается C сетевым элементом в домене B, а затем C отвечает на вызов. А позвонил Б, но в итоге поговорил с С. Этот сценарий может быть трудно отличить от атаки «человек посередине».</div></div></div><div id="b123" class="row"><div class="col"><div class="txt en">There are two possible solutions. One is that B sends back information to A saying don&#x27;t call me, call C, and signs it as B. The problem is that this solution involves revealing that B has forwarded to C, which B often may not want to do. For example, B may be a work phone that has been forwarded to a mobile or home phone. The user does not want to reveal their mobile or home phone number but, even more importantly, does not want to reveal that they are not in the office.</div></div><div class="col"><div class="txt ru">Есть два возможных решения. Во-первых, B отправляет обратно информацию A, в которой говорится: «Не звоните мне, позвоните C», и подписывает ее как B. Проблема в том, что это решение предполагает раскрытие того, что B переадресовал сообщение C, чего B часто может не захотеть делать. Например, B может быть рабочим телефоном, который был переадресован на мобильный или домашний телефон. Пользователь не хочет раскрывать номер своего мобильного или домашнего телефона, но, что еще более важно, не хочет сообщать, что его нет в офисе.</div></div></div><div id="b124" class="row"><div class="col"><div class="txt en">The other possible solution is that A needs to trust B only to forward to a trusted identity. This requires a hop-by-hop transitive trust such that each hop will only send to a trusted next hop and each hop will only do things that the user at that hop desired. This solution is enforced in SIP using the SIPS URI and TLS-based hop-by-hop security. It protects from an off-axis attack, but if one of the hops is not trustworthy, the call may be diverted to an attacker.</div></div><div class="col"><div class="txt ru">Другое возможное решение состоит в том, что A должен доверять B только для пересылки доверенного идентификатора. Для этого требуется поэтапное транзитивное доверие, при котором каждый переход будет отправлять только доверенному следующему переходу, и каждый переход будет делать только то, что желает пользователь на этом переходе. Это решение реализуется в SIP с использованием URI SIPS и пошаговой безопасности TLS-based. Он защищает от внеосевой атаки, но если один из узлов не заслуживает доверия, вызов может быть перенаправлен злоумышленнику.</div></div></div><div id="b125" class="row"><div class="col"><div class="txt en">Any redirection of a call to an attacker&#x27;s mailbox is serious. It is trivial for an attacker to make its mailbox seem very much like the real mailbox and forward the messages to the real mailbox so that the fact that the messages have been intercepted or even tampered with escapes detection. Approaches such as the SIPS URL and the History-Info[6] can help protect against these attacks.</div></div><div class="col"><div class="txt ru">Любое перенаправление вызова на почтовый ящик злоумышленника – это серьезно. Злоумышленнику достаточно просто сделать свой почтовый ящик очень похожим на настоящий почтовый ящик и переслать сообщения в реальный почтовый ящик, чтобы тот факт, что сообщения были перехвачены или даже подделаны, ускользнул от обнаружения. Такие подходы, как URL-адрес SIPS и History-Info[6] могут помочь защититься от этих атак.</div></div></div><div id="b126" class="row head"><div class="col"><div class="txt en">8.2. Privacy Related Issues on the Second Call Leg</div></div><div class="col"><div class="txt ru">8.2. Проблемы конфиденциальности на втором этапе вызова</div></div></div><div id="b127" class="row"><div class="col"><div class="txt en">In the case where A calls B and gets redirected to C, occasionally people suggest that there is a requirement for the call leg from B to C to be anonymous. The SIP case is not the PSTN, and there is no call leg from B to C; instead, there is a VoIP session between A and C. If A has put a To header field value containing B in the initial invite message, unless something special is done about it, C would see that To header field value. If the person who answers phone C says &quot;I think you dialed the wrong number; who were you trying to reach?&quot;, A will probably specify B.</div></div><div class="col"><div class="txt ru">В случае, когда A звонит B и его перенаправляют на C, иногда люди предполагают, что существует требование, чтобы участок вызова от B к C был анонимным. Случай SIP не является PSTN, и нет участка вызова от B до C; вместо этого между A и C существует сессия VoIP. Если A поместил значение поля заголовка To, содержащее B, в исходное сообщение приглашения, если с этим не будет сделано что-то особенное, C увидит это значение поля заголовка To. Если человек, который отвечает на вызов C, говорит: «Я думаю, вы набрали неправильный номер; с кем вы пытались связаться?», A, вероятно, укажет B.</div></div></div><div id="b128" class="row"><div class="col"><div class="txt en">If A does not want C to see that the call was to B, A needs a special relationship with the forwarding Proxy to induce it not to reveal that information. The call should go through an anonymization service that provides session or user level privacy (as described in RFC 3323 [2]) service before going to C. It is not hard to figure out how to meet this requirement, but it is unclear why anyone would want this service.</div></div><div class="col"><div class="txt ru">Если A не хочет, чтобы C видел, что вызов был направлен B, A нуждается в особых отношениях с пересылающим прокси, чтобы заставить его не раскрывать эту информацию. Вызов должен пройти через службу анонимизации, которая обеспечивает конфиденциальность на уровне сессии или пользователя (как описано в RFC 3323 [2]), прежде чем перейти к C. Нетрудно понять, как удовлетворить это требование, но неясно, зачем кому-то нужна эта услуга.</div></div></div><div id="b129" class="row"><div class="col"><div class="txt en">The scenario in which B wants to make sure that C does not see that the call was to B is easier to deal with but a bit weird. The usual argument is that Bill wants to forward his phone to Monica but does not want Monica to find out his phone number. It is hard to imagine that Monica would want to accept all Bill&#x27;s calls without knowing how to call Bill to complain. The only person Monica will be able to complain to is Hillary, when she tries to call Bill. Several popular web portals will send SMS alert messages about things like stock prices and weather to mobile phone users today. Some of these contain no information about the account on the web portal that initiated them, making it nearly impossible for the mobile phone owner to stop them. This anonymous message forwarding has turned out to be a really bad idea even where no malice is present. Clearly some people are fairly dubious about the need for this, but never mind: let&#x27;s look at how it is solved. In the general case, the proxy needs to route the call through an anonymization service and everything will be cleaned up. Any anonymization service that performs the &quot;Privacy: Header&quot; Service in RFC 3323 [2] must remove the cause and target URI parameters from the URI. Privacy of the parameters, when they form part of a URI within the History-Info header, is covered in History-Info [6].</div></div><div class="col"><div class="txt ru">Сценарий, в котором B хочет убедиться, что C не видит, что вызов был адресован B, более прост, но немного странен. Обычный аргумент заключается в том, что Билл хочет переслать свой телефон Монике, но не хочет, чтобы Моника узнала его номер телефона. Трудно представить, что Моника захочет принимать все вызовы Билла, не зная, как позвонить Биллу и пожаловаться. Единственный человек, которому Моника сможет пожаловаться, - это Хиллари, когда она пытается позвонить Биллу. Сегодня несколько популярных веб-порталов будут отправлять пользователям мобильных телефонов SMS-сообщения с оповещениями о таких вещах, как цены на акции и погода. Некоторые из них не содержат информации об учетной записи на веб-портале, которая их инициировала, что делает практически невозможным для владельца мобильного телефона остановить их. Эта анонимная пересылка сообщений оказалась очень плохой идеей даже там, где нет никакого злого умысла. Понятно, что некоторые сомневаются в необходимости этого, но не беда: давайте посмотрим, как это решается. В общем случае прокси нужно маршрутизировать вызов через сервис анонимизации и все очистится. Любая служба анонимизации, выполняющая услугу «Конфиденциальность: заголовок» в RFC 3323 [2], должна удалить параметры причины и целевого URI из URI. Конфиденциальность параметров, когда они образуют часть URI в заголовке History-Info, описана в History-Info [6].</div></div></div><div id="b130" class="row"><div class="col"><div class="txt en">This specification does not discuss the security considerations of mapping to a PSTN Gateway. Security implications of mapping to ISUP, for example, are discussed in RFC 3398 [5].</div></div><div class="col"><div class="txt ru">В этой спецификации не обсуждаются вопросы безопасности при подключении к шлюзу PSTN. Например, последствия сопоставления с ISUP для безопасности обсуждаются в RFC 3398 [5].</div></div></div><div id="b131" class="row head"><div class="col"><div class="txt en">9. Acknowledgements</div></div><div class="col"><div class="txt ru">9. Благодарности</div></div></div><div id="b132" class="row"><div class="col"><div class="txt en">Many thanks to Mary Barnes, Steve Levy, Dean Willis, Allison Mankin, Martin Dolly, Paul Kyzivat, Erick Sasaki, Lyndsay Campbell, Keith Drage, Miguel Garcia, Sebastien Garcin, Roland Jesske, Takumi Ohba, and Rohan Mahy.</div></div><div class="col"><div class="txt ru">Большое спасибо Мэри Барнс, Стиву Леви, Дину Уиллису, Эллисон Мэнкину, Мартину Долли, Полу Кизивату, Эрику Сасаки, Линдси Кэмпбелл, Кейту Дрейджу, Мигелю Гарсиа, Себастьяну Гарсену, Роланду Джесске, Такуми Оба и Рохану Махи.</div></div></div><div id="b133" class="row head"><div class="col"><div class="txt en">10. References</div></div><div class="col"><div class="txt ru">10. Литература</div></div></div><div id="b134" class="row head"><div class="col"><div class="txt en">10.1. Normative References</div></div><div class="col"><div class="txt ru">10.1. Нормативные ссылки</div></div></div><div id="b135" class="row"><div class="col"><div class="txt en">[1] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[1] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b136" class="row"><div class="col"><div class="txt en">[2] Peterson, J., &quot;A Privacy Mechanism for the Session Initiation Protocol (SIP)&quot;, RFC 3323, November 2002.</div></div><div class="col"><div class="txt ru">[2] Peterson, J., «A Privacy Mechanism for the Session Initiation Protocol (SIP)», RFC 3323, ноябрь 2002.</div></div></div><div id="b137" class="row"><div class="col"><div class="txt en">[3] Camarillo, G., &quot;The Internet Assigned Number Authority (IANA) Uniform Resource Identifier (URI) Parameter Registry for the Session Initiation Protocol (SIP)&quot;, BCP 99, RFC 3969, December 2004.</div></div><div class="col"><div class="txt ru">[3] Camarillo, G., «The Internet Assigned Number Authority (IANA) Uniform Resource Identifier (URI) Parameter Registry for the Session Initiation Protocol (SIP)», BCP 99, RFC 3969, декабрь 2004.</div></div></div><div id="b138" class="row"><div class="col"><div class="txt en">[4] Crocker, D. and P. Overell, &quot;Augmented BNF for Syntax Specifications: ABNF&quot;, RFC 4234, October 2005.</div></div><div class="col"><div class="txt ru">[4] Crocker, D. and P. Overell, «Augmented BNF for Syntax Specifications: ABNF», RFC 4234, октябрь 2005.</div></div></div><div id="b139" class="row head"><div class="col"><div class="txt en">10.2. Informative References</div></div><div class="col"><div class="txt ru">10.2. Информативные ссылки</div></div></div><div id="b140" class="row"><div class="col"><div class="txt en">[5] Camarillo, G., Roach, A., Peterson, J., and L. Ong, &quot;Integrated Services Digital Network (ISDN) User Part (ISUP) to Session Initiation Protocol (SIP) Mapping&quot;, RFC 3398, December 2002.</div></div><div class="col"><div class="txt ru">[5] Camarillo, G., Roach, A., Peterson, J., and L. Ong, «Integrated Services Digital Network (ISDN) User Part (ISUP) to Session Initiation Protocol (SIP) Mapping», RFC 3398, декабрь 2002.</div></div></div><div id="b141" class="row"><div class="col"><div class="txt en">[6] Barnes, M., &quot;An Extension to the Session Initiation Protocol (SIP) for Request History Information&quot;, RFC 4244, November 2005.</div></div><div class="col"><div class="txt ru">[6] Barnes, M., «An Extension to the Session Initiation Protocol (SIP) for Request History Information», RFC 4244, ноябрь 2005.</div></div></div><div id="b142" class="row"><div class="col"><div class="txt en">[7] Burger, E., Van Dyke, J., and A. Spitzer, &quot;Basic Network Media Services with SIP&quot;, RFC 4240, December 2005.</div></div><div class="col"><div class="txt ru">[7] Burger, E., Van Dyke, J., and A. Spitzer, «Basic Network Media Services with SIP», RFC 4240, декабрь 2005.</div></div></div><div id="b143" class="row"><div class="col"><div class="txt en">[8] &quot;Stage 3 description for call offering supplementary services using signalling system No. 7: Call diversion services&quot;, ITU-T Recommendation Q.732.2-5, December 1999.</div></div><div class="col"><div class="txt ru">[8] «Stage 3 description for call offering supplementary services using signalling system No. 7: Call diversion services», ITU-T Recommendation Q.732.2-5, декабрь 1999.</div></div></div><div id="b144" class="row"><div class="col"><div class="txt en">[9] &quot;Usage of cause and location in the Digital Subscriber Signalling System No. 1 and the Signalling System No. 7 ISDN User Part&quot;, ITU-T Recommendation Q.850, May 1998.</div></div><div class="col"><div class="txt ru">[9] «Usage of cause and location in the Digital Subscriber Signalling System No. 1 and the Signalling System No. 7 ISDN User Part», ITU-T Recommendation Q.850, май 1998.</div></div></div><div id="b145" class="row"><div class="col"><div class="txt en">[10] &quot;ISDN user-network interface layer 3 specification for basic call control&quot;, ITU-T Recommendation Q.931, May 1998.</div></div><div class="col"><div class="txt ru">[10] «ISDN user-network interface layer 3 specification for basic call control», ITU-T Recommendation Q.931, май 1998.</div></div></div><div id="b146" class="row"><div class="col"><div class="txt en">[11] &quot;Information technology - Telecommunications and information exchange between systems - Private Integrated Services Network - Circuit mode bearer services - Inter-exchange signalling procedures and protocol&quot;, ISO/IEC 11572, March 2000.</div></div><div class="col"><div class="txt ru">[11] «Information technology - Telecommunications and information exchange between systems - Private Integrated Services Network - Circuit mode bearer services - Inter-exchange signalling procedures and protocol», ISO/IEC 11572, март 2000.</div></div></div><div id="b147" class="row"><div class="col"><div class="txt en">Authors&#x27; Addresses</div></div><div class="col"><div class="txt ru">Адреса авторов</div></div></div><div id="b148" class="row"><div class="col"><div class="txt en">Cullen Jennings Cisco Systems 170 West Tasman Drive Mailstop SJC-21/2 San Jose, CA 95134 USA</div></div><div class="col"><div class="txt ru">Cullen Jennings Cisco Systems 170 West Tasman Drive Mailstop SJC-21/2 San Jose, CA 95134 США</div></div></div><div id="b149" class="row"><div class="col"><div class="txt en defitem">Phone: +1 408 421-9990 EMail: fluffy@cisco.com</div></div><div class="col"><div class="txt ru defitem">Телефон: +1 408 421-9990 Эл. почта: fluffy@cisco.com</div></div></div><div id="b150" class="row"><div class="col"><div class="txt en">Francois Audet Nortel Networks 4655 Great America Parkway Santa Clara, CA 95054 US</div></div><div class="col"><div class="txt ru">Francois Audet Nortel Networks 4655 Great America Parkway Santa Clara, CA 95054 US</div></div></div><div id="b151" class="row"><div class="col"><div class="txt en defitem">Phone: +1 408 495 3756 EMail: audet@nortel.com</div></div><div class="col"><div class="txt ru defitem">Телефон: +1 408 495 3756 Эл. почта: audet@nortel.com</div></div></div><div id="b152" class="row"><div class="col"><div class="txt en">John Elwell Siemens plc Technology Drive Beeston, Nottingham NG9 1LA UK</div></div><div class="col"><div class="txt ru">John Elwell Siemens plc Technology Drive Beeston, Nottingham NG9 1LA Великобритания</div></div></div><div id="b153" class="row"><div class="col"><div class="txt en defitem">EMail: john.elwell@siemens.com Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: john.elwell@siemens.com Full Copyright Statement</div></div></div><div id="b154" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2006).</div></div><div class="col"><div class="txt ru">Авторские права (C) Интернет-сообщество (2006 г.).</div></div></div><div id="b155" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">На этот документ распространяются права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением случаев, изложенных в нем, авторы сохраняют все свои права.</div></div></div><div id="b156" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Этот документ и информация, содержащаяся в нем, предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРАЯ ОН/ОНА ПРЕДСТАВЛЯЕТ ИЛИ СПОНСИРУЕТСЯ (ЕСЛИ ЕСТЬ), ИНТЕРНЕТ-ОБЩЕСТВО И ЦЕЛЕВАЯ ГРУППА ИНТЕРНЕТ-ИНЖЕНЕРА ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБЫМИ ГАРАНТИЯМИ. ЧТО ИСПОЛЬЗОВАНИЕ ДАННОЙ ИНФОРМАЦИИ НЕ НАРУШАЕТ КАКИХ-ЛИБО ПРАВ ИЛИ КАКИХ-ЛИБО ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ.</div></div></div><div id="b157" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b158" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции относительно действительности или объёма любых прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, или относительно того, в какой степени лицензия по таким правам может быть или не быть доступна; IETF также не заявляет, что предприняла какие-либо независимые усилия для выявления таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b159" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий прав интеллектуальной собственности, направленных в секретариат IETF, и любые гарантии предоставления лицензий, а также результат попытки получить общую лицензию или разрешение на использование таких исключительных прав реализаторами или пользователями настоящей спецификации можно получить у IETF в онлайновом репозитории IPR по адресу http://www.ietf.org/ipr.</div></div></div><div id="b160" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf-ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону обратить её внимание на любые авторские права, патенты или патентные заявки, или иные исключительные права, которые могут охватывать технологию, необходимую для реализации этого стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div><div id="b161" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Признательность</div></div></div><div id="b162" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is provided by the IETF Administrative Support Activity (IASA).</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC обеспечивается Административной службой поддержки IETF (IASA).</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc4458.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=4458;window.ORIG_TXT="txt/rfc4458.txt";window.BLOCK_LINES=[[0,6],[1,15],[4,20],[6,26],[8,30],[10,120],[11,130],[12,148],[13,158],[14,174],[15,176],[16,187],[18,191],[20,200],[21,205],[22,217],[23,248],[24,252],[25,255],[26,257],[27,260],[28,262],[29,267],[30,275],[31,300],[32,302],[33,310],[34,315],[36,320],[37,324],[38,328],[40,344],[41,351],[42,354],[43,361],[44,363],[45,368],[46,398],[47,400],[49,414],[50,416],[52,431],[53,433],[54,456],[55,457],[56,459],[58,472],[59,474],[60,479],[61,510],[62,512],[64,526],[65,528],[67,543],[68,545],[69,568],[70,569],[71,571],[73,584],[74,586],[75,590],[76,593],[77,622],[78,624],[79,638],[80,639],[81,641],[83,678],[84,680],[85,683],[86,685],[88,700],[89,702],[90,712],[91,714],[93,736],[94,737],[95,739],[96,748],[97,753],[99,759],[100,761],[101,766],[102,792],[103,793],[104,794],[106,807],[107,811],[109,815],[110,821],[111,824],[114,829],[115,832],[116,846],[117,848],[118,851],[119,862],[120,869],[121,871],[122,873],[123,879],[124,888],[125,907],[126,914],[127,916],[128,926],[129,934],[130,965],[132,971],[134,978],[135,980],[136,984],[137,987],[138,992],[139,995],[140,997],[141,1001],[142,1014],[143,1017],[144,1021],[145,1025],[146,1028],[148,1072],[149,1079],[150,1083],[151,1089],[152,1093],[153,1099],[154,1128],[155,1130],[156,1134],[158,1144],[159,1153],[160,1160],[162,1168]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -491,6 +542,450 @@ Category: Informational                                         F. Audet
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

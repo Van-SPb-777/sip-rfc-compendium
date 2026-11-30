@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc5079.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -77,6 +114,20 @@ Request for Comments: 5079                                         Cisco
 Category: Standards Track                                  December 2007</div></div><div class="col"><div class="pre">Network Working Group                                       J. Rosenberg
 Request for Comments: 5079                                         Cisco
 Category: Standards Track                                  December 2007</div></div></div><div id="b1" class="row title"><div class="col"><div class="doctitle en">Rejecting Anonymous Requests in the Session Initiation Protocol (SIP)</div></div><div class="col"><div class="doctitle ru">Отклонение анонимных запросов в протоколе инициирования сессий (SIP)</div></div></div><div id="b2" class="row"><div class="col"><div class="txt en">Status of This Memo</div></div><div class="col"><div class="txt ru">Статус данного документа</div></div></div><div id="b3" class="row"><div class="col"><div class="txt en">This document specifies an Internet standards track protocol for the Internet community, and requests discussion and suggestions for improvements. Please refer to the current edition of the &quot;Internet Official Protocol Standards&quot; (STD 1) for the standardization state and status of this protocol. Distribution of this memo is unlimited.</div></div><div class="col"><div class="txt ru">Настоящий документ определяет протокол уровня Standards Track для сообщества Интернета и приглашает к обсуждению и предложениям по улучшению. Актуальное состояние стандартизации и статус данного протокола см. в текущей редакции «Официальных стандартов протоколов Интернета» (STD 1). Распространение данного документа не ограничено.</div></div></div><div id="b4" class="row"><div class="col"><div class="txt en">Abstract</div></div><div class="col"><div class="txt ru">Аннотация</div></div></div><div id="b5" class="row"><div class="col"><div class="txt en">The Session Initiation Protocol (SIP) allows for users to make anonymous calls. However, users receiving such calls have the right to reject them because they are anonymous. SIP has no way to indicate to the caller that the reason for call rejection was that the call was anonymous. Such an indication is useful to allow the call to be retried without anonymity. This specification defines a new SIP response code for this purpose.</div></div><div class="col"><div class="txt ru">Протокол инициирования сессий (SIP) позволяет пользователям совершать анонимные вызовы. Однако пользователи, получающие такие вызовы, имеют право отклонить их, поскольку они анонимны. SIP не имеет возможности указать вызывающему абоненту, что причина отклонения вызова заключалась в том, что вызов был анонимным. Такая индикация полезна для возможности повторной попытки вызова без анонимности. Данная спецификация определяет для этой цели новый код ответа SIP.</div></div></div><div id="b6" class="row head"><div class="col"><div class="txt en">1. Introduction</div></div><div class="col"><div class="txt ru">1. Введение</div></div></div><div id="b7" class="row"><div class="col"><div class="txt en">The Session Initiation Protocol (SIP) [RFC3261] allows for users to make anonymous calls. In RFC 3261, this is done by including a From header field whose display name has the value of &quot;Anonymous&quot;. Greater levels of anonymity were subsequently defined in [RFC3323], which introduces the Privacy header field. The Privacy header field allows a requesting User Agent (UA) to ask for various levels of anonymity, including user level anonymity, header level anonymity, and session level anonymity. [RFC3325] additionally defined the P-Asserted-Identity header field, used to contain an asserted identity. RFC 3325 also defined the &#x27;id&#x27; value for the Privacy header field, which is used to request the network to remove the P-Asserted-Identity header field.</div></div><div class="col"><div class="txt ru">Протокол инициирования сессий (SIP) [RFC3261] позволяет пользователям совершать анонимные вызовы. В RFC 3261 это делается путем включения поля заголовка From, отображаемое имя которого имеет значение «Anonymous». Более высокие уровни анонимности были впоследствии определены в [RFC3323], где введено поле заголовка «Конфиденциальность». Поле заголовка Privacy позволяет запрашивающему пользовательскому агенту (UA) запрашивать различные уровни анонимности, включая анонимность уровня пользователя, анонимность уровня заголовка и анонимность уровня сессии. [RFC3325] дополнительно определил поле заголовка P-Asserted-Identity, используемое для хранения заявленного идентификатора. RFC 3325 также определило значение «id» для поля заголовка Privacy, которое используется для запроса сети на удаление поля заголовка P-Asserted-Identity.</div></div></div><div id="b8" class="row"><div class="col"><div class="txt en">Though users need to be able to make anonymous calls, users that receive such calls retain the right to reject the call because it is anonymous. SIP does not provide a response code that allows the User Agent Server (UAS), or a proxy acting on its behalf, to explicitly indicate that the request was rejected because it was anonymous. The closest response code is 403 (Forbidden), which doesn&#x27;t convey a specific reason. While it is possible to include a reason phrase in a 403 response that indicates to the human user that the call was rejected because it was anonymous, that reason phrase is not useful for automata and cannot be interpreted by callers that speak a different language. An indication that can be understood by an automaton would allow for programmatic handling, including user interface prompts, or conversion to equivalent error codes in the Public Switched Telephone Network (PSTN) when the client is a gateway.</div></div><div class="col"><div class="txt ru">Хотя пользователи должны иметь возможность совершать анонимные вызовы, пользователи, получающие такие вызовы, сохраняют за собой право отклонить вызов, поскольку он является анонимным. SIP не предоставляет код ответа, который позволяет серверу агента пользователя (UAS) или прокси, действующему от его имени, явно указать, что запрос был отклонен, поскольку он был анонимным. Ближайший код ответа — 403 (Запрещено), который не указывает на конкретную причину. Хотя в ответ 403 можно включить фразу причины, которая указывает пользователю-человеку, что вызов был отклонен, поскольку он был анонимным, эта фраза причины бесполезна для автоматов и не может быть интерпретирована вызывающими абонентами, говорящими на другом языке. Индикация, понятная автомату, позволит осуществлять программную обработку, включая подсказки пользовательского интерфейса, или преобразование в эквивалентные коды ошибок в коммутируемой телефонной сети общего пользования (PSTN), когда клиент является шлюзом.</div></div></div><div id="b9" class="row"><div class="col"><div class="txt en">To remedy this, this specification defines the 433 (Anonymity Disallowed) response code.</div></div><div class="col"><div class="txt ru">Чтобы исправить это, в данной спецификации определен код ответа 433 (анонимность запрещена).</div></div></div><div id="b10" class="row head"><div class="col"><div class="txt en">2. Terminology</div></div><div class="col"><div class="txt ru">2. Терминология</div></div></div><div id="b11" class="row"><div class="col"><div class="txt en">The key words &quot;MUST&quot;, &quot;MUST NOT&quot;, &quot;REQUIRED&quot;, &quot;SHALL&quot;, &quot;SHALL NOT&quot;, &quot;SHOULD&quot;, &quot;SHOULD NOT&quot;, &quot;RECOMMENDED&quot;, &quot;MAY&quot;, and &quot;OPTIONAL&quot; in this document are to be interpreted as described in [RFC2119].</div></div><div class="col"><div class="txt ru">Ключевые слова «MUST», «MUST NOT», «REQUIRED», «SHALL», «SHALL NOT», «SHOULD», «SHOULD NOT», «RECOMMENDED», «MAY» и «OPTIONAL» в настоящем документе следует интерпретировать так, как описано в [RFC2119].</div></div></div><div id="b12" class="row head"><div class="col"><div class="txt en">3. Server Behavior</div></div><div class="col"><div class="txt ru">3. Поведение сервера</div></div></div><div id="b13" class="row"><div class="col"><div class="txt en">A server (generally acting on behalf of the called party, though this need not be the case) MAY generate a 433 (Anonymity Disallowed) response when it receives an anonymous request, and the server refuses to fulfill the request because the requestor is anonymous. A request SHOULD be considered anonymous when the identity of the originator of the request has been explicitly withheld by the originator. This occurs in any one of the following cases:</div></div><div class="col"><div class="txt ru">Сервер (обычно действующий от имени вызываемой стороны, хотя это не обязательно) МОЖЕТ сгенерировать ответ 433 (анонимность запрещена) при получении анонимного запроса, и сервер отказывается выполнить запрос, поскольку запрашивающая сторона анонимна. Запрос СЛЕДУЕТ считать анонимным, если личность отправителя запроса была явно скрыта им. Это происходит в любом из следующих случаев:</div></div></div><div id="b14" class="row"><div class="col"><div class="txt en">o The From header field contains a URI within the anonymous.invalid</div></div><div class="col"><div class="txt ru">o Поле заголовка From содержит URI внутри anonymous.invalid</div></div></div><div id="b15" class="row"><div class="col"><div class="pre">      domain.</div></div><div class="col"><div class="pre">      domain.</div></div></div><div id="b16" class="row"><div class="col"><div class="txt en">o The From header field contains a display name whose value is either &#x27;Anonymous&#x27; or &#x27;anonymous&#x27;. Note that display names make a poor choice for indicating anonymity, since they are meant to be consumed by humans, not automata. Thus, language variations and even misspelling can cause an automaton to miss a hint in the display name. Despite these problems, a check on the display name is included here because RFC 3261 explicitly calls out the usage of the display name as a way to declare anonymity.</div></div><div class="col"><div class="txt ru">o Поле заголовка From содержит отображаемое имя, значение которого равно «Anonymous» или «anonymous». Обратите внимание, что отображаемые имена — плохой выбор для обозначения анонимности, поскольку они предназначены для использования людьми, а не автоматами. Таким образом, языковые различия и даже орфографические ошибки могут привести к тому, что автомат пропустит подсказку в отображаемом имени. Несмотря на эти проблемы, сюда включена проверка отображаемого имени, поскольку RFC 3261 явно призывает использовать отображаемое имя как способ объявления анонимности.</div></div></div><div id="b17" class="row"><div class="col"><div class="txt en">o The request contained a Privacy header field whose value indicates that the user wishes its identity withheld. Values meeting this criteria are &#x27;id&#x27; [RFC3325] or &#x27;user&#x27;.</div></div><div class="col"><div class="txt ru">o Запрос содержал поле заголовка «Конфиденциальность», значение которого указывает на то, что пользователь желает скрыть свою личность. Значения, соответствующие этому критерию: «id» [RFC3325] или «user».</div></div></div><div id="b18" class="row"><div class="col"><div class="txt en">o The From header field contains a URI that has an explicit indication that it is anonymous. One such example of a mechanism that would meet this criteria is [coexistence]. This criteria is true even if the request has a validated Identity header field [RFC4474], which can be used in concert with anonymized From header fields.</div></div><div class="col"><div class="txt ru">o Поле заголовка From содержит URI, который явно указывает на то, что он является анонимным. Одним из таких примеров механизма, который соответствует этому критерию, является [coexistence]. Этот критерий верен, даже если запрос имеет проверенное поле заголовка Identity [RFC4474], которое можно использовать совместно с анонимными полями заголовка From.</div></div></div><div id="b19" class="row"><div class="col"><div class="txt en">Lack of a network-asserted identity (such as the P-Asserted-Identity header field), in and of itself, SHOULD NOT be considered an indication of anonymity. Even though a Privacy header field value of &#x27;id&#x27; will cause the removal of a network-asserted identity, there is no way to differentiate this case from one in which a network- asserted identity was not supported by the originating domain. As a consequence, a request without a network-asserted identity is considered anonymous only when there is some other indication of this, such as a From header field with a display name of &#x27;Anonymous&#x27;.</div></div><div class="col"><div class="txt ru">Отсутствие удостоверения, подтвержденного сетью (например, поля заголовка P-Asserted-Identity), само по себе НЕ ДОЛЖНО рассматриваться как признак анонимности. Несмотря на то, что значение поля заголовка «Конфиденциальность» «id» приведет к удалению удостоверения, подтвержденного сетью, невозможно отличить этот случай от случая, в котором удостоверение, подтвержденное сетью, не поддерживается исходным доменом. Как следствие, запрос без удостоверения, подтвержденного сетью, считается анонимным только в том случае, если есть какое-либо другое указание на это, например поле заголовка From с отображаемым именем «Anonymous».</div></div></div><div id="b20" class="row"><div class="col"><div class="txt en">In addition, requests where the identity of the requestor cannot be determined or validated, but it is not a consequence of an explicit action on the part of the requestor, are not considered anonymous. For example, if a request contains a non-anonymous From header field, along with the Identity and Identity-Info header fields [RFC4474], but the certificate could not be obtained from the reference in the Identity-Info header field, it is not considered an anonymous request, and the 433 response code SHOULD NOT be used.</div></div><div class="col"><div class="txt ru">Кроме того, не считаются анонимными запросы, в которых личность запрашивающего не может быть определена или подтверждена, но это не является следствием явного действия со стороны запрашивающего. Например, если запрос содержит неанонимное поле заголовка From вместе с полями заголовка Identity и Identity-Info [RFC4474], но сертификат не может быть получен по ссылке в поле заголовка Identity-Info, он не считается анонимным запросом, и код ответа 433 НЕ СЛЕДУЕТ использовать.</div></div></div><div id="b21" class="row head"><div class="col"><div class="txt en">4. UAC Behavior</div></div><div class="col"><div class="txt ru">4. Поведение UAC</div></div></div><div id="b22" class="row"><div class="col"><div class="txt en">A User Agent Client (UAC) receiving a 433 (Anonymity Disallowed) MUST NOT retry the request without anonymity unless it obtains confirmation from the user that this is desirable. Such confirmation could be obtained through the user interface, or by accessing user- defined policy. If the user has indicated that this is desirable, the UAC MAY retry the request without requesting anonymity. Note that if the UAC were to automatically retry the request without anonymity in the absence of an indication from the user that this treatment is desirable, then the user&#x27;s expectations would not be met. Consequently, a user might think it had completed a call anonymously when it is not actually anonymous.</div></div><div class="col"><div class="txt ru">Клиент пользовательского агента (UAC), получающий код 433 (анонимность запрещена), НЕ ДОЛЖЕН повторять запрос без анонимности, пока он не получит подтверждение от пользователя, что это желательно. Такое подтверждение можно получить через пользовательский интерфейс или путем доступа к определяемой пользователем политике. Если пользователь указал, что это желательно, UAC МОЖЕТ повторить запрос без запроса анонимности. Обратите внимание: если UAC автоматически повторит запрос без анонимности при отсутствии указания пользователя на желательность такого обращения, то ожидания пользователя не оправдаются. Следовательно, пользователь может подумать, что он совершил вызов анонимно, хотя на самом деле он не является анонимным.</div></div></div><div id="b23" class="row"><div class="col"><div class="txt en">Receipt of a 433 response to a mid-dialog request SHOULD NOT cause the dialog to terminate, and SHOULD NOT cause the specific usage of that dialog to terminate [RFC5057].</div></div><div class="col"><div class="txt ru">Получение ответа 433 на запрос в середине диалога НЕ ДОЛЖНО приводить к завершению диалога и НЕ ДОЛЖНО вызывать завершение конкретного использования этого диалога [RFC5057].</div></div></div><div id="b24" class="row"><div class="col"><div class="txt en">A UAC that does not understand or care about the specific semantics of the 433 response will treat it as a 400 response.</div></div><div class="col"><div class="txt ru">UAC, который не понимает или не заботится о конкретной семантике ответа 433, будет рассматривать его как ответ 400.</div></div></div><div id="b25" class="row"><div class="col"><div class="txt en">5. 433 (Anonymity Disallowed) Definition</div></div><div class="col"><div class="txt ru">5. 433 (Анонимность запрещена) Определение</div></div></div><div id="b26" class="row"><div class="col"><div class="txt en">This response indicates that the server refused to fulfill the request because the requestor was anonymous. Its default reason phrase is &quot;Anonymity Disallowed&quot;.</div></div><div class="col"><div class="txt ru">Этот ответ указывает на то, что сервер отказался выполнить запрос, поскольку отправитель запроса был анонимным. Его фраза причины по умолчанию — «Анонимность запрещена».</div></div></div><div id="b27" class="row head"><div class="col"><div class="txt en">6. IANA Considerations</div></div><div class="col"><div class="txt ru">6. Вопросы IANA</div></div></div><div id="b28" class="row"><div class="col"><div class="txt en">This section registers a new SIP response code according to the procedures of RFC 3261.</div></div><div class="col"><div class="txt ru">В этом разделе регистрируется новый код ответа SIP в соответствии с процедурами RFC 3261.</div></div></div><div id="b29" class="row"><div class="col"><div class="txt en defitem">RFC Number: RFC 5079</div></div><div class="col"><div class="txt ru defitem">Номер RFC: RFC 5079</div></div></div><div id="b30" class="row"><div class="col"><div class="txt en defitem">Response Code Number: 433</div></div><div class="col"><div class="txt ru defitem">Кодовый номер ответа: 433</div></div></div><div id="b31" class="row"><div class="col"><div class="txt en defitem">Default Reason Phrase: Anonymity Disallowed</div></div><div class="col"><div class="txt ru defitem">Фраза причины по умолчанию: анонимность запрещена</div></div></div><div id="b32" class="row head"><div class="col"><div class="txt en">7. Security Considerations</div></div><div class="col"><div class="txt ru">7. Вопросы безопасности</div></div></div><div id="b33" class="row"><div class="col"><div class="txt en">The fact that a request was rejected because it was anonymous does reveal information about the called party -- that the called party does not accept anonymous calls. This information may or may not be sensitive. If it is, a UAS SHOULD reject the request with a 403 instead.</div></div><div class="col"><div class="txt ru">Тот факт, что запрос был отклонен, поскольку он был анонимным, раскрывает информацию о вызываемой стороне — вызываемая сторона не принимает анонимные вызовы. Эта информация может быть конфиденциальной, а может и не быть конфиденциальной. Если это так, БПЛА ДОЛЖЕН отклонить запрос вместо этого с кодом 403.</div></div></div><div id="b34" class="row"><div class="col"><div class="txt en">In the Public Switched Telephone Network (PSTN), the Anonymous Call Rejection (ACR) feature is commonly used to prevent unwanted calls from telemarketers (also known as spammers). Since telemarketers frequently withhold their identity, anonymous call rejection has the desired effect in many (but not all) cases. It is important to note that the response code described here is likely to be ineffective in blocking SIP-based spam. The reason is that a malicious caller can include a From header field and display name that is not anonymous, but is meaningless and invalid. Without a Privacy header field, such a request will not appear anonymous and thus not be blocked by an anonymity screening service. Dealing with SIP-based spam is not a simple problem. The reader is referred to [sipping-spam] for a discussion of the problem.</div></div><div class="col"><div class="txt ru">В коммутируемой телефонной сети общего пользования (PSTN) функция отклонения анонимных вызовов (ACR) обычно используется для предотвращения нежелательных вызовов от телемаркетеров (также известных как спамеры). Поскольку телемаркетеры часто скрывают свою личность, отказ от анонимного вызова во многих (но не во всех) случаях дает желаемый эффект. Важно отметить, что описанный здесь код ответа, скорее всего, будет неэффективен для блокировки спама SIP-based. Причина в том, что злоумышленник может включить поле заголовка From и отображаемое имя, которое не является анонимным, но бессмысленным и недействительным. Без поля заголовка «Конфиденциальность» такой запрос не будет выглядеть анонимным и, следовательно, не будет заблокирован службой проверки анонимности. Борьба со спамом SIP-based — непростая задача. Читателя отсылаем к [sipping-spam] для обсуждения проблемы.</div></div></div><div id="b35" class="row"><div class="col"><div class="txt en">When anonymity services are being provided as a consequence of an anonymizer function acting as a back-to-back user agent (B2BUA) [RFC3323], and the anonymizer receives a 433 response, the anonymizer MUST NOT retry the request without anonymization unless it has been explicitly configured by the user to do so. In essence, the same rules that apply to a UA in processing of a 433 response apply to a network-based anonymization function, and for the same reasons.</div></div><div class="col"><div class="txt ru">Когда услуги анонимности предоставляются в результате функции анонимайзера, действующей в качестве последовательного пользовательского агента (B2BUA) [RFC3323], и анонимайзер получает ответ 433, анонимайзер НЕ ДОЛЖЕН повторять запрос без анонимизации, если это не было явно настроено пользователем для этого. По сути, те же правила, которые применяются к UA при обработке ответа 433, применимы и к сетевой функции анонимизации, и по тем же причинам.</div></div></div><div id="b36" class="row head"><div class="col"><div class="txt en">8. Acknowledgements</div></div><div class="col"><div class="txt ru">8. Благодарности</div></div></div><div id="b37" class="row"><div class="col"><div class="txt en">This document was motivated based on the requirements in [tispan-req], and has benefited from the concepts in [hautakorpi]. Thanks to Keith Drage, Paul Kyzivat, and John Elwell for their reviews of this document.</div></div><div class="col"><div class="txt ru">Этот документ был основан на требованиях [tispan-req] и опирался на концепции [hautakorpi]. Благодарим Кейта Дрейджа, Пола Кизивата и Джона Элвелла за рецензии на этот документ.</div></div></div><div id="b38" class="row head"><div class="col"><div class="txt en">9. References</div></div><div class="col"><div class="txt ru">9. Ссылки</div></div></div><div id="b39" class="row head"><div class="col"><div class="txt en">9.1. Normative References</div></div><div class="col"><div class="txt ru">9.1. Нормативные ссылки</div></div></div><div id="b40" class="row"><div class="col"><div class="txt en">[RFC3261] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[RFC3261] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b41" class="row"><div class="col"><div class="txt en">[RFC3323] Peterson, J., &quot;A Privacy Mechanism for the Session Initiation Protocol (SIP)&quot;, RFC 3323, November 2002.</div></div><div class="col"><div class="txt ru">[RFC3323] Peterson, J., «A Privacy Mechanism for the Session Initiation Protocol (SIP)», RFC 3323, ноябрь 2002.</div></div></div><div id="b42" class="row"><div class="col"><div class="txt en">[RFC2119] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[RFC2119] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b43" class="row"><div class="col"><div class="txt en">[RFC4474] Peterson, J. and C. Jennings, &quot;Enhancements for Authenticated Identity Management in the Session Initiation Protocol (SIP)&quot;, RFC 4474, August 2006.</div></div><div class="col"><div class="txt ru">[RFC4474] Peterson, J. and C. Jennings, «Enhancements for Authenticated Identity Management in the Session Initiation Protocol (SIP)», RFC 4474, август 2006.</div></div></div><div id="b44" class="row head"><div class="col"><div class="txt en">9.2. Informative References</div></div><div class="col"><div class="txt ru">9.2. Информативные ссылки</div></div></div><div id="b45" class="row"><div class="col"><div class="txt en">[RFC3325] Jennings, C., Peterson, J., and M. Watson, &quot;Private Extensions to the Session Initiation Protocol (SIP) for Asserted Identity within Trusted Networks&quot;, RFC 3325, November 2002.</div></div><div class="col"><div class="txt ru">[RFC3325] Jennings, C., Peterson, J., and M. Watson, «Private Extensions to the Session Initiation Protocol (SIP) for Asserted Identity within Trusted Networks», RFC 3325, ноябрь 2002.</div></div></div><div id="b46" class="row"><div class="col"><div class="txt en">[coexistence] Rosenberg, J., &quot;Coexistence of P-Asserted-ID and SIP Identity&quot;, Work in Progress, June 2006.</div></div><div class="col"><div class="txt ru">[coexistence] Rosenberg, J., «Coexistence of P-Asserted-ID and SIP Identity», Work in Progress, июнь 2006.</div></div></div><div id="b47" class="row"><div class="col"><div class="txt en">[tispan-req] Jesske, R., &quot;Input Requirements for the Session Initiation Protocol (SIP) in support for the European Telecommunications Standards Institute&quot;, Work in Progress, July 2007.</div></div><div class="col"><div class="txt ru">[tispan-req] Jesske, R., «Input Requirements for the Session Initiation Protocol (SIP) in support for the European Telecommunications Standards Institute», Work in Progress, июль 2007.</div></div></div><div id="b48" class="row"><div class="col"><div class="txt en">[hautakorpi] Hautakorpi, J. and G. Camarillo, &quot;Extending the Session Initiation Protocol Reason Header with Warning Codes&quot;, Work in Progress, October 2005.</div></div><div class="col"><div class="txt ru">[hautakorpi] Hautakorpi, J. and G. Camarillo, «Extending the Session Initiation Protocol Reason Header with Warning Codes», Work in Progress, октябрь 2005.</div></div></div><div id="b49" class="row"><div class="col"><div class="txt en">[RFC5057] Sparks, R., &quot;Multiple Dialog Usages in the Session Initiation Protocol&quot;, RFC in 5057, November 2007.</div></div><div class="col"><div class="txt ru">[RFC5057] Sparks, R., «Multiple Dialog Usages in the Session Initiation Protocol», RFC in 5057, ноябрь 2007.</div></div></div><div id="b50" class="row"><div class="col"><div class="txt en">[sipping-spam] Jennings, C. and J. Rosenberg, &quot;The Session Initiation Protocol (SIP) and Spam&quot;, Work in Progress, August 2007.</div></div><div class="col"><div class="txt ru">[sipping-spam] Jennings, C. and J. Rosenberg, «The Session Initiation Protocol (SIP) and Spam», Work in Progress, август 2007.</div></div></div><div id="b51" class="row"><div class="col"><div class="txt en">Author&#x27;s Address</div></div><div class="col"><div class="txt ru">Адрес автора</div></div></div><div id="b52" class="row"><div class="col"><div class="txt en">Jonathan Rosenberg Cisco Edison, NJ US</div></div><div class="col"><div class="txt ru">Джонатан Розенберг Cisco Эдисон, Нью-Джерси, США</div></div></div><div id="b53" class="row"><div class="col"><div class="txt en defitem">EMail: jdrosen@cisco.com URI: http://www.jdrosen.net Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: jdrosen@cisco.com URI: http://www.jdrosen.net Full Copyright Statement</div></div></div><div id="b54" class="row"><div class="col"><div class="txt en">Copyright (C) The IETF Trust (2007).</div></div><div class="col"><div class="txt ru">Авторские права (C) IETF Trust (2007).</div></div></div><div id="b55" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">На этот документ распространяются права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением случаев, изложенных в нем, авторы сохраняют все свои права.</div></div></div><div id="b56" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY, THE IETF TRUST AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Этот документ и информация, содержащаяся в нем, предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРУЮ ОН/ОНА ПРЕДСТАВЛЯЕТ ИЛИ СПОНИРУЕТСЯ (ЕСЛИ ЕСТЬ), ИНТЕРНЕТ-ОБЩЕСТВА, IETF TRUST И ЦЕЛЕВОЙ ГРУППЫ ИНТЕРНЕТ-ИНЖЕНЕРИРОВАНИЯ ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ НА ЛЮБЫЕ ГАРАНТИИ, ЧТО ИСПОЛЬЗОВАНИЕ ДАННОЙ ИНФОРМАЦИИ НЕ НАРУШИТ КАКИХ-ЛИБО ПРАВ ИЛИ ЛЮБЫХ ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ.</div></div></div><div id="b57" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b58" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции относительно действительности или объёма любых прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, или относительно того, в какой степени лицензия по таким правам может быть или не быть доступна; IETF также не заявляет, что предприняла какие-либо независимые усилия для выявления таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b59" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий прав интеллектуальной собственности, направленных в секретариат IETF, и любые гарантии предоставления лицензий, а также результат попытки получить общую лицензию или разрешение на использование таких исключительных прав реализаторами или пользователями настоящей спецификации можно получить у IETF в онлайновом репозитории IPR по адресу http://www.ietf.org/ipr.</div></div></div><div id="b60" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf-ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону обратить её внимание на любые авторские права, патенты или патентные заявки, или иные исключительные права, которые могут охватывать технологию, необходимую для реализации этого стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc5079.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=5079;window.ORIG_TXT="txt/rfc5079.txt";window.BLOCK_LINES=[[0,6],[1,11],[3,15],[5,23],[7,64],[8,77],[9,93],[11,98],[13,120],[14,128],[16,131],[17,140],[18,144],[19,151],[20,161],[22,180],[23,192],[24,196],[25,199],[26,201],[28,207],[30,212],[31,214],[32,230],[33,232],[34,238],[35,252],[37,262],[39,288],[40,290],[41,295],[42,298],[43,301],[44,305],[45,307],[46,312],[47,315],[48,320],[49,324],[50,327],[52,344],[53,349],[54,400],[55,402],[56,406],[58,416],[59,425],[60,432]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -87,6 +138,450 @@ Category: Standards Track                                  December 2007</div></
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

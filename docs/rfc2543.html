@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc2543.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -1535,6 +1572,20 @@ message sent            v                       :
         ctext    =  &lt; any TEXT-UTF8  excluding &quot;(&quot;  and &quot;)&quot;&gt;</div></div></div><div id="b1139" class="row"><div class="col"><div class="txt en">A string of text is parsed as a single word if it is quoted using double-quote marks.</div></div><div class="col"><div class="txt ru">Строка текста анализируется как одно слово, если она заключена в двойные кавычки.</div></div></div><div id="b1140" class="row"><div class="col"><div class="pre">        quoted-string  =  ( &lt;&quot;&gt; *(qdtext | quoted-pair ) &lt;&quot;&gt; )
         qdtext         =  &lt;any TEXT-UTF8 except &lt;&quot;&gt;&gt;</div></div><div class="col"><div class="pre">        quoted-string  =  ( &lt;&quot;&gt; *(qdtext | quoted-pair ) &lt;&quot;&gt; )
         qdtext         =  &lt;any TEXT-UTF8 except &lt;&quot;&gt;&gt;</div></div></div><div id="b1141" class="row"><div class="col"><div class="txt en">The backslash character (&quot;\&quot;) MAY be used as a single-character quoting mechanism only within quoted-string and comment constructs.</div></div><div class="col"><div class="txt ru">Символ обратной косой черты (&quot;\&quot;) МОЖЕТ использоваться в качестве механизма односимвольного цитирования только внутри конструкций строки в кавычках и комментариев.</div></div></div><div id="b1142" class="row"><div class="col"><div class="pre">        quoted-pair  =  &quot; \ &quot; CHAR</div></div><div class="col"><div class="pre">        quoted-pair  =  &quot; \ &quot; CHAR</div></div></div><div id="b1143" class="row head"><div class="col"><div class="txt en">D. Using SRV DNS Records</div></div><div class="col"><div class="txt ru">D. Использование записей SRV DNS</div></div></div><div id="b1144" class="row"><div class="col"><div class="txt en">The following procedure is experimental and relies on DNS SRV records (RFC 2052 [14]). The steps listed below are used in place of the two steps in section 1.4.2.</div></div><div class="col"><div class="txt ru">Следующая процедура является экспериментальной и основана на записях DNS SRV (RFC 2052 [14]). Шаги, перечисленные ниже, используются вместо двух шагов в разделе 1.4.2.</div></div></div><div id="b1145" class="row"><div class="col"><div class="txt en">If a step elicits no addresses, the client continues to the next step. However if a step elicits one or more addresses, but no SIP server at any of those addresses responds, then the client concludes the server is down and doesn&#x27;t continue on to the next step.</div></div><div class="col"><div class="txt ru">Если шаг не вызывает адресов, клиент переходит к следующему шагу. Однако если шаг вызывает один или несколько адресов, но ни один SIP-сервер ни по одному из этих адресов не отвечает, клиент приходит к выводу, что сервер не работает, и не переходит к следующему шагу.</div></div></div><div id="b1146" class="row"><div class="col"><div class="txt en">When SRV records are to be used, the protocol to use when querying for the SRV record is &quot;sip&quot;. SRV records contain port numbers for servers, in addition to IP addresses; the client always uses this port number when contacting the SIP server. Otherwise, the port number in the SIP URI is used, if present. If there is no port number in the URI, the default port, 5060, is used. 1. If the host portion of the Request-URI is an IP address, the client contacts the server at the given address. If the host portion of the Request-URI is not an IP address, the client proceeds to the next step. 2. The Request-URI is examined. If it contains an explicit port number, the next two steps are skipped. 3. The Request-URI is examined. If it does not specify a protocol (TCP or UDP), the client queries the name server for SRV records for both UDP (if supported by the client) and TCP (if supported by the client) SIP servers. The format of these queries is defined in RFC 2052 [14]. The results of the query or queries are merged together and ordered based on priority. Then, the searching technique outlined in RFC 2052 [14] is used to select servers in order. If DNS doesn&#x27;t return any records, the user goes to the last step. Otherwise, the user attempts to contact each server in the order listed. If no server is contacted, the user gives up. 4.</div></div><div class="col"><div class="txt ru">Если необходимо использовать записи SRV, при запросе записи SRV используется протокол «sip». Записи SRV помимо IP-адресов содержат номера портов серверов; клиент всегда использует этот номер порта при обращении к SIP-серверу. В противном случае используется номер порта в SIP URI, если он присутствует. Если в URI нет номера порта, используется порт по умолчанию — 5060. 1. Если хост-часть Request-URI представляет собой IP-адрес, клиент связывается с сервером по данному адресу. Если часть хоста Request-URI не является IP-адресом, клиент переходит к следующему шагу. 2. Проверяется Request-URI. Если он содержит явный номер порта, следующие два шага пропускаются. 3. Проверяется Request-URI. Если протокол (TCP или UDP) не указан, клиент запрашивает у сервера имен записи SRV как для UDP (если поддерживается клиентом), так и для TCP (если поддерживается клиентом) SIP-серверов. Формат этих запросов определен в RFC 2052 [14]. Результаты запроса или запросов объединяются и упорядочиваются в зависимости от приоритета. Затем для выбора серверов по порядку используется метод поиска, описанный в RFC 2052 [14]. Если DNS не возвращает никаких записей, пользователь переходит к последнему шагу. В противном случае пользователь пытается связаться с каждым сервером в указанном порядке. Если ни один сервер не связывается, пользователь сдается. 4.</div></div></div><div id="b1147" class="row"><div class="col"><div class="txt en">If the Request-URI specifies a protocol (TCP or UDP) that is supported by the client, the client queries the name server for SRV records for SIP servers of that protocol type only. If the client does not support the protocol specified in the Request-URI, it gives up. The searching technique outlined in RFC 2052 [14] is used to select servers from the DNS response in order. If DNS doesn&#x27;t return any records, the user goes to the last step. Otherwise, the user attempts to contact each server in the order listed. If no server is contacted, the user gives up. 5. The client queries the name server for address records for the host portion of the Request-URI. If there were no address records, the client stops, as it has been unable to locate a server. By address record, we mean A RR&#x27;s, AAAA RR&#x27;s, or their most modern equivalent.</div></div><div class="col"><div class="txt ru">Если Request-URI указывает протокол (TCP или UDP), который поддерживается клиентом, клиент запрашивает у сервера имен записи SRV только для SIP-серверов этого типа протокола. Если клиент не поддерживает протокол, указанный в Request-URI, он сдается. Техника поиска, описанная в RFC 2052 [14], используется для выбора серверов из ответа DNS по порядку. Если DNS не возвращает никаких записей, пользователь переходит к последнему шагу. В противном случае пользователь пытается связаться с каждым сервером в указанном порядке. Если ни один сервер не связывается, пользователь сдается. 5. Клиент запрашивает у сервера имен записи адресов для хостовой части Request-URI. Если записей адресов не было, клиент останавливается, так как не смог найти сервер. Под адресной записью мы подразумеваем записи A RR, AAAA RR или их самый современный эквивалент.</div></div></div><div id="b1148" class="row"><div class="col"><div class="txt en">A client MAY cache a successful DNS query result. A successful query is one which contained records in the answer, and a server was contacted at one of the addresses from the answer. When the client wishes to send a request to the same host, it starts the search as if it had just received this answer from the name server. The server uses the procedures specified in RFC1035 [15] regarding cache invalidation when the time-to-live of the DNS result expires. If the client does not find a SIP server among the addresses listed in the cached answer, it starts the search at the beginning of the sequence described above.</div></div><div class="col"><div class="txt ru">Клиент МОЖЕТ кэшировать успешный результат DNS-запроса. Успешным считается запрос, содержащий записи в ответе и обращение к серверу по одному из адресов из ответа. Когда клиент желает отправить запрос тому же хосту, он начинает поиск, как если бы он только что получил этот ответ от сервера имен. Сервер использует процедуры, указанные в RFC1035 [15], относительно аннулирования кэша по истечении времени жизни результата DNS. Если клиент не находит SIP-сервер среди адресов, перечисленных в кэшированном ответе, он начинает поиск с начала описанной выше последовательности.</div></div></div><div id="b1149" class="row"><div class="col"><div class="txt en">For example, consider a client that wishes to send a SIP request. The Request-URI for the destination is sip:user@company.com. The client only supports UDP. It would follow these steps:</div></div><div class="col"><div class="txt ru">Например, рассмотрим клиента, который хочет отправить SIP-запрос. Request-URI для места назначения: sip:user@company.com. Клиент поддерживает только UDP. Это будет следовать следующим шагам:</div></div></div><div id="b1150" class="row"><div class="col"><div class="txt en">1. The host portion is not an IP address, so the client goes to step 2 above.</div></div><div class="col"><div class="txt ru">1. Часть хоста не является IP-адресом, поэтому клиент переходит к шагу 2, указанному выше.</div></div></div><div id="b1151" class="row"><div class="col"><div class="txt en">2. The client does a DNS query of QNAME=&quot;sip.udp.company.com&quot;, QCLASS=IN, QTYPE=SRV. Since it doesn&#x27;t support TCP, it omits the TCP query. There were no addresses in the DNS response, so the client goes to the next step. 3. The client does a DNS query for A records for &quot;company.com&quot;. An address is found, so that client attempts to contact a server at that address at port 5060.</div></div><div class="col"><div class="txt ru">2. Клиент выполняет DNS-запрос QNAME=&quot;sip.udp.company.com&quot;, QCLASS=IN, QTYPE=SRV. Поскольку он не поддерживает TCP, он опускает запрос TCP. В ответе DNS не было адресов, поэтому клиент переходит к следующему шагу. 3. Клиент выполняет DNS-запрос для записей A для «company.com». Адрес найден, и клиент пытается связаться с сервером по этому адресу через порт 5060.</div></div></div><div id="b1152" class="row head"><div class="col"><div class="txt en">E. IANA Considerations</div></div><div class="col"><div class="txt ru">E. Вопросы IANA</div></div></div><div id="b1153" class="row"><div class="col"><div class="txt en">Section 4.4 describes a name space and mechanism for registering SIP options.</div></div><div class="col"><div class="txt ru">Раздел 4.4 описывает пространство имен и механизм регистрации опций SIP.</div></div></div><div id="b1154" class="row"><div class="col"><div class="txt en">Section 6.41 describes the name space for registering SIP warn-codes.</div></div><div class="col"><div class="txt ru">Раздел 6.41 описывает пространство имен для регистрации кодов предупреждений SIP.</div></div></div><div id="b1155" class="row head"><div class="col"><div class="txt en">F. Acknowledgments</div></div><div class="col"><div class="txt ru">F. Благодарности</div></div></div><div id="b1156" class="row"><div class="col"><div class="txt en">We wish to thank the members of the IETF MMUSIC WG for their comments and suggestions. Detailed comments were provided by Anders Kristensen, Jim Buller, Dave Devanathan, Yaron Goland, Christian Huitema, Gadi Karmi, Jonathan Lennox, Keith Moore, Vern Paxson, Moshe J. Sambol, and Eric Tremblay.</div></div><div class="col"><div class="txt ru">Мы хотели бы поблагодарить членов рабочей группы IETF MMUSIC за их комментарии и предложения. Подробные комментарии предоставили Anders Kristensen, Jim Buller, Dave Devanathan, Yaron Goland, Christian Huitema, Gadi Karmi, Jonathan Lennox, Keith Moore, Vern Paxson, Moshe J. Sambol и Eric Tremblay.</div></div></div><div id="b1157" class="row"><div class="col"><div class="txt en">This work is based, inter alia, on [37,38].</div></div><div class="col"><div class="txt ru">Настоящая работа основана, среди прочего, на [37,38].</div></div></div><div id="b1158" class="row head"><div class="col"><div class="txt en">G. Authors&#x27; Addresses</div></div><div class="col"><div class="txt ru">G. Адреса авторов</div></div></div><div id="b1159" class="row"><div class="col"><div class="txt en">Mark Handley AT&amp;T Center for Internet Research at ISCI (ACIRI) 1947 Center St., Suite 600 Berkeley, CA 94704-119 USA Email: mjh@aciri.org</div></div><div class="col"><div class="txt ru">Марк Хэндли Центр интернет-исследований AT&amp;T при ISCI (ACIRI) 1947 Center St., Suite 600 Berkeley, CA 94704-119, США Эл. почта: mjh@aciri.org</div></div></div><div id="b1160" class="row"><div class="col"><div class="txt en">Henning Schulzrinne Dept. of Computer Science Columbia University 1214 Amsterdam Avenue New York, NY 10027 USA Email: schulzrinne@cs.columbia.edu</div></div><div class="col"><div class="txt ru">Henning Schulzrinne. Dept. of Computer Science, Columbia University, 1214 Amsterdam Avenue, New York, NY 10027, USA. Эл. почта: schulzrinne@cs.columbia.edu</div></div></div><div id="b1161" class="row"><div class="col"><div class="txt en">Eve Schooler Computer Science Department 256-80 California Institute of Technology Pasadena, CA 91125 USA Email: schooler@cs.caltech.edu</div></div><div class="col"><div class="txt ru">Eve Schooler. Computer Science Department 256-80, California Institute of Technology, Pasadena, CA 91125, USA. Эл. почта: schooler@cs.caltech.edu</div></div></div><div id="b1162" class="row"><div class="col"><div class="txt en">Jonathan Rosenberg Lucent Technologies, Bell Laboratories Rm. 4C-526 101 Crawfords Corner Road Holmdel, NJ 07733 USA Email: jdrosen@bell-labs.com</div></div><div class="col"><div class="txt ru">Jonathan Rosenberg. Lucent Technologies, Bell Laboratories, Rm. 4C-526, 101 Crawfords Corner Road, Holmdel, NJ 07733, USA. Эл. почта: jdrosen@bell-labs.com</div></div></div><div id="b1163" class="row head"><div class="col"><div class="txt en">H. Bibliography</div></div><div class="col"><div class="txt ru">H. Библиография</div></div></div><div id="b1164" class="row"><div class="col"><div class="txt en">[1] Pandya, R., &quot;Emerging mobile and personal communication systems,&quot; IEEE Communications Magazine , vol. 33, pp. 44--52, June 1995.</div></div><div class="col"><div class="txt ru">[1] Pandya, R., &quot;Emerging mobile and personal communication systems,&quot; IEEE Communications Magazine , vol. 33, pp. 44--52, июнь 1995.</div></div></div><div id="b1165" class="row"><div class="col"><div class="txt en">[2] Braden, B., Zhang, L., Berson, S., Herzog, S. and S. Jamin, &quot;Resource ReSerVation protocol (RSVP) -- version 1 functional specification&quot;, RFC 2205, October 1997.</div></div><div class="col"><div class="txt ru">[2] Braden, B., Zhang, L., Berson, S., Herzog, S. and S. Jamin, &quot;Resource ReSerVation protocol (RSVP) -- version 1 functional specification&quot;, RFC 2205, октябрь 1997.</div></div></div><div id="b1166" class="row"><div class="col"><div class="txt en">[3] Schulzrinne, H., Casner, S., Frederick, R. and V. Jacobson, &quot;RTP: a transport protocol for real-time applications&quot;, RFC 1889, Internet Engineering Task Force, Jan. 1996.</div></div><div class="col"><div class="txt ru">[3] Schulzrinne, H., Casner, S., Frederick, R. and V. Jacobson, &quot;RTP: a transport protocol for real-time applications&quot;, RFC 1889, Internet Engineering Task Force, Jan. 1996.</div></div></div><div id="b1167" class="row"><div class="col"><div class="txt en">[4] Schulzrinne, H., Lanphier, R. and A. Rao, &quot;Real time streaming protocol (RTSP)&quot;, RFC 2326, April 1998.</div></div><div class="col"><div class="txt ru">[4] Schulzrinne, H., Lanphier, R. and A. Rao, &quot;Real time streaming protocol (RTSP)&quot;, RFC 2326, апрель 1998.</div></div></div><div id="b1168" class="row"><div class="col"><div class="txt en">[5] Handley, M., &quot;SAP: Session announcement protocol,&quot; Internet Draft, Internet Engineering Task Force, Nov. 1996. Work in progress.</div></div><div class="col"><div class="txt ru">[5] Handley, M., &quot;SAP: Session announcement protocol,&quot; Internet Draft, Internet Engineering Task Force, Nov. 1996. Работа в процессе.</div></div></div><div id="b1169" class="row"><div class="col"><div class="txt en">[6] Handley, M. and V. Jacobson, &quot;SDP: session description protocol&quot;, RFC 2327, April 1998.</div></div><div class="col"><div class="txt ru">[6] Handley, M. and V. Jacobson, &quot;SDP: session description protocol&quot;, RFC 2327, апрель 1998.</div></div></div><div id="b1170" class="row"><div class="col"><div class="txt en">[7] International Telecommunication Union, &quot;Visual telephone systems and equipment for local area networks which provide a non- guaranteed quality of service,&quot; Recommendation H.323, Telecommunication Standardization Sector of ITU, Geneva, Switzerland, May 1996.</div></div><div class="col"><div class="txt ru">[7] International Telecommunication Union, &quot;Visual telephone systems and equipment for local area networks which provide a non- guaranteed quality of service,&quot; Recommendation H.323, Telecommunication Standardization Sector of ITU, Geneva, Switzerland, май 1996.</div></div></div><div id="b1171" class="row"><div class="col"><div class="txt en">[8] International Telecommunication Union, &quot;Control protocol for multimedia communication,&quot; Recommendation H.245, Telecommunication Standardization Sector of ITU, Geneva, Switzerland, Feb. 1998.</div></div><div class="col"><div class="txt ru">[8] International Telecommunication Union, &quot;Control protocol for multimedia communication,&quot; Recommendation H.245, Telecommunication Standardization Sector of ITU, Geneva, Switzerland, Feb. 1998.</div></div></div><div id="b1172" class="row"><div class="col"><div class="txt en">[9] International Telecommunication Union, &quot;Media stream packetization and synchronization on non-guaranteed quality of service LANs,&quot; Recommendation H.225.0, Telecommunication Standardization Sector of ITU, Geneva, Switzerland, Nov. 1996.</div></div><div class="col"><div class="txt ru">[9] International Telecommunication Union, &quot;Media stream packetization and synchronization on non-guaranteed quality of service LANs,&quot; Recommendation H.225.0, Telecommunication Standardization Sector of ITU, Geneva, Switzerland, Nov. 1996.</div></div></div><div id="b1173" class="row"><div class="col"><div class="txt en">[10] Bradner, S., &quot;Key words for use in RFCs to indicate requirement levels&quot;, BCP 14, RFC 2119, Mardch 1997.</div></div><div class="col"><div class="txt ru">[10] Bradner, S., &quot;Key words for use in RFCs to indicate requirement levels&quot;, BCP 14, RFC 2119, Mardch 1997.</div></div></div><div id="b1174" class="row"><div class="col"><div class="txt en">[11] Fielding, R., Gettys, J., Mogul, J., Nielsen, H. and T. Berners-Lee, &quot;Hypertext transfer protocol -- HTTP/1.1&quot;, RFC 2068, January 1997.</div></div><div class="col"><div class="txt ru">[11] Fielding, R., Gettys, J., Mogul, J., Nielsen, H. and T. Berners-Lee, &quot;Hypertext transfer protocol -- HTTP/1.1&quot;, RFC 2068, январь 1997.</div></div></div><div id="b1175" class="row"><div class="col"><div class="txt en">[12] Berners-Lee, T., Fielding, R. and L. Masinter, &quot;Uniform resource identifiers (URI): generic syntax&quot;, RFC 2396, August 1998.</div></div><div class="col"><div class="txt ru">[12] Berners-Lee, T., Fielding, R. and L. Masinter, &quot;Uniform resource identifiers (URI): generic syntax&quot;, RFC 2396, август 1998.</div></div></div><div id="b1176" class="row"><div class="col"><div class="txt en">[13] Berners-Lee, T., Masinter, L. and M. McCahill, &quot;Uniform resource locators (URL)&quot;, RFC 1738, December 1994.</div></div><div class="col"><div class="txt ru">[13] Berners-Lee, T., Masinter, L. and M. McCahill, &quot;Uniform resource locators (URL)&quot;, RFC 1738, декабрь 1994.</div></div></div><div id="b1177" class="row"><div class="col"><div class="txt en">[14] Gulbrandsen, A. and P. Vixie, &quot;A DNS RR for specifying the location of services (DNS SRV)&quot;, RFC 2052, October 1996.</div></div><div class="col"><div class="txt ru">[14] Gulbrandsen, A. and P. Vixie, &quot;A DNS RR for specifying the location of services (DNS SRV)&quot;, RFC 2052, октябрь 1996.</div></div></div><div id="b1178" class="row"><div class="col"><div class="txt en">[15] Mockapetris, P., &quot;Domain names - implementation and specification&quot;, STD 13, RFC 1035, Noveberm 1997.</div></div><div class="col"><div class="txt ru">[15] Mockapetris, P., &quot;Domain names - implementation and specification&quot;, STD 13, RFC 1035, Noveberm 1997.</div></div></div><div id="b1179" class="row"><div class="col"><div class="txt en">[16] Hamilton, M. and R. Wright, &quot;Use of DNS aliases for network services&quot;, RFC 2219, October 1997.</div></div><div class="col"><div class="txt ru">[16] Hamilton, M. and R. Wright, &quot;Use of DNS aliases for network services&quot;, RFC 2219, октябрь 1997.</div></div></div><div id="b1180" class="row"><div class="col"><div class="txt en">[17] Zimmerman, D., &quot;The finger user information protocol&quot;, RFC 1288, December 1991.</div></div><div class="col"><div class="txt ru">[17] Zimmerman, D., &quot;The finger user information protocol&quot;, RFC 1288, декабрь 1991.</div></div></div><div id="b1181" class="row"><div class="col"><div class="txt en">[18] Williamson, S., Kosters, M., Blacka, D., Singh, J. and K. Zeilstra, &quot;Referral whois (rwhois) protocol V1.5&quot;, RFC 2167, June 1997.</div></div><div class="col"><div class="txt ru">[18] Williamson, S., Kosters, M., Blacka, D., Singh, J. and K. Zeilstra, &quot;Referral whois (rwhois) protocol V1.5&quot;, RFC 2167, июнь 1997.</div></div></div><div id="b1182" class="row"><div class="col"><div class="txt en">[19] Yeong, W., Howes, T. and S. Kille, &quot;Lightweight directory access protocol&quot;, RFC 1777, March 1995.</div></div><div class="col"><div class="txt ru">[19] Yeong, W., Howes, T. and S. Kille, &quot;Lightweight directory access protocol&quot;, RFC 1777, март 1995.</div></div></div><div id="b1183" class="row"><div class="col"><div class="txt en">[20] Schooler, E., &quot;A multicast user directory service for synchronous rendezvous,&quot; Master&#x27;s Thesis CS-TR-96-18, Department of Computer Science, California Institute of Technology, Pasadena, California, Aug. 1996.</div></div><div class="col"><div class="txt ru">[20] Schooler, E., &quot;A multicast user directory service for synchronous rendezvous,&quot; Master&#x27;s Thesis CS-TR-96-18, Department of Computer Science, California Institute of Technology, Pasadena, California, Aug. 1996.</div></div></div><div id="b1184" class="row"><div class="col"><div class="txt en">[21] Yergeau, F., &quot;UTF-8, a transformation format of ISO 10646&quot;, RFC</div></div><div class="col"><div class="txt ru">[21] Yergeau, F., &quot;UTF-8, a transformation format of ISO 10646&quot;, RFC</div></div></div><div id="b1185" class="row"><div class="col"><div class="pre">        2279, January 1998.</div></div><div class="col"><div class="pre">        2279, January 1998.</div></div></div><div id="b1186" class="row"><div class="col"><div class="txt en">[22] Stevens, W., TCP/IP illustrated: the protocols , vol. 1. Reading, Massachusetts: Addison-Wesley, 1994.</div></div><div class="col"><div class="txt ru">[22] Stevens, W., TCP/IP illustrated: the protocols , vol. 1. Reading, Massachusetts: Addison-Wesley, 1994.</div></div></div><div id="b1187" class="row"><div class="col"><div class="txt en">[23] Mogul, J. and S. Deering, &quot;Path MTU discovery&quot;, RFC 1191, November 1990.</div></div><div class="col"><div class="txt ru">[23] Mogul, J. and S. Deering, &quot;Path MTU discovery&quot;, RFC 1191, ноябрь 1990.</div></div></div><div id="b1188" class="row"><div class="col"><div class="txt en">[24] Crocker, D., &quot;Standard for the format of ARPA internet text messages&quot;, RFC STD 11, RFC 822, August 1982.</div></div><div class="col"><div class="txt ru">[24] Crocker, D., &quot;Standard for the format of ARPA internet text messages&quot;, RFC STD 11, RFC 822, август 1982.</div></div></div><div id="b1189" class="row"><div class="col"><div class="txt en">[25] Meyer, D., &quot;Administratively scoped IP multicast&quot;, RFC 2365,</div></div><div class="col"><div class="txt ru">[25] Meyer, D., &quot;Administratively scoped IP multicast&quot;, RFC 2365,</div></div></div><div id="b1190" class="row"><div class="col"><div class="pre">        July 1998.</div></div><div class="col"><div class="pre">        July 1998.</div></div></div><div id="b1191" class="row"><div class="col"><div class="txt en">[26] Schulzrinne, H., &quot;RTP profile for audio and video conferences with minimal control&quot;, RFC 1890, January 1996</div></div><div class="col"><div class="txt ru">[26] Schulzrinne, H., &quot;RTP profile for audio and video conferences with minimal control&quot;, RFC 1890, январь 1996</div></div></div><div id="b1192" class="row"><div class="col"><div class="txt en">[27] Eastlake, D., Crocker, S. and J. Schiller, &quot;Randomness recommendations for security&quot;, RFC 1750, December 1994.</div></div><div class="col"><div class="txt ru">[27] Eastlake, D., Crocker, S. and J. Schiller, &quot;Randomness recommendations for security&quot;, RFC 1750, декабрь 1994.</div></div></div><div id="b1193" class="row"><div class="col"><div class="txt en">[28] Hoffman, P., Masinter, L. and J. Zawinski, &quot;The mailto URL scheme&quot;, RFC 2368, July 1998.</div></div><div class="col"><div class="txt ru">[28] Hoffman, P., Masinter, L. and J. Zawinski, &quot;The mailto URL scheme&quot;, RFC 2368, июль 1998.</div></div></div><div id="b1194" class="row"><div class="col"><div class="txt en">[29] Braden, B., &quot;Requirements for internet hosts - application and support&quot;, STD 3, RFC 1123, October 1989.</div></div><div class="col"><div class="txt ru">[29] Braden, B., &quot;Requirements for internet hosts - application and support&quot;, STD 3, RFC 1123, октябрь 1989.</div></div></div><div id="b1195" class="row"><div class="col"><div class="txt en">[30] Palme, J., &quot;Common internet message headers&quot;, RFC 2076, February</div></div><div class="col"><div class="txt ru">[30] Palme, J., &quot;Common internet message headers&quot;, RFC 2076, февраль</div></div></div><div id="b1196" class="row"><div class="col"><div class="pre">        1997.</div></div><div class="col"><div class="pre">        1997.</div></div></div><div id="b1197" class="row"><div class="col"><div class="txt en">[31] Alvestrand, H., &quot;IETF policy on character sets and languages&quot;, RFC 2277, January 1998.</div></div><div class="col"><div class="txt ru">[31] Alvestrand, H., &quot;IETF policy on character sets and languages&quot;, RFC 2277, январь 1998.</div></div></div><div id="b1198" class="row"><div class="col"><div class="txt en">[32] Elkins, M., &quot;MIME security with pretty good privacy (PGP)&quot;, RFC</div></div><div class="col"><div class="txt ru">[32] Elkins, M., &quot;MIME security with pretty good privacy (PGP)&quot;, RFC</div></div></div><div id="b1199" class="row"><div class="col"><div class="pre">        2015, October 1996.</div></div><div class="col"><div class="pre">        2015, October 1996.</div></div></div><div id="b1200" class="row"><div class="col"><div class="txt en">[33] Atkins, D., Stallings, W. and P. Zimmermann, &quot;PGP message exchange formats&quot;, RFC 1991, August 1996.</div></div><div class="col"><div class="txt ru">[33] Atkins, D., Stallings, W. and P. Zimmermann, &quot;PGP message exchange formats&quot;, RFC 1991, август 1996.</div></div></div><div id="b1201" class="row"><div class="col"><div class="txt en">[34] Atkinson, R., &quot;Security architecture for the internet protocol&quot;, RFC 2401, November 1998.</div></div><div class="col"><div class="txt ru">[34] Atkinson, R., &quot;Security architecture for the internet protocol&quot;, RFC 2401, ноябрь 1998.</div></div></div><div id="b1202" class="row"><div class="col"><div class="txt en">[35] Allen, C. and T. Dierks, &quot;The TLS protocol version 1.0,&quot; RFC</div></div><div class="col"><div class="txt ru">[35] Allen, C. and T. Dierks, &quot;The TLS protocol version 1.0,&quot; RFC</div></div></div><div id="b1203" class="row"><div class="col"><div class="pre">        2246, January 1999.</div></div><div class="col"><div class="pre">        2246, January 1999.</div></div></div><div id="b1204" class="row"><div class="col"><div class="txt en">[36] Franks, J., Hallam-Baker, P., Hostetler, J., Lawrence, S., Leach, P., Luotonen, A. and L. Stewart, &quot;HTTP authentication: Basic and digest access authentication,&quot; Internet Draft, Internet Engineering Task Force, Sept. 1998. Work in progress.</div></div><div class="col"><div class="txt ru">[36] Franks, J., Hallam-Baker, P., Hostetler, J., Lawrence, S., Leach, P., Luotonen, A. and L. Stewart, &quot;HTTP authentication: Basic and digest access authentication,&quot; Internet Draft, Internet Engineering Task Force, Sept. 1998. Работа в процессе.</div></div></div><div id="b1205" class="row"><div class="col"><div class="txt en">[37] Schooler, E., &quot;Case study: multimedia conference control in a packet-switched teleconferencing system,&quot; Journal of Internetworking: Research and Experience , vol. 4, pp. 99--120, June 1993. ISI reprint series ISI/RS-93-359.</div></div><div class="col"><div class="txt ru">[37] Schooler, E., &quot;Case study: multimedia conference control in a packet-switched teleconferencing system,&quot; Journal of Internetworking: Research and Experience , vol. 4, pp. 99--120, июнь 1993. ISI reprint series ISI/RS-93-359.</div></div></div><div id="b1206" class="row"><div class="col"><div class="txt en">[38] Schulzrinne, H., &quot;Personal mobility for multimedia services in the Internet,&quot; in European Workshop on Interactive Distributed Multimedia Systems and Services (IDMS) , (Berlin, Germany), Mar. 1996.</div></div><div class="col"><div class="txt ru">[38] Schulzrinne, H., &quot;Personal mobility for multimedia services in the Internet,&quot; in European Workshop on Interactive Distributed Multimedia Systems and Services (IDMS) , (Berlin, Germany), Mar. 1996.</div></div></div><div id="b1207" class="row"><div class="col"><div class="txt en">Full Copyright Statement</div></div><div class="col"><div class="txt ru">Полное заявление об авторских правах</div></div></div><div id="b1208" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (1999). All Rights Reserved.</div></div><div class="col"><div class="txt ru">Copyright (C) The Internet Society (1999). All Rights Reserved. (Все права защищены.)</div></div></div><div id="b1209" class="row"><div class="col"><div class="txt en">This document and translations of it may be copied and furnished to others, and derivative works that comment on or otherwise explain it or assist in its implementation may be prepared, copied, published and distributed, in whole or in part, without restriction of any kind, provided that the above copyright notice and this paragraph are included on all such copies and derivative works. However, this document itself may not be modified in any way, such as by removing the copyright notice or references to the Internet Society or other Internet organizations, except as needed for the purpose of developing Internet standards in which case the procedures for copyrights defined in the Internet Standards process must be followed, or as required to translate it into languages other than English.</div></div><div class="col"><div class="txt ru">Этот документ и его переводы могут быть скопированы и предоставлены другим лицам, а производные работы, которые комментируют или иным образом объясняют его или помогают в его реализации, могут быть подготовлены, скопированы, опубликованы и распространены полностью или частично без каких-либо ограничений при условии, что вышеуказанное уведомление об авторских правах и этот параграф включены во все такие копии и производные работы. Однако сам этот документ не может быть каким-либо образом изменен, например, путем удаления уведомления об авторских правах или ссылок на Интернет-сообщество или другие Интернет-организации, за исключением случаев, когда это необходимо для целей разработки Интернет-стандартов, и в этом случае необходимо соблюдать процедуры авторских прав, определенные в процессе Интернет-стандартов, или когда требуется перевести его на языки, отличные от английского.</div></div></div><div id="b1210" class="row"><div class="col"><div class="txt en">The limited permissions granted above are perpetual and will not be revoked by the Internet Society or its successors or assigns.</div></div><div class="col"><div class="txt ru">Ограниченные разрешения, предоставленные выше, являются бессрочными и не могут быть отозваны Интернет-сообществом, его преемниками или правопреемниками.</div></div></div><div id="b1211" class="row"><div class="col"><div class="txt en">This document and the information contained herein is provided on an &quot;AS IS&quot; basis and THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Этот документ и содержащаяся в нем информация предоставляются на условиях «КАК ЕСТЬ», и ИНТЕРНЕТ-ОБЩЕСТВО И ИНЖЕНЕРНАЯ ЦЕЛЕВАЯ ГРУППА ИНТЕРНЕТА ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБЫМИ ГАРАНТИЯМИ, ЧТО ИСПОЛЬЗОВАНИЕ ИНФОРМАЦИИ, ИЗЛОЖЕННОЙ ЗДЕСЬ, НЕ НАРУШАЕТ КАКИХ-ЛИБО ПРАВ ИЛИ ПОДРАЗУМЕВАЕМЫХ ПРАВ. ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc2543.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=2543;window.ORIG_TXT="txt/rfc2543.txt";window.BLOCK_LINES=[[0,6],[1,16],[3,20],[5,28],[7,32],[9,45],[12,45],[13,356],[14,362],[15,375],[16,378],[17,381],[19,384],[20,387],[21,398],[22,400],[23,405],[24,417],[25,425],[26,429],[27,434],[29,440],[31,456],[32,463],[33,472],[35,475],[36,479],[37,486],[38,489],[39,493],[40,497],[41,510],[42,513],[43,519],[44,521],[45,528],[46,535],[47,539],[48,546],[49,552],[50,566],[51,570],[52,575],[53,585],[54,594],[55,597],[56,600],[57,603],[58,608],[59,611],[60,627],[61,641],[63,646],[65,658],[66,664],[67,684],[69,694],[70,699],[71,711],[72,722],[73,759],[75,769],[76,795],[77,802],[79,807],[80,815],[81,829],[82,857],[83,886],[84,890],[85,908],[87,913],[88,925],[89,933],[90,945],[92,964],[93,970],[95,978],[98,986],[100,994],[101,998],[102,1018],[103,1063],[104,1070],[105,1075],[107,1084],[109,1093],[110,1100],[111,1104],[112,1109],[113,1130],[114,1132],[115,1133],[116,1134],[117,1135],[118,1144],[119,1145],[122,1164],[123,1168],[124,1171],[126,1187],[127,1190],[129,1193],[130,1200],[131,1202],[132,1213],[133,1219],[134,1225],[135,1241],[136,1257],[137,1261],[138,1265],[139,1274],[140,1279],[141,1283],[142,1294],[143,1307],[144,1310],[145,1322],[146,1327],[147,1331],[149,1337],[150,1356],[151,1358],[152,1365],[153,1374],[154,1382],[155,1395],[156,1421],[158,1427],[159,1431],[161,1441],[162,1448],[165,1506],[167,1529],[168,1539],[169,1542],[170,1547],[171,1561],[173,1575],[174,1585],[175,1589],[176,1600],[177,1610],[179,1615],[180,1633],[182,1638],[183,1645],[184,1648],[186,1653],[187,1658],[188,1665],[189,1674],[190,1702],[192,1707],[193,1710],[194,1722],[195,1727],[196,1741],[197,1747],[198,1750],[199,1754],[200,1766],[201,1769],[202,1773],[203,1774],[204,1778],[205,1803],[206,1808],[207,1813],[208,1817],[209,1823],[210,1834],[211,1840],[212,1843],[213,1859],[215,1863],[216,1868],[217,1874],[218,1882],[219,1890],[220,1898],[222,1915],[224,1924],[227,1934],[229,1947],[230,1950],[231,1965],[232,1970],[233,1975],[234,1977],[236,1985],[237,1991],[238,1999],[240,2004],[242,2023],[243,2032],[244,2043],[245,2048],[247,2051],[249,2054],[250,2057],[251,2060],[253,2063],[254,2065],[255,2082],[256,2099],[257,2106],[258,2112],[259,2120],[260,2135],[261,2160],[262,2163],[263,2171],[265,2176],[266,2191],[267,2197],[268,2200],[269,2210],[270,2216],[271,2226],[272,2231],[274,2246],[275,2276],[276,2278],[277,2286],[279,2291],[280,2302],[281,2328],[282,2331],[284,2338],[286,2359],[287,2365],[289,2374],[290,2379],[292,2388],[294,2393],[295,2413],[296,2422],[297,2434],[299,2438],[300,2443],[302,2450],[304,2456],[306,2471],[308,2484],[310,2489],[312,2502],[313,2509],[315,2527],[316,2533],[317,2544],[318,2549],[319,2555],[320,2565],[321,2592],[322,2597],[323,2599],[325,2604],[327,2610],[328,2615],[329,2616],[330,2625],[331,2647],[332,2651],[333,2657],[334,2658],[335,2668],[336,2676],[337,2677],[338,2705],[339,2710],[340,2715],[341,2718],[342,2722],[343,2723],[344,2730],[345,2740],[346,2744],[347,2748],[348,2749],[349,2753],[350,2755],[352,2764],[354,2774],[355,2778],[356,2786],[357,2789],[358,2793],[360,2811],[363,2825],[364,2839],[366,2846],[367,2861],[368,2863],[370,2870],[371,2886],[372,2891],[373,2896],[374,2926],[375,2932],[376,2941],[380,2954],[381,2961],[382,2978],[384,2984],[385,2994],[386,3006],[387,3029],[388,3034],[389,3042],[390,3059],[391,3063],[393,3070],[394,3073],[395,3089],[396,3100],[397,3112],[398,3114],[400,3121],[401,3128],[402,3147],[404,3157],[405,3163],[406,3167],[407,3172],[409,3180],[410,3203],[411,3211],[412,3217],[413,3222],[414,3229],[415,3235],[416,3240],[417,3243],[419,3258],[420,3269],[421,3272],[422,3279],[426,3291],[428,3314],[429,3319],[430,3324],[432,3330],[433,3333],[435,3344],[436,3349],[437,3353],[438,3375],[440,3383],[441,3389],[442,3398],[444,3403],[445,3409],[447,3423],[448,3429],[449,3432],[450,3441],[451,3445],[452,3450],[453,3456],[454,3460],[455,3463],[458,3479],[460,3493],[461,3497],[462,3513],[464,3520],[465,3533],[466,3538],[467,3541],[468,3546],[470,3553],[471,3561],[472,3566],[474,3580],[475,3591],[476,3596],[478,3601],[479,3606],[481,3614],[483,3620],[485,3633],[487,3647],[488,3658],[489,3662],[491,3667],[492,3676],[493,3684],[494,3690],[495,3718],[496,3720],[497,3723],[498,3727],[499,3731],[500,3733],[502,3759],[503,3763],[505,3772],[507,3778],[509,3785],[510,3796],[511,3802],[512,3822],[513,3828],[514,3832],[515,3836],[517,3844],[518,3857],[519,3869],[521,3878],[522,3881],[523,3885],[524,3890],[525,3900],[526,3906],[528,3912],[529,3915],[530,3932],[531,3938],[533,3945],[534,3959],[535,3969],[536,3970],[538,3984],[539,3985],[540,3987],[541,4001],[543,4006],[544,4012],[545,4021],[546,4023],[547,4044],[548,4050],[549,4053],[550,4058],[551,4066],[552,4069],[553,4072],[554,4075],[555,4078],[556,4081],[557,4093],[558,4096],[559,4099],[560,4102],[561,4106],[562,4110],[563,4117],[565,4123],[567,4130],[568,4136],[570,4156],[572,4166],[574,4180],[576,4186],[577,4189],[578,4191],[579,4207],[581,4217],[583,4221],[584,4224],[585,4226],[586,4228],[587,4231],[588,4234],[590,4239],[591,4244],[592,4248],[593,4263],[594,4268],[595,4285],[596,4287],[597,4293],[598,4295],[600,4303],[601,4319],[603,4326],[605,4333],[607,4337],[608,4339],[609,4341],[611,4345],[613,4350],[614,4355],[615,4357],[616,4375],[617,4379],[618,4381],[619,4389],[620,4393],[621,4395],[623,4402],[625,4409],[626,4415],[627,4417],[628,4431],[629,4436],[630,4440],[631,4442],[632,4445],[633,4447],[634,4453],[635,4455],[636,4458],[637,4460],[638,4471],[639,4487],[640,4493],[641,4495],[642,4498],[643,4500],[644,4504],[645,4506],[646,4511],[648,4519],[649,4523],[650,4528],[651,4530],[652,4546],[654,4556],[656,4566],[657,4570],[658,4572],[659,4576],[660,4578],[662,4585],[663,4599],[664,4606],[665,4610],[666,4612],[667,4616],[668,4618],[670,4629],[671,4634],[672,4636],[673,4655],[674,4659],[675,4661],[676,4665],[677,4667],[678,4671],[681,4685],[682,4691],[684,4715],[686,4724],[687,4727],[689,4734],[690,4741],[691,4753],[692,4765],[693,4775],[694,4786],[697,4796],[699,4801],[700,4806],[701,4810],[702,4828],[704,4836],[705,4843],[706,4848],[707,4858],[710,4891],[711,4895],[713,4902],[714,4908],[715,4915],[716,4933],[718,4951],[719,4957],[720,4963],[721,4967],[722,4972],[725,4999],[726,5022],[727,5026],[728,5050],[730,5058],[732,5062],[733,5088],[735,5103],[736,5109],[737,5115],[738,5124],[739,5138],[740,5161],[741,5187],[742,5215],[744,5247],[745,5249],[746,5257],[748,5274],[749,5279],[751,5288],[753,5297],[754,5303],[756,5309],[758,5322],[760,5334],[762,5351],[764,5378],[766,5392],[767,5395],[768,5398],[769,5403],[771,5411],[773,5417],[775,5438],[777,5443],[778,5451],[779,5454],[780,5458],[781,5466],[783,5472],[784,5475],[786,5494],[788,5500],[789,5507],[791,5511],[792,5518],[794,5523],[796,5546],[797,5556],[799,5571],[800,5576],[801,5581],[803,5590],[804,5606],[805,5622],[806,5625],[807,5627],[808,5661],[809,5688],[810,5721],[812,5744],[813,5750],[814,5752],[815,5753],[816,5768],[817,5772],[818,5776],[819,5781],[820,5782],[821,5785],[822,5791],[823,5796],[827,5807],[828,5813],[829,5824],[830,5827],[831,5830],[832,5841],[833,5848],[834,5854],[835,5886],[836,5896],[837,5917],[838,5922],[839,5942],[841,5962],[842,5976],[844,5994],[845,5999],[847,6005],[849,6013],[850,6037],[852,6054],[853,6061],[854,6071],[855,6075],[856,6085],[857,6093],[858,6117],[859,6119],[860,6129],[861,6136],[862,6138],[863,6145],[864,6189],[865,6194],[866,6199],[868,6218],[869,6223],[870,6236],[871,6240],[872,6247],[873,6256],[875,6274],[877,6281],[879,6291],[881,6300],[882,6310],[883,6316],[885,6331],[886,6336],[887,6338],[889,6344],[890,6348],[892,6359],[893,6363],[895,6369],[896,6372],[897,6384],[898,6387],[899,6390],[900,6393],[902,6404],[903,6413],[904,6420],[907,6427],[909,6444],[910,6457],[911,6460],[912,6466],[913,6472],[914,6475],[916,6503],[918,6511],[919,6516],[920,6523],[921,6527],[922,6532],[923,6540],[924,6568],[925,6571],[926,6575],[928,6581],[930,6593],[931,6597],[932,6608],[934,6616],[936,6624],[937,6629],[939,6635],[941,6646],[943,6651],[944,6664],[945,6675],[946,6679],[947,6684],[948,6684],[949,6703],[950,6709],[951,6720],[952,6730],[954,6738],[956,6745],[957,6746],[958,6776],[959,6788],[960,6791],[962,6796],[963,6800],[964,6811],[965,6821],[966,6832],[967,6844],[968,6848],[970,6859],[971,6865],[972,6866],[973,6888],[974,6896],[975,6904],[976,6912],[978,6913],[979,6944],[980,6949],[981,6955],[982,6958],[983,6962],[985,6973],[986,6976],[987,6985],[989,7002],[990,7012],[991,7016],[992,7017],[993,7025],[994,7029],[995,7030],[996,7039],[997,7043],[998,7044],[999,7061],[1000,7064],[1001,7065],[1002,7073],[1003,7075],[1004,7076],[1005,7085],[1006,7088],[1007,7089],[1008,7096],[1009,7097],[1010,7112],[1012,7118],[1014,7127],[1015,7137],[1016,7142],[1017,7143],[1018,7151],[1020,7157],[1021,7173],[1022,7180],[1023,7181],[1024,7187],[1025,7188],[1026,7196],[1027,7202],[1028,7203],[1030,7203],[1032,7226],[1033,7232],[1034,7245],[1035,7252],[1036,7262],[1037,7267],[1038,7280],[1039,7285],[1040,7293],[1041,7297],[1042,7306],[1043,7311],[1045,7321],[1046,7324],[1047,7325],[1048,7353],[1049,7359],[1051,7365],[1052,7374],[1054,7375],[1057,7452],[1058,7459],[1059,7463],[1060,7468],[1061,7472],[1062,7476],[1063,7482],[1064,7488],[1066,7506],[1068,7516],[1069,7520],[1070,7563],[1071,7595],[1073,7599],[1075,7604],[1076,7619],[1077,7622],[1078,7627],[1079,7632],[1080,7638],[1081,7650],[1082,7653],[1084,7674],[1085,7679],[1086,7685],[1087,7701],[1088,7712],[1089,7717],[1091,7730],[1092,7738],[1093,7744],[1094,7751],[1096,7756],[1098,7772],[1100,7790],[1102,7800],[1104,7842],[1106,7853],[1108,7866],[1110,7873],[1112,7880],[1113,7899],[1115,7909],[1117,7916],[1119,7925],[1120,7933],[1121,7936],[1122,7955],[1124,7963],[1126,7973],[1127,7978],[1128,7999],[1129,8008],[1130,8014],[1131,8025],[1132,8037],[1133,8042],[1134,8046],[1135,8050],[1136,8064],[1137,8071],[1138,8078],[1139,8082],[1140,8087],[1141,8091],[1142,8096],[1144,8122],[1145,8126],[1146,8131],[1147,8159],[1148,8186],[1149,8197],[1150,8201],[1151,8204],[1153,8234],[1154,8237],[1156,8290],[1157,8296],[1159,8300],[1160,8307],[1161,8315],[1162,8322],[1164,8346],[1165,8349],[1166,8353],[1167,8357],[1168,8360],[1169,8364],[1170,8367],[1171,8373],[1172,8378],[1173,8383],[1174,8386],[1175,8390],[1176,8400],[1177,8403],[1178,8406],[1179,8409],[1180,8412],[1181,8415],[1182,8419],[1183,8422],[1184,8427],[1186,8430],[1187,8433],[1188,8436],[1189,8439],[1191,8442],[1192,8445],[1193,8456],[1194,8459],[1195,8462],[1197,8465],[1198,8468],[1200,8471],[1201,8474],[1202,8477],[1204,8480],[1205,8485],[1206,8490],[1207,8512],[1208,8514],[1209,8516],[1210,8530],[1211,8533]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -1545,6 +1596,450 @@ message sent            v                       :
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

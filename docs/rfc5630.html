@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc5630.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -1565,6 +1602,20 @@ Content-Length: 0</div></div></div><div id="b301" class="row"><div class="col"><
    Call-ID: lzksjf8723k@sodk6587
    CSeq: 1 INVITE
    Content-Length: 0</div></div></div><div id="b323" class="row head"><div class="col"><div class="txt en">6.4. Alice Calls Bob&#x27;s SIP AOR Using TLS</div></div><div class="col"><div class="txt ru">6.4. Алиса вызывает Боба по AOR SIP через TLS</div></div></div><div id="b324" class="row"><div class="col"><div class="txt en">Bob&#x27;s registration has already occurred as per Section 6.1.</div></div><div class="col"><div class="txt ru">Регистрация Боба уже выполнена, как описано в разделе 6.1.</div></div></div><div id="b325" class="row"><div class="col"><div class="txt en">The third example is identical to the second one, except that Alice uses TLS as the transport for her connection to her proxy. Such an arrangement would be common if Alice&#x27;s UA supported TLS and wanted to use a single connection to the proxy (as would be the case when using [RFC5626]). In the example below, Proxy A is also using TLS as a transport to communicate with Outbound Proxy B, but it is not necessarily the case.</div></div><div class="col"><div class="txt ru">Третий пример идентичен второму, за исключением того, что Алиса использует TLS в качестве транспорта для своего соединения со своим прокси. Такая схема была бы обычной, если бы UA Алисы поддерживал TLS и хотел использовать одно соединение с прокси (как в случае [RFC5626]). В приведённом ниже примере прокси A также использует TLS как транспорт для связи с исходящим прокси B, но это не обязательно.</div></div></div><div id="b326" class="row"><div class="col"><div class="txt en">When using a SIP URI in the Request-URI but TLS as a transport for sending the request, the Via field indicates TLS. The Route header field (if present) typically would use a SIP URI (but it could also be a SIPS URI). The Contact header fields and To and From, however would also normally indicate a SIP URI.</div></div><div class="col"><div class="txt ru">Когда в Request-URI используется URI SIP, а в качестве транспорта для отправки запроса — TLS, поле Via указывает TLS. Поле заголовка Route (если оно присутствует) обычно использует URI SIP (но может также быть URI SIPS). Поля заголовка Contact, а также To и From обычно также указывают URI SIP.</div></div></div><div id="b327" class="row"><div class="col"><div class="txt en">The call flow would be exactly as per the second example (Section 6.3). The only difference would be that all the Via header fields would use TLS Via parameters. The URIs would remain SIP URIs and not SIPS URIs.</div></div><div class="col"><div class="txt ru">Поток вызовов был бы точно таким же, как во втором примере (раздел 6.3). Единственное отличие состояло бы в том, что все поля заголовка Via использовали бы параметры Via для TLS. URI остались бы URI SIP, а не URI SIPS.</div></div></div><div id="b328" class="row head"><div class="col"><div class="txt en">7. Further Considerations</div></div><div class="col"><div class="txt ru">7. Дополнительные соображения</div></div></div><div id="b329" class="row"><div class="col"><div class="txt en">SIP [RFC3261] itself introduces some complications with using SIPS, for example, when Record-Route is not used. When a SIPS URI is used in a Contact header field in a dialog-initiating request and Record- Route is not used, that SIPS URI might not be usable by the other end. If the other end does not support SIPS and/or TLS, it will not be able to use it. The last-hop exception is an example of when this can occur. In this case, using Record-Route so that the requests are sent through proxies can help in making it work. Another example is that even in a case where the Contact header field is a SIPS URI, no Record-Route is used, and the far end supports SIPS and TLS, it might still not be possible for the far end to establish a TLS connection with the SIP originating end if the certificate cannot be validated by the far end. This could typically be the case if the originating end was using server-side authentication as described below, or if the originating end is not using a certificate that can be validated.</div></div><div class="col"><div class="txt ru">Сам SIP [RFC3261] вносит некоторые сложности в использование SIPS, например когда Record-Route не применяется. Когда URI SIPS используется в поле заголовка Contact в запросе, инициирующем диалог, и Record-Route не применяется, этот URI SIPS может оказаться непригодным для другой стороны. Если другая сторона не поддерживает SIPS и/или TLS, она не сможет его использовать. Исключение для последнего участка — пример ситуации, когда это может произойти. В этом случае использование Record-Route, чтобы запросы проходили через прокси, может помочь обеспечить работоспособность. Другой пример: даже если поле заголовка Contact содержит URI SIPS, Record-Route не используется, а удалённая сторона поддерживает SIPS и TLS, удалённой стороне всё равно может быть невозможно установить TLS-соединение с инициирующей стороной SIP, если сертификат не может быть проверен удалённой стороной. Обычно это возможно, если инициирующая сторона использовала аутентификацию на стороне сервера, как описано ниже, или если инициирующая сторона использует сертификат, который невозможно проверить.</div></div></div><div id="b330" class="row"><div class="col"><div class="txt en">TLS itself has a significant impact on how SIPS can be used. Server- side authentication (where the server side provides its certificate but the client side does not) is typically used between a SIP end- user device acting as the TLS client side (e.g., a phone or a personal computer) and its SIP server (proxy or registrar) acting as the TLS server side. TLS mutual authentication (where both the client side and the server side provide their respective certificates) is typically used between SIP servers (proxies, registrars), or statically configured devices such as PSTN gateways or media servers. In the mutual authentication model, for two entities to be able to establish a TLS connection, it is required that both sides be able to validate each other&#x27;s certificates, either by static configuration or by being able to recurse to a valid root certificate. With server-side authentication, only the client side is capable of validating the server side&#x27;s certificate, as the client side does not provide a certificate. The consequences of all this are that whenever a SIPS URI is used to establish a TLS connection, it is expected to be possible for the entity establishing the connection (the client) to validate the certificate from the server side. For server-side authentication, [RFC5626] is the recommended approach.</div></div><div class="col"><div class="txt ru">Сам TLS существенно влияет на то, как можно использовать SIPS. Аутентификация на стороне сервера (когда сервер предоставляет свой сертификат, а клиент — нет) обычно применяется между устройством конечного пользователя SIP, выступающим в роли TLS-клиента (например, телефоном или персональным компьютером), и его SIP-сервером (прокси или регистратором), выступающим в роли TLS-сервера. Взаимная аутентификация TLS (когда и клиент, и сервер предоставляют свои сертификаты) обычно применяется между SIP-серверами (прокси, регистраторами) или статически настроенными устройствами, такими как шлюзы PSTN или медиасерверы. В модели взаимной аутентификации для установления TLS-соединения двумя объектами требуется, чтобы обе стороны могли проверить сертификаты друг друга — либо путём статической настройки, либо путём рекурсивного перехода к действительному корневому сертификату. При аутентификации на стороне сервера только клиент может проверить сертификат сервера, поскольку клиент сертификат не предоставляет. Следствие всего этого таково: всякий раз, когда URI SIPS используется для установления TLS-соединения, ожидается, что объект, устанавливающий соединение (клиент), сможет проверить сертификат сервера. При аутентификации на стороне сервера рекомендуемым подходом является [RFC5626].</div></div></div><div id="b331" class="row"><div class="col"><div class="txt en">For mutual authentication, one needs to ensure that the architecture of the network is such that connections are made between entities that have access to each other&#x27;s certificates. Record-Route [RFC3261] and Path [RFC3327] are very useful in ensuring that previously established TLS connections can be reused. Other mechanisms might also be used in certain circumstances: for example, using root certificates that are widely recognized allows for more easily created TLS connections.</div></div><div class="col"><div class="txt ru">При взаимной аутентификации необходимо обеспечить такую архитектуру сети, при которой соединения устанавливаются между объектами, имеющими доступ к сертификатам друг друга. Record-Route [RFC3261] и Path [RFC3327] очень полезны для обеспечения возможности повторного использования ранее установленных TLS-соединений. В определённых обстоятельствах могут применяться и другие механизмы: например, использование широко признанных корневых сертификатов позволяет проще создавать TLS-соединения.</div></div></div><div id="b332" class="row head"><div class="col"><div class="txt en">8. Security Considerations</div></div><div class="col"><div class="txt ru">8. Соображения безопасности</div></div></div><div id="b333" class="row"><div class="col"><div class="txt en">Most of this document can be considered to be security considerations since it applies to the usage of the SIPS URI.</div></div><div class="col"><div class="txt ru">Большую часть настоящего документа можно считать соображениями безопасности, поскольку он посвящён использованию URI SIPS.</div></div></div><div id="b334" class="row"><div class="col"><div class="txt en">The &quot;last-hop exception&quot; of [RFC3261] introduced significant potential vulnerabilities in SIP, and it has therefore been deprecated by this specification.</div></div><div class="col"><div class="txt ru">«Исключение для последнего участка» из [RFC3261] внесло в SIP значительные потенциальные уязвимости, и поэтому настоящая спецификация объявляет его устаревшим.</div></div></div><div id="b335" class="row"><div class="col"><div class="txt en">Section 26.4.4 of [RFC3261] describes the security considerations for the SIPS URI scheme. These security considerations also applies here, as modified by Appendix A.</div></div><div class="col"><div class="txt ru">В разделе 26.4.4 документа [RFC3261] описаны соображения безопасности для схемы URI SIPS. Эти соображения безопасности применимы и здесь с учётом изменений, внесённых приложением A.</div></div></div><div id="b336" class="row head"><div class="col"><div class="txt en">9. IANA Considerations</div></div><div class="col"><div class="txt ru">9. Соображения по IANA</div></div></div><div id="b337" class="row"><div class="col"><div class="txt en">This specification registers two new warning codes, namely, 380 &quot;SIPS Not Allowed&quot; and 381 &quot;SIPS Required&quot;. The warning codes are defined as follows, and have been included in the Warning Codes (warn-codes) sub-registry of the SIP Parameters registry available from http://www.iana.org.</div></div><div class="col"><div class="txt ru">Настоящая спецификация регистрирует два новых кода предупреждений: 380 «SIPS Not Allowed» и 381 «SIPS Required». Коды предупреждений определены ниже и включены в подреестр кодов предупреждений (warn-codes) реестра параметров SIP, доступного по адресу http://www.iana.org.</div></div></div><div id="b338" class="row"><div class="col"><div class="txt en">380 SIPS Not Allowed: The UAS or proxy cannot process the request because the SIPS scheme is not allowed (e.g., because there are currently no registered SIPS contacts).</div></div><div class="col"><div class="txt ru">380 SIPS Not Allowed: UAS или прокси не может обработать запрос, поскольку схема SIPS не разрешена (например, потому что в настоящее время нет зарегистрированных контактов SIPS).</div></div></div><div id="b339" class="row"><div class="col"><div class="txt en">381 SIPS Required: The UAS or proxy cannot process the request because the SIPS scheme is required.</div></div><div class="col"><div class="txt ru">381 SIPS Required: UAS или прокси не может обработать запрос, поскольку схема SIPS требуется.</div></div></div><div id="b340" class="row"><div class="col"><div class="txt en defitem">Reference: RFC 5630</div></div><div class="col"><div class="txt ru defitem">Литература: RFC 5630</div></div></div><div id="b341" class="row"><div class="col"><div class="txt en">The note in the Warning Codes sub-registry is as follows:</div></div><div class="col"><div class="txt ru">Примечание в подреестре кодов предупреждений выглядит следующим образом:</div></div></div><div id="b342" class="row"><div class="col"><div class="txt en">Warning codes provide information supplemental to the status code in SIP response messages.</div></div><div class="col"><div class="txt ru">Коды предупреждений предоставляют информацию, дополняющую код состояния в ответных сообщениях SIP.</div></div></div><div id="b343" class="row head"><div class="col"><div class="txt en">10. Acknowledgments</div></div><div class="col"><div class="txt ru">10. Благодарности</div></div></div><div id="b344" class="row"><div class="col"><div class="txt en">The author would like to thank Jon Peterson, Cullen Jennings, Jonathan Rosenberg, John Elwell, Paul Kyzivat, Eric Rescorla, Robert Sparks, Rifaat Shekh-Yusef, Peter Reissner, Tina Tsou, Keith Drage, Brian Stucker, Patrick Ma, Lavis Zhou, Joel Halpern, Hisham Karthabil, Dean Willis, Eric Tremblay, Hans Persson, and Ben Campbell for their careful review and input. Many thanks to Rohan Mahy for helping me with the subtleties of [RFC5626].</div></div><div class="col"><div class="txt ru">Автор благодарит Jon Peterson, Cullen Jennings, Jonathan Rosenberg, John Elwell, Paul Kyzivat, Eric Rescorla, Robert Sparks, Rifaat Shekh-Yusef, Peter Reissner, Tina Tsou, Keith Drage, Brian Stucker, Patrick Ma, Lavis Zhou, Joel Halpern, Hisham Karthabil, Dean Willis, Eric Tremblay, Hans Persson и Ben Campbell за внимательное рецензирование и вклад. Большая благодарность Rohan Mahy за помощь в тонкостях [RFC5626].</div></div></div><div id="b345" class="row head"><div class="col"><div class="txt en">11. References</div></div><div class="col"><div class="txt ru">11. Литература</div></div></div><div id="b346" class="row head"><div class="col"><div class="txt en">11.1. Normative References</div></div><div class="col"><div class="txt ru">11.1. Нормативные ссылки</div></div></div><div id="b347" class="row"><div class="col"><div class="txt en">[RFC2119] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[RFC2119] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b348" class="row"><div class="col"><div class="txt en">[RFC3261] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[RFC3261] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M. и E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b349" class="row"><div class="col"><div class="txt en">[RFC5246] Dierks, T. and E. Rescorla, &quot;The Transport Layer Security (TLS) Protocol Version 1.2&quot;, RFC 5246, August 2008.</div></div><div class="col"><div class="txt ru">[RFC5246] Dierks, T. и E. Rescorla, «The Transport Layer Security (TLS) Protocol Version 1.2», RFC 5246, август 2008.</div></div></div><div id="b350" class="row"><div class="col"><div class="txt en">[RFC5626] Jennings, C., &quot;Managing Client-Initiated Connections in the Session Initiation Protocol (SIP)&quot;, RFC 5626, October 2009.</div></div><div class="col"><div class="txt ru">[RFC5626] Jennings, C., «Managing Client-Initiated Connections in the Session Initiation Protocol (SIP)», RFC 5626, октябрь 2009.</div></div></div><div id="b351" class="row head"><div class="col"><div class="txt en">11.2. Informative References</div></div><div class="col"><div class="txt ru">11.2. Информативные ссылки</div></div></div><div id="b352" class="row"><div class="col"><div class="txt en">[RFC2543] Handley, M., Schulzrinne, H., Schooler, E., and J. Rosenberg, &quot;SIP: Session Initiation Protocol&quot;, RFC 2543, March 1999.</div></div><div class="col"><div class="txt ru">[RFC2543] Handley, M., Schulzrinne, H., Schooler, E. и J. Rosenberg, «SIP: Session Initiation Protocol», RFC 2543, март 1999.</div></div></div><div id="b353" class="row"><div class="col"><div class="txt en">[RFC3327] Willis, D. and B. Hoeneisen, &quot;Session Initiation Protocol (SIP) Extension Header Field for Registering Non-Adjacent Contacts&quot;, RFC 3327, December 2002.</div></div><div class="col"><div class="txt ru">[RFC3327] Willis, D. и B. Hoeneisen, «Session Initiation Protocol (SIP) Extension Header Field for Registering Non-Adjacent Contacts», RFC 3327, декабрь 2002.</div></div></div><div id="b354" class="row"><div class="col"><div class="txt en">[RFC3515] Sparks, R., &quot;The Session Initiation Protocol (SIP) Refer Method&quot;, RFC 3515, April 2003.</div></div><div class="col"><div class="txt ru">[RFC3515] Sparks, R., «The Session Initiation Protocol (SIP) Refer Method», RFC 3515, апрель 2003.</div></div></div><div id="b355" class="row"><div class="col"><div class="txt en">[RFC3608] Willis, D. and B. Hoeneisen, &quot;Session Initiation Protocol (SIP) Extension Header Field for Service Route Discovery During Registration&quot;, RFC 3608, October 2003.</div></div><div class="col"><div class="txt ru">[RFC3608] Willis, D. и B. Hoeneisen, «Session Initiation Protocol (SIP) Extension Header Field for Service Route Discovery During Registration», RFC 3608, октябрь 2003.</div></div></div><div id="b356" class="row"><div class="col"><div class="txt en">[RFC3725] Rosenberg, J., Peterson, J., Schulzrinne, H., and G. Camarillo, &quot;Best Current Practices for Third Party Call Control (3pcc) in the Session Initiation Protocol (SIP)&quot;, BCP 85, RFC 3725, April 2004.</div></div><div class="col"><div class="txt ru">[RFC3725] Rosenberg, J., Peterson, J., Schulzrinne, H. и G. Camarillo, «Best Current Practices for Third Party Call Control (3pcc) in the Session Initiation Protocol (SIP)», BCP 85, RFC 3725, апрель 2004.</div></div></div><div id="b357" class="row"><div class="col"><div class="txt en">[RFC3891] Mahy, R., Biggs, B., and R. Dean, &quot;The Session Initiation Protocol (SIP) &quot;Replaces&quot; Header&quot;, RFC 3891, September 2004.</div></div><div class="col"><div class="txt ru">[RFC3891] Mahy, R., Biggs, B. и R. Dean, «The Session Initiation Protocol (SIP) &quot;Replaces&quot; Header», RFC 3891, сентябрь 2004.</div></div></div><div id="b358" class="row"><div class="col"><div class="txt en">[RFC3893] Peterson, J., &quot;Session Initiation Protocol (SIP) Authenticated Identity Body (AIB) Format&quot;, RFC 3893, September 2004.</div></div><div class="col"><div class="txt ru">[RFC3893] Peterson, J., «Session Initiation Protocol (SIP) Authenticated Identity Body (AIB) Format», RFC 3893, сентябрь 2004.</div></div></div><div id="b359" class="row"><div class="col"><div class="txt en">[RFC3911] Mahy, R. and D. Petrie, &quot;The Session Initiation Protocol (SIP) &quot;Join&quot; Header&quot;, RFC 3911, October 2004.</div></div><div class="col"><div class="txt ru">[RFC3911] Mahy, R. и D. Petrie, «The Session Initiation Protocol (SIP) &quot;Join&quot; Header», RFC 3911, октябрь 2004.</div></div></div><div id="b360" class="row"><div class="col"><div class="txt en">[RFC4168] Rosenberg, J., Schulzrinne, H., and G. Camarillo, &quot;The Stream Control Transmission Protocol (SCTP) as a Transport for the Session Initiation Protocol (SIP)&quot;, RFC 4168, October 2005.</div></div><div class="col"><div class="txt ru">[RFC4168] Rosenberg, J., Schulzrinne, H. и G. Camarillo, «The Stream Control Transmission Protocol (SCTP) as a Transport for the Session Initiation Protocol (SIP)», RFC 4168, октябрь 2005.</div></div></div><div id="b361" class="row"><div class="col"><div class="txt en">[RFC4244] Barnes, M., &quot;An Extension to the Session Initiation Protocol (SIP) for Request History Information&quot;, RFC 4244, November 2005.</div></div><div class="col"><div class="txt ru">[RFC4244] Barnes, M., «An Extension to the Session Initiation Protocol (SIP) for Request History Information», RFC 4244, ноябрь 2005.</div></div></div><div id="b362" class="row"><div class="col"><div class="txt en">[RFC4474] Peterson, J. and C. Jennings, &quot;Enhancements for Authenticated Identity Management in the Session Initiation Protocol (SIP)&quot;, RFC 4474, August 2006.</div></div><div class="col"><div class="txt ru">[RFC4474] Peterson, J. и C. Jennings, «Enhancements for Authenticated Identity Management in the Session Initiation Protocol (SIP)», RFC 4474, август 2006.</div></div></div><div id="b363" class="row"><div class="col"><div class="txt en">[RFC5627] Rosenberg, J., &quot;Obtaining and Using Globally Routable User Agent URIs (GRUU) in the Session Initiation Protocol (SIP)&quot;, RFC 5627, October 2009.</div></div><div class="col"><div class="txt ru">[RFC5627] Rosenberg, J., «Obtaining and Using Globally Routable User Agent URIs (GRUU) in the Session Initiation Protocol (SIP)», RFC 5627, октябрь 2009.</div></div></div><div id="b364" class="row"><div class="col"><div class="txt en">Appendix A. Bug Fixes for RFC 3261</div></div><div class="col"><div class="txt ru">Приложение A. Исправления ошибок в RFC 3261</div></div></div><div id="b365" class="row"><div class="col"><div class="txt en">In order to support the material in this document, this section makes corrections to RFC 3261.</div></div><div class="col"><div class="txt ru">Для поддержки материала настоящего документа в этом разделе вносятся исправления в RFC 3261.</div></div></div><div id="b366" class="row"><div class="col"><div class="txt en">The last sentence of the fifth paragraph of Section 8.1.3.5 is replaced by:</div></div><div class="col"><div class="txt ru">Последнее предложение пятого абзаца раздела 8.1.3.5 заменяется на следующее:</div></div></div><div id="b367" class="row"><div class="col"><div class="txt en">The client SHOULD retry the request, this time, using a SIP URI unless the original Request-URI used a SIPS scheme, in which case the client MUST NOT retry the request automatically.</div></div><div class="col"><div class="txt ru">Клиенту СЛЕДУЕТ повторить запрос, на этот раз с использованием URI SIP, если только исходный Request-URI не использовал схему SIPS, и в этом случае клиент НЕ ДОЛЖЕН повторять запрос автоматически.</div></div></div><div id="b368" class="row"><div class="col"><div class="txt en">The fifth paragraph of Section 10.2.1 is replaced by:</div></div><div class="col"><div class="txt ru">Пятый абзац раздела 10.2.1 заменяется на следующий:</div></div></div><div id="b369" class="row"><div class="col"><div class="txt en">If the Address of Record in the To header field of a REGISTER request is a SIPS URI, then the UAC MUST also include only SIPS URIs in any Contact header field value in the requests.</div></div><div class="col"><div class="txt ru">Если адрес записи в поле заголовка To запроса REGISTER является URI SIPS, то UAC ДОЛЖЕН также включать только URI SIPS в любое значение поля заголовка Contact в запросах.</div></div></div><div id="b370" class="row"><div class="col"><div class="txt en">In Section 16.7 on p. 112 describing Record-Route, the second paragraph is deleted.</div></div><div class="col"><div class="txt ru">В разделе 16.7 на с. 112, описывающем Record-Route, второй абзац удаляется.</div></div></div><div id="b371" class="row"><div class="col"><div class="txt en">The last paragraph of Section 19.1 is reworded as follows:</div></div><div class="col"><div class="txt ru">Последний абзац раздела 19.1 изложен в следующей редакции:</div></div></div><div id="b372" class="row"><div class="col"><div class="txt en">A SIPS URI specifies that the resource be contacted securely. This means, in particular, that TLS is to be used on each hop between the UAC and the resource identified by the target SIPS URI. Any resources described by a SIP URI (...)</div></div><div class="col"><div class="txt ru">URI SIPS указывает, что к ресурсу следует обращаться безопасным образом. Это означает, в частности, что TLS должен использоваться на каждом участке между UAC и ресурсом, идентифицируемым целевым URI SIPS. Любые ресурсы, описываемые URI SIP (...)</div></div></div><div id="b373" class="row"><div class="col"><div class="txt en">In the third paragraph of Section 20.43, the words &quot;the session description&quot; in the first sentence are replaced with &quot;SIP&quot;. Later in the paragraph, &quot;390&quot; is replaced with &quot;380&quot;, and &quot;miscellaneous warnings&quot; is replaced with &quot;miscellaneous SIP-related warnings&quot;.</div></div><div class="col"><div class="txt ru">В третьем абзаце раздела 20.43 настоящего документа слова «the session description» в первом предложении заменяются на «SIP». Далее в этом абзаце «390» заменяется на «380», а «miscellaneous warnings» — на «miscellaneous SIP-related warnings».</div></div></div><div id="b374" class="row"><div class="col"><div class="txt en">The second paragraph of Section 26.2.2 is reworded as follows:</div></div><div class="col"><div class="txt ru">Второй абзац раздела 26.2.2 изложен в следующей редакции:</div></div></div><div id="b375" class="row"><div class="col"><div class="txt en">(...) When used as the Request-URI of a request, the SIPS scheme signifies that each hop over which the request is forwarded, until the request reaches the resource identified by the Request-URI, is secured with TLS. When used by the originator of a request (as would be the case if they employed a SIPS URI as the address-of- record of the target), SIPS dictates that the entire request path to the target domain be so secured.</div></div><div class="col"><div class="txt ru">(...) когда схема SIPS используется в качестве Request-URI запроса, она означает, что каждый участок, по которому пересылается запрос, вплоть до достижения ресурса, идентифицируемого Request-URI, защищён с помощью TLS. Когда схему SIPS использует инициатор запроса (например, если он применяет URI SIPS в качестве адреса записи получателя), SIPS требует, чтобы весь путь запроса до целевого домена был защищён указанным образом.</div></div></div><div id="b376" class="row"><div class="col"><div class="txt en">The first paragraph of Section 26.4.4 is replaced by the following:</div></div><div class="col"><div class="txt ru">Первый абзац раздела 26.4.4 заменяется следующим:</div></div></div><div id="b377" class="row"><div class="col"><div class="txt en">Actually using TLS on every segment of a request path entails that the terminating UAS is reachable over TLS (by registering with a SIPS URI as a contact address). The SIPS scheme implies transitive trust. Obviously, there is nothing that prevents proxies from cheating. Thus, SIPS cannot guarantee that TLS usage will be truly respected end-to-end on each segment of a request path. Note that since many UAs will not accept incoming TLS connections, even those UAs that do support TLS will be required to maintain persistent TLS connections as described in the TLS limitations section above in order to receive requests over TLS as a UAS.</div></div><div class="col"><div class="txt ru">Фактическое использование TLS на каждом сегменте пути запроса означает, что конечный UAS достижим через TLS (путём регистрации с URI SIPS в качестве контактного адреса). Схема SIPS подразумевает транзитивное доверие. Очевидно, ничто не мешает прокси обманывать. Таким образом, SIPS не может гарантировать, что использование TLS будет действительно соблюдаться от конца до конца на каждом сегменте пути запроса. Учтите, что поскольку многие UA не принимают входящие TLS-соединения, даже те UA, которые поддерживают TLS, должны будут поддерживать постоянные TLS-соединения, как описано в разделе об ограничениях TLS выше, чтобы принимать запросы через TLS в роли UAS.</div></div></div><div id="b378" class="row"><div class="col"><div class="txt en">The first sentence of the third paragraph of Section 26.4.4 is replaced by the following:</div></div><div class="col"><div class="txt ru">Первое предложение третьего абзаца раздела 26.4.4 заменяется следующим:</div></div></div><div id="b379" class="row"><div class="col"><div class="txt en">Ensuring that TLS will be used for all of the request segments up to the target UAS is somewhat complex.</div></div><div class="col"><div class="txt ru">Обеспечение использования TLS на всех сегментах запроса вплоть до целевого UAS является довольно сложной задачей.</div></div></div><div id="b380" class="row"><div class="col"><div class="txt en">The fourth paragraph of Section 26.4.4 is deleted.</div></div><div class="col"><div class="txt ru">Четвёртый абзац раздела 26.4.4 полностью удаляется.</div></div></div><div id="b381" class="row"><div class="col"><div class="txt en">The last sentence of the fifth paragraph of Section 26.4.4 is reworded as follows:</div></div><div class="col"><div class="txt ru">Последнее предложение пятого абзаца раздела 26.4.4 изложено в следующей редакции:</div></div></div><div id="b382" class="row"><div class="col"><div class="txt en">S/MIME or, preferably, [RFC4474] may also be used by the originating UAC to help ensure that the original form of the To header field is carried end-to-end.</div></div><div class="col"><div class="txt ru">S/MIME или, предпочтительно, [RFC4474] также может использоваться инициирующим UAC, чтобы помочь обеспечить передачу исходной формы поля заголовка To от конца до конца.</div></div></div><div id="b383" class="row"><div class="col"><div class="txt en">In the third paragraph of Section 27.2, the phrase &quot;when the failure of the transaction results from a Session Description Protocol (SDP) (RFC 2327 [1]) problem&quot; is deleted.</div></div><div class="col"><div class="txt ru">В третьем абзаце раздела 27.2 удаляется фраза «when the failure of the transaction results from a Session Description Protocol (SDP) (RFC 2327 [1]) problem».</div></div></div><div id="b384" class="row"><div class="col"><div class="txt en">In the fifth paragraph of Section 27.2, &quot;390&quot; is replaced with &quot;380&quot;, and &quot;miscellaneous warnings&quot; is replaced with &quot;miscellaneous SIP- related warnings&quot;.</div></div><div class="col"><div class="txt ru">В пятом абзаце раздела 27.2 значение «390» заменяется на «380», а «miscellaneous warnings» — на «miscellaneous SIP-related warnings».</div></div></div><div id="b385" class="row"><div class="col"><div class="txt en">Author&#x27;s Address</div></div><div class="col"><div class="txt ru">Сведения об авторе</div></div></div><div id="b386" class="row"><div class="col"><div class="txt en">Francois Audet Skype Labs</div></div><div class="col"><div class="txt ru">Francois Audet Skype Labs</div></div></div><div id="b387" class="row"><div class="col"><div class="txt en defitem">EMail: francois.audet@skypelabs.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: francois.audet@skypelabs.com</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc5630.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=5630;window.ORIG_TXT="txt/rfc5630.txt";window.BLOCK_LINES=[[0,6],[1,12],[3,16],[5,22],[6,28],[7,30],[8,33],[9,43],[10,71],[12,120],[13,124],[15,131],[17,137],[18,139],[19,141],[20,143],[21,156],[22,161],[23,174],[24,176],[25,190],[26,192],[27,203],[28,209],[29,215],[30,217],[31,233],[32,236],[33,241],[34,243],[35,252],[36,255],[37,261],[38,265],[39,268],[40,271],[41,286],[42,293],[43,295],[44,299],[45,303],[46,305],[47,309],[48,317],[49,321],[50,329],[51,351],[52,353],[53,355],[54,361],[55,363],[56,374],[57,398],[58,422],[59,425],[60,427],[61,429],[63,432],[64,461],[65,475],[66,477],[67,510],[68,534],[69,553],[70,573],[71,583],[73,594],[74,607],[75,631],[76,648],[77,664],[78,683],[79,686],[80,693],[81,695],[82,697],[83,700],[85,704],[86,713],[87,717],[88,743],[89,751],[91,756],[92,759],[93,769],[94,772],[95,795],[96,799],[97,805],[98,808],[99,810],[100,823],[101,827],[102,829],[103,833],[104,856],[105,862],[107,870],[108,878],[110,904],[111,907],[112,909],[113,915],[114,922],[115,927],[116,942],[117,947],[119,963],[120,969],[121,977],[122,983],[124,994],[126,1003],[127,1023],[128,1029],[129,1044],[130,1049],[131,1054],[132,1077],[133,1080],[134,1082],[135,1093],[136,1093],[137,1131],[139,1136],[140,1139],[141,1166],[142,1186],[143,1190],[144,1196],[145,1202],[146,1204],[147,1238],[149,1264],[150,1266],[151,1276],[153,1296],[154,1307],[156,1312],[157,1314],[158,1325],[159,1328],[160,1352],[161,1362],[162,1365],[163,1369],[164,1371],[165,1381],[167,1408],[168,1419],[170,1424],[171,1426],[172,1437],[173,1440],[174,1464],[175,1474],[176,1477],[177,1480],[178,1482],[179,1484],[180,1518],[181,1520],[183,1545],[184,1547],[185,2093],[187,2107],[190,2134],[192,2317],[195,2336],[197,2358],[200,2379],[201,2381],[203,2414],[209,2470],[212,2485],[213,2487],[215,2526],[221,2582],[224,2597],[229,2638],[232,2653],[235,2778],[324,2778],[325,2780],[326,2788],[327,2794],[328,2806],[329,2808],[330,2824],[331,2844],[332,2862],[333,2864],[334,2867],[335,2871],[337,2877],[338,2883],[339,2887],[341,2892],[342,2894],[344,2899],[346,2920],[347,2922],[348,2925],[349,2930],[350,2933],[351,2937],[352,2939],[353,2943],[354,2947],[355,2950],[356,2954],[357,2959],[358,2963],[359,2974],[360,2977],[361,2982],[362,2986],[363,2990],[364,3030],[365,3032],[366,3035],[367,3038],[368,3042],[369,3044],[370,3048],[371,3051],[372,3053],[373,3058],[374,3063],[375,3065],[376,3073],[377,3075],[378,3095],[379,3098],[380,3101],[381,3103],[382,3106],[383,3110],[384,3114],[386,3120],[387,3123]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -1575,6 +1626,450 @@ Content-Length: 0</div></div></div><div id="b301" class="row"><div class="col"><
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

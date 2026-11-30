@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc4189.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -115,6 +152,20 @@ Category: Informational                                  NTT Corporation
               | +-----+     +-----+ |   +-----+     +-----+     +-----+
               | UA #1       Proxy A |   Proxy #1     Proxy #2    UA #2
               +---------------------+</div></div></div><div id="b27" class="row"><div class="col"><div class="txt en">C: Content that UA #1 needs to disclose [C]: Content that UA #1 needs to protect</div></div><div class="col"><div class="txt ru">C: Контент, который UA #1 должен раскрыть. [C]: Контент, который UA #1 должен защищать.</div></div></div><div id="b28" class="row"><div class="col"><div class="txt en defitem">Figure 3: Deployment example #3</div></div><div class="col"><div class="txt ru defitem">Рисунок 3. Пример развертывания №3.</div></div></div><div id="b29" class="row head"><div class="col"><div class="txt en">2.2. Service Examples</div></div><div class="col"><div class="txt ru">2.2. Примеры услуг</div></div></div><div id="b30" class="row"><div class="col"><div class="txt en">We describe here several services that require end-to-middle security.</div></div><div class="col"><div class="txt ru">Здесь мы описываем несколько сервисов, требующих комплексной безопасности.</div></div></div><div id="b31" class="row head"><div class="col"><div class="txt en">2.2.1. Logging Services for Instant Messages</div></div><div class="col"><div class="txt ru">2.2.1. Службы регистрации мгновенных сообщений</div></div></div><div id="b32" class="row"><div class="col"><div class="txt en">Logging Services are provided by the archiving function, which is located in the proxy server, that logs the message content exchanged between UAs. The archiving function could be located at the originator network and/or the destination network. When the content of an instant message contains private information, UACs (UA Clients) encrypt the content for the UASes (UA Servers). The archiving function needs to log the content in a message body in bidirectional MESSAGE requests in such a way that the data is decipherable. The archiving function also needs a way to verify the data integrity of the content before logging.</div></div><div class="col"><div class="txt ru">Услуги ведения журнала предоставляются функцией архивирования, расположенной на прокси и регистрирующей содержимое сообщений, которыми обмениваются UA. Функция архивирования может быть расположена в сети отправителя и/или сети назначения. Когда содержимое мгновенного сообщения содержит личную информацию, UAC (клиенты UA) шифруют содержимое для UAS (серверов UA). Функция архивирования должна регистрировать содержимое тела сообщения в двунаправленных запросах MESSAGE таким образом, чтобы данные можно было расшифровать. Функция архивирования также нуждается в способе проверки целостности данных содержимого перед записью в журнал.</div></div></div><div id="b33" class="row"><div class="col"><div class="txt en">This service might be deployed in financial networks, health care service provider&#x27;s networks, as well as other networks in which archiving communication is required by their security policies.</div></div><div class="col"><div class="txt ru">Эта услуга может быть развернута в финансовых сетях, сетях поставщиков медицинских услуг, а также в других сетях, в которых политика безопасности требует архивирования связи.</div></div></div><div id="b34" class="row head"><div class="col"><div class="txt en">2.2.2. Non-emergency Call Routing Based on the Location Object</div></div><div class="col"><div class="txt ru">2.2.2. Non-emergency Маршрутизация вызовов на основе объекта местоположения</div></div></div><div id="b35" class="row"><div class="col"><div class="txt en">The Location Object [6] includes a person&#x27;s geographical location information that is privacy-sensitive. Some proxy servers will have the ability to provide routing based on the geographical location information. When UAs want to employ location-based routing in non-emergency situations, the UAs need to connect to the proxy servers with such a capability and disclose the geographical location information contained in the message body of the INVITE request, while protecting it from other proxy servers along the request path. The Location Object also needs to be verified for data integrity by the proxy servers before location-based routing is applied. Sometimes the UACs want to send the Location Object to the UASes. This is another good example that presents the need for UACs to simultaneously send secure data to a proxy server and to the UASes.</div></div><div class="col"><div class="txt ru">Объект местоположения [6] включает в себя информацию о географическом местоположении человека, которая является конфиденциальной. Некоторые прокси будут иметь возможность обеспечивать маршрутизацию на основе информации о географическом местоположении. Когда UA хотят использовать маршрутизацию на основе местоположения в нечрезвычайных ситуациях, UA необходимо подключиться к прокси с такой возможностью и раскрыть информацию о географическом местоположении, содержащуюся в теле сообщения запроса INVITE, одновременно защищая ее от других прокси на пути запроса. Объект местоположения также должен быть проверен на целостность данных прокси перед применением маршрутизации на основе местоположения. Иногда UAC хотят отправить объект местоположения на UAS. Это еще один хороший пример, показывающий необходимость того, чтобы UAC одновременно отправляли защищенные данные на прокси и на UAS.</div></div></div><div id="b36" class="row head"><div class="col"><div class="txt en">2.2.3. User Authentication</div></div><div class="col"><div class="txt ru">2.2.3. Аутентификация пользователя</div></div></div><div id="b37" class="row head"><div class="col"><div class="txt en">2.2.3.1. User Authentication Using the AIBs</div></div><div class="col"><div class="txt ru">2.2.3.1. Аутентификация пользователя с использованием AIB</div></div></div><div id="b38" class="row"><div class="col"><div class="txt en">The Authenticated Identity Bodies (AIBs) [7] is a digitally-signed data that is used for identifying users. Proxy servers that need to authenticate a user, verify the signature. When the originator needs anonymity, the user identity in the AIB is encrypted before being signed. Proxy servers that authenticate the user need to decrypt the body in order to view the user identity in the AIB. Such proxy servers can be located adjacently and/or non-adjacently to the UA.</div></div><div class="col"><div class="txt ru">Органы аутентификации (AIB) [7] представляют собой данные с цифровой подписью, которые используются для идентификации пользователей. Прокси, которым необходимо аутентифицировать пользователя, проверяют подпись. Когда отправителю необходима анонимность, личность пользователя в AIB шифруется перед подписанием. Прокси, которые аутентифицируют пользователя, необходимо расшифровать тело, чтобы просмотреть личность пользователя в AIB. Такие прокси могут быть расположены смежно и/или несмежно с UA.</div></div></div><div id="b39" class="row"><div class="col"><div class="txt en">The AIB could be included in all request/response messages. The proxy server needs to view it in request messages in order to authenticate users. Another proxy server sometimes needs to view it in response messages for user authentication.</div></div><div class="col"><div class="txt ru">AIB может быть включен во все сообщения запроса/ответа. Прокси необходимо просмотреть его в сообщениях запроса для аутентификации пользователей. Другому прокси иногда необходимо просмотреть его в ответных сообщениях для аутентификации пользователя.</div></div></div><div id="b40" class="row head"><div class="col"><div class="txt en">2.2.3.2. User Authentication in HTTP Digest Authentication</div></div><div class="col"><div class="txt ru">2.2.3.2. Аутентификация пользователя при дайджест-аутентификации HTTP</div></div></div><div id="b41" class="row"><div class="col"><div class="txt en">User authentication data for HTTP Digest authentication [8] includes potentially private information, such as a user name. The user authentication data can be set only in a SIP header of request messages. This information needs to be transmitted securely to servers that authenticate users, located either adjacently and/or non-adjacently to the UA.</div></div><div class="col"><div class="txt ru">Данные аутентификации пользователя для аутентификации HTTP Digest [8] включают потенциально конфиденциальную информацию, такую ​​как имя пользователя. Данные аутентификации пользователя могут быть установлены только в заголовке SIP сообщений запроса. Эту информацию необходимо безопасно передавать на серверы, которые аутентифицируют пользователей, расположенные рядом и/или несмежно с UA.</div></div></div><div id="b42" class="row head"><div class="col"><div class="txt en">2.2.4. Media-related Services</div></div><div class="col"><div class="txt ru">2.2.4. Media-related Услуги</div></div></div><div id="b43" class="row"><div class="col"><div class="txt en">Firewall traversal is an example of services based on media information in a message body, such as the Session Description Protocol (SDP) [9]. A firewall entity that supports the SIP protocol, or a midcom [10] agent co-located with a proxy server, controls a firewall based on the address and port information of media streams in the SDP offer/answer. The address and port information in the SDP needs to be transmitted securely to recipient UAs and the proxy server operating as a midcom agent. Therefore, there is a need for a proxy server to be able to decrypt the SDP, as well as to verify the integrity of the SDP.</div></div><div class="col"><div class="txt ru">Обход брандмауэра является примером услуг, основанных на медиа-информации в теле сообщения, таких как протокол описания сессии (SDP) [9]. Объект брандмауэра, который поддерживает протокол SIP, или агент Midcom [10], расположенный рядом с прокси, управляет брандмауэром на основе информации об адресе и порте медиапотоков в предложении/ответе SDP. Информация об адресе и порте в SDP должна быть безопасно передана UA-получателям и прокси, работающему в качестве промежуточного агента. Следовательно, существует необходимость в прокси, который сможет расшифровывать SDP, а также проверять целостность SDP.</div></div></div><div id="b44" class="row"><div class="col"><div class="txt en">When the SDP includes key parameters for Secure RTP (SRTP) [11], the key parameters need to be encrypted only for end-to-end confidentiality.</div></div><div class="col"><div class="txt ru">Когда SDP включает ключевые параметры для безопасного RTP (SRTP) [11], ключевые параметры необходимо шифровать только для обеспечения сквозной конфиденциальности.</div></div></div><div id="b45" class="row head"><div class="col"><div class="txt en">3. Scope of End-to-Middle Security</div></div><div class="col"><div class="txt ru">3. Объем безопасности End-to-Middle</div></div></div><div id="b46" class="row"><div class="col"><div class="txt en">End-to-middle security consists of user authentication, data integrity, and data confidentiality. Providing data integrity requires authenticating peer who creates the data. However, this document only describes requirements for data confidentiality and data integrity, since end-to-middle authentication is covered by existing mechanisms such as HTTP Digest authentication, S/MIME Cryptographic Message Syntax (CMS) SignedData body [12], or an AIB.</div></div><div class="col"><div class="txt ru">End-to-middle безопасность состоит из аутентификации пользователя, целостности данных и конфиденциальности данных. Обеспечение целостности данных требует аутентификации узла, создающего данные. Однако в этом документе описаны только требования к конфиденциальности и целостности данных, поскольку сквозная аутентификация обеспечивается существующими механизмами, такими как дайджест-аутентификация HTTP, тело SignedData синтаксиса криптографических сообщений S/MIME (CMS) [12] или AIB.</div></div></div><div id="b47" class="row"><div class="col"><div class="txt en">As for data integrity, the CMS SignedData body can be used for verification of the data integrity and authentication of the signer by any entities. The CMS SignedData body can be used for end-to- middle security and end-to-end security simultaneously. However, a proxy server generally does not verify the data integrity using the CMS SignedData body, and there is no way for a UA to request the proxy server to verify the message. Therefore, some new mechanisms are needed to achieve data integrity for end-to-middle security.</div></div><div class="col"><div class="txt ru">Что касается целостности данных, тело CMS SignedData может использоваться для проверки целостности данных и аутентификации подписывающего лица любыми объектами. Тело CMS SignedData можно использовать для обеспечения сквозной и сквозной безопасности одновременно. Однако прокси обычно не проверяет целостность данных с помощью тела CMS SignedData, и у UA нет возможности запросить прокси для проверки сообщения. Поэтому необходимы некоторые новые механизмы для достижения целостности данных и обеспечения сквозной безопасности.</div></div></div><div id="b48" class="row"><div class="col"><div class="txt en">This document mainly discusses requirements for data confidentiality and the integrity of end-to-middle security.</div></div><div class="col"><div class="txt ru">В этом документе в основном обсуждаются требования к конфиденциальности данных и целостности сквозной безопасности.</div></div></div><div id="b49" class="row head"><div class="col"><div class="txt en">4. Requirements for a Solution</div></div><div class="col"><div class="txt ru">4. Требования к решению</div></div></div><div id="b50" class="row"><div class="col"><div class="txt en">We describe here requirements for a solution. The requirements are mainly applied during the phase of a dialog creation or sending a MESSAGE request.</div></div><div class="col"><div class="txt ru">Здесь мы описываем требования к решению. Требования в основном применяются на этапе создания диалога или отправки запроса MESSAGE.</div></div></div><div id="b51" class="row head"><div class="col"><div class="txt en">4.1. General Requirements</div></div><div class="col"><div class="txt ru">4.1. Общие требования</div></div></div><div id="b52" class="row"><div class="col"><div class="txt en">The following are general requirements for end-to-middle confidentiality and integrity.</div></div><div class="col"><div class="txt ru">Ниже приведены общие требования к сквозной конфиденциальности и целостности.</div></div></div><div id="b53" class="row"><div class="col"><div class="txt en defitem">REQ-GEN-1: The solution SHOULD have little impact on the way a UA handles S/MIME-secured messages.</div></div><div class="col"><div class="txt ru defitem">REQ-GEN-1: решение СЛЕДУЕТ оказывать небольшое влияние на то, как UA обрабатывает сообщения S/MIME-secured.</div></div></div><div id="b54" class="row"><div class="col"><div class="txt en defitem">REQ-GEN-2: It SHOULD NOT have an impact on proxy servers that do not provide services based on S/MIME-secured bodies in terms of handling the existing SIP headers.</div></div><div class="col"><div class="txt ru defitem">REQ-GEN-2: НЕ ДОЛЖНО влиять на прокси, которые не предоставляют услуги на основе тел S/MIME-secured с точки зрения обработки существующих заголовков SIP.</div></div></div><div id="b55" class="row"><div class="col"><div class="txt en defitem">REQ-GEN-3: It SHOULD NOT violate the standardized mechanism of proxy servers in terms of handling message bodies.</div></div><div class="col"><div class="txt ru defitem">REQ-GEN-3: НЕ ДОЛЖНО нарушать стандартизированный механизм прокси с точки зрения обработки тел сообщений.</div></div></div><div id="b56" class="row"><div class="col"><div class="txt en defitem">REQ-GEN-4: It SHOULD allow a UA to discover security policies of proxy servers. Security policies imply what data is needed to disclose and/or verify in a message. This requirement is necessary when the UA does not know statically which proxy servers or domains need disclosing data and/or verification.</div></div><div class="col"><div class="txt ru defitem">REQ-GEN-4: СЛЕДУЕТ позволять UA обнаруживать политики безопасности прокси. Политики безопасности подразумевают, какие данные необходимо раскрывать и/или проверять в сообщении. Это требование необходимо, когда UA не знает статически, какие прокси или домены нуждаются в раскрытии данных и/или проверке.</div></div></div><div id="b57" class="row head"><div class="col"><div class="txt en">4.2. Requirements for End-to-Middle Confidentiality</div></div><div class="col"><div class="txt ru">4.2. Требования к End-to-Middle конфиденциальности</div></div></div><div id="b58" class="row"><div class="col"><div class="txt en defitem">REQ-CONF-1: The solution MUST allow encrypted data to be shared with the recipient UA and a proxy server, when a UA wants.</div></div><div class="col"><div class="txt ru defitem">REQ-CONF-1: решение ДОЛЖНО разрешать передачу зашифрованных данных UA-получателю и прокси, когда UA этого захочет.</div></div></div><div id="b59" class="row"><div class="col"><div class="txt en defitem">REQ-CONF-2: It MUST NOT violate end-to-end encryption when the encrypted data does not need to be shared with any proxy servers.</div></div><div class="col"><div class="txt ru defitem">REQ-CONF-2: НЕ ДОЛЖНО нарушаться сквозное шифрование, если зашифрованные данные не нужно передавать каким-либо прокси.</div></div></div><div id="b60" class="row"><div class="col"><div class="txt en defitem">REQ-CONF-3: It SHOULD allow a UA to request a proxy server to view specific message bodies. The request itself SHOULD be secure; namely it SHOULD be authenticated for the UA and verified for the data integrity.</div></div><div class="col"><div class="txt ru defitem">REQ-CONF-3: СЛЕДУЕТ разрешить UA запрашивать прокси для просмотра определенных тел сообщений. Сам запрос ДОЛЖЕН быть безопасным; а именно, он ДОЛЖЕН быть аутентифицирован для UA и проверен на целостность данных.</div></div></div><div id="b61" class="row"><div class="col"><div class="txt en defitem">REQ-CONF-4: It MAY allow a UA to request that the recipient UA disclose information to the proxy server to which the requesting UA is initially disclosing information. The request itself SHOULD be secure; namely it SHOULD be authenticated for the UA and verified for the data integrity. This requirement is necessary when a provider operating the proxy server allows its security policies to be revealed to the provider serving the recipient UA.</div></div><div class="col"><div class="txt ru defitem">REQ-CONF-4: МОЖЕТ позволить UA запрашивать, чтобы UA-получатель раскрывал информацию прокси, которому запрашивающий UA первоначально раскрывает информацию. Сам запрос ДОЛЖЕН быть безопасным; а именно, он ДОЛЖЕН быть аутентифицирован для UA и проверен на целостность данных. Это требование необходимо, когда провайдер, управляющий прокси, позволяет раскрыть свою политику безопасности провайдеру, обслуживающему UA-получателя.</div></div></div><div id="b62" class="row head"><div class="col"><div class="txt en">4.3. Requirements for End-to-Middle Integrity</div></div><div class="col"><div class="txt ru">4.3. Требования к целостности End-to-Middle</div></div></div><div id="b63" class="row"><div class="col"><div class="txt en">This section enumerates the requirements for the end-to-middle integrity. Verifying the data integrity requires checking that the data is created by the authenticated user and not forged by a malicious user. Therefore, verification of the data integrity requires the user authentication. REQ-INT-1: The solution SHOULD work even when the SIP end-to-end authentication and integrity services are enabled.</div></div><div class="col"><div class="txt ru">В этом разделе перечислены требования к сквозной целостности. Проверка целостности данных требует проверки того, что данные созданы пользователем, прошедшим проверку подлинности, а не подделаны пользователем-злоумышленником. Поэтому проверка целостности данных требует аутентификации пользователя. REQ-INT-1: Решение ДОЛЖНО работать, даже если включены службы сквозной аутентификации и целостности SIP.</div></div></div><div id="b64" class="row"><div class="col"><div class="txt en defitem">REQ-INT-2: It SHOULD allow a UA to request a proxy server to verify specific message bodies and authenticate the user. The request itself SHOULD be secure; namely it SHOULD be authenticated for the UA and verified for the data integrity.</div></div><div class="col"><div class="txt ru defitem">REQ-INT-2: СЛЕДУЕТ разрешить UA запрашивать прокси для проверки определенных тел сообщений и аутентификации пользователя. Сам запрос ДОЛЖЕН быть безопасным; а именно, он ДОЛЖЕН быть аутентифицирован для UA и проверен на целостность данных.</div></div></div><div id="b65" class="row"><div class="col"><div class="txt en defitem">REQ-INT-3: It SHOULD allow a UA to request the recipient UA to send the verification data of the same information that the requesting UA is providing to the proxy server. The request itself SHOULD be secure; namely it SHOULD be authenticated for the UA and verified for the data integrity. This requirement is necessary when a provider operating the proxy server allows its security policies to be revealed to the provider serving the recipient UA.</div></div><div class="col"><div class="txt ru defitem">REQ-INT-3: СЛЕДУЕТ разрешить UA запрашивать UA-получателя отправить данные проверки той же информации, которую запрашивающий UA предоставляет прокси. Сам запрос ДОЛЖЕН быть безопасным; а именно, он ДОЛЖЕН быть аутентифицирован для UA и проверен на целостность данных. Это требование необходимо, когда провайдер, управляющий прокси, позволяет раскрыть свою политику безопасности провайдеру, обслуживающему UA-получателя.</div></div></div><div id="b66" class="row head"><div class="col"><div class="txt en">5. Security Considerations</div></div><div class="col"><div class="txt ru">5. Вопросы безопасности</div></div></div><div id="b67" class="row"><div class="col"><div class="txt en">This document describes the requirements for confidentiality and integrity between a UA and a proxy server. Although this document does not cover any requirements for authentication, verifying the data integrity requires peer authentication. Also, peer authentication is important in order to prevent attacks from malicious users and servers.</div></div><div class="col"><div class="txt ru">В этом документе описаны требования к конфиденциальности и целостности между UA и прокси. Хотя этот документ не охватывает никаких требований к аутентификации, проверка целостности данных требует одноранговой аутентификации. Кроме того, одноранговая аутентификация важна для предотвращения атак со стороны злоумышленников и серверов.</div></div></div><div id="b68" class="row"><div class="col"><div class="txt en">The end-to-middle security requires additional processing on message bodies, such as unpacking MIME structure, data decryption, and/or signature verification to proxy servers. Therefore, the proxy servers that enable end-to-middle security are vulnerable to a Denial-of-Services attack. A threat model is where a malicious user sends many complicated-MIME-structure messages to a proxy server, containing user authentication data obtained by eavesdropping. Another threat model is where a malicious proxy server sends many complicated-MIME-structure messages to a proxy server, containing the source IP address and the Via header of an adjacent proxy server. These attacks will slow down the overall performance of target proxy servers.</div></div><div class="col"><div class="txt ru">Комплексная безопасность требует дополнительной обработки тела сообщения, такой как распаковка структуры MIME, расшифровка данных и/или проверка подписи на прокси. Таким образом, прокси, обеспечивающие сквозную безопасность, уязвимы для атаки Denial-of-Services. Модель угрозы заключается в том, что злонамеренный пользователь отправляет на прокси множество сложных MIME-structure сообщений, содержащих данные аутентификации пользователя, полученные путем подслушивания. Другая модель угрозы заключается в том, что вредоносный прокси отправляет на прокси множество сложных сообщений-MIME-structure, содержащих исходный IP-адрес и заголовок Via соседнего прокси. Эти атаки замедлят общую производительность целевых прокси.</div></div></div><div id="b69" class="row"><div class="col"><div class="txt en">To prevent these attacks, user and server authentication mechanisms need to be protected against replay attacks, or the user and server authentication always need to be executed simultaneously with protection of data integrity. In order to prevent these attacks, the following requirements should be met. o The solution MUST support mutual authentication, data confidentiality, and data integrity protection between a UA and a proxy server.</div></div><div class="col"><div class="txt ru">Чтобы предотвратить эти атаки, механизмы аутентификации пользователей и серверов должны быть защищены от атак повторного воспроизведения, или аутентификация пользователя и сервера всегда должна выполняться одновременно с защитой целостности данных. Чтобы предотвратить эти атаки, необходимо соблюдать следующие требования. o Решение ДОЛЖНО поддерживать взаимную аутентификацию, конфиденциальность данных и защиту целостности данных между UA и прокси.</div></div></div><div id="b70" class="row"><div class="col"><div class="txt en">o It SHOULD support protection against a replay attack for user authentication.</div></div><div class="col"><div class="txt ru">o Ему СЛЕДУЕТ поддерживать защиту от атаки воспроизведения для аутентификации пользователя.</div></div></div><div id="b71" class="row"><div class="col"><div class="txt en">o It SHOULD simultaneously support user authentication and data integrity protection. These last two requirements are met by HTTP Digest authentication.</div></div><div class="col"><div class="txt ru">o Он ДОЛЖЕН одновременно поддерживать аутентификацию пользователей и защиту целостности данных. Этим последним двум требованиям отвечает аутентификация HTTP Digest.</div></div></div><div id="b72" class="row"><div class="col"><div class="txt en">o It MUST support mutual authentication, data confidentiality, and data integrity protection between proxy servers.</div></div><div class="col"><div class="txt ru">o Он ДОЛЖЕН поддерживать взаимную аутентификацию, конфиденциальность данных и защиту целостности данных между прокси.</div></div></div><div id="b73" class="row"><div class="col"><div class="txt en">o It SHOULD support protection against a replay attack for server authentication.</div></div><div class="col"><div class="txt ru">o Ему СЛЕДУЕТ поддерживать защиту от атаки повторного воспроизведения для аутентификации сервера.</div></div></div><div id="b74" class="row"><div class="col"><div class="txt en">o It SHOULD simultaneously support server authentication and data integrity protection. These last three requirements are met by TLS.</div></div><div class="col"><div class="txt ru">o Он ДОЛЖЕН одновременно поддерживать аутентификацию сервера и защиту целостности данных. Этим последним трем требованиям отвечает TLS.</div></div></div><div id="b75" class="row head"><div class="col"><div class="txt en">6. Acknowledgments</div></div><div class="col"><div class="txt ru">6. Благодарности</div></div></div><div id="b76" class="row"><div class="col"><div class="txt en">The authors would like to thank to Rohan Mahy and Cullen Jennings for their initial support of this concept, and to Jon Peterson, Gonzalo Camarillo, Sean Olson, Mark Baugher, Mary Barnes, and others for their reviews and constructive comments.</div></div><div class="col"><div class="txt ru">Авторы хотели бы поблагодарить Рохана Мэхи и Каллена Дженнингса за первоначальную поддержку этой концепции, а также Джона Петерсона, Гонсало Камарильо, Шона Олсона, Марка Баугера, Мэри Барнс и других за их обзоры и конструктивные комментарии.</div></div></div><div id="b77" class="row head"><div class="col"><div class="txt en">7. References</div></div><div class="col"><div class="txt ru">7. Ссылки</div></div></div><div id="b78" class="row head"><div class="col"><div class="txt en">7.1. Normative References</div></div><div class="col"><div class="txt ru">7.1. Нормативные ссылки</div></div></div><div id="b79" class="row"><div class="col"><div class="txt en">[1] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[1] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b80" class="row"><div class="col"><div class="txt en">[2] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[2] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b81" class="row head"><div class="col"><div class="txt en">7.2. Informative References</div></div><div class="col"><div class="txt ru">7.2. Информативные ссылки</div></div></div><div id="b82" class="row"><div class="col"><div class="txt en">[3] Dierks, T. and C. Allen, &quot;The TLS Protocol Version 1.0&quot;, RFC</div></div><div class="col"><div class="txt ru">[3] Dierks, T. and C. Allen, «The TLS Protocol Version 1.0», RFC</div></div></div><div id="b83" class="row"><div class="col"><div class="pre">        2246, January 1999.</div></div><div class="col"><div class="pre">        2246, January 1999.</div></div></div><div id="b84" class="row"><div class="col"><div class="txt en">[4] Ramsdell, B., &quot;Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 3.1 Certificate Handling&quot;, RFC 3850, July 2004.</div></div><div class="col"><div class="txt ru">[4] Ramsdell, B., «Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 3.1 Certificate Handling», RFC 3850, июль 2004.</div></div></div><div id="b85" class="row"><div class="col"><div class="txt en">[5] Campbell, B., Rosenberg, J., Schulzrinne, H., Huitema, C., and D. Gurle, &quot;Session Initiation Protocol (SIP) Extension for Instant Messaging&quot;, RFC 3428, December 2002.</div></div><div class="col"><div class="txt ru">[5] Campbell, B., Rosenberg, J., Schulzrinne, H., Huitema, C., and D. Gurle, «Session Initiation Protocol (SIP) Extension for Instant Messaging», RFC 3428, декабрь 2002.</div></div></div><div id="b86" class="row"><div class="col"><div class="txt en">[6] Peterson, J., &quot;A Presence-based GEOPRIV Location Object Format&quot;, RFC 4119, October 2005.</div></div><div class="col"><div class="txt ru">[6] Peterson, J., «A Presence-based GEOPRIV Location Object Format», RFC 4119, октябрь 2005.</div></div></div><div id="b87" class="row"><div class="col"><div class="txt en">[7] Peterson, J., &quot;Session Initiation Protocol (SIP) Authenticated Identity Body (AIB) Format&quot;, RFC 3893, September 2004.</div></div><div class="col"><div class="txt ru">[7] Peterson, J., «Session Initiation Protocol (SIP) Authenticated Identity Body (AIB) Format», RFC 3893, сентябрь 2004.</div></div></div><div id="b88" class="row"><div class="col"><div class="txt en">[8] Franks, J., Hallam-Baker, P., Hostetler, J., Lawrence, S., Leach, P., Luotonen, A., and L. Stewart, &quot;HTTP Authentication: Basic and Digest Access Authentication&quot;, RFC 2617, June 1999.</div></div><div class="col"><div class="txt ru">[8] Franks, J., Hallam-Baker, P., Hostetler, J., Lawrence, S., Leach, P., Luotonen, A., and L. Stewart, «HTTP Authentication: Basic and Digest Access Authentication», RFC 2617, июнь 1999.</div></div></div><div id="b89" class="row"><div class="col"><div class="txt en">[9] Handley, M. and V. Jacobson, &quot;SDP: Session Description Protocol&quot;, RFC 2327, April 1998.</div></div><div class="col"><div class="txt ru">[9] Handley, M. and V. Jacobson, «SDP: Session Description Protocol», RFC 2327, апрель 1998.</div></div></div><div id="b90" class="row"><div class="col"><div class="txt en">[10] Srisuresh, P., Kuthan, J., Rosenberg, J., Molitor, A., and A. Rayhan, &quot;Middlebox communication architecture and framework&quot;, RFC 3303, August 2002.</div></div><div class="col"><div class="txt ru">[10] Srisuresh, P., Kuthan, J., Rosenberg, J., Molitor, A., and A. Rayhan, «Middlebox communication architecture and framework», RFC 3303, август 2002.</div></div></div><div id="b91" class="row"><div class="col"><div class="txt en">[11] Baugher, M., McGrew, D., Naslund, M., Carrara, E., and K. Norrman, &quot;The Secure Real-time Transport Protocol (SRTP)&quot;, RFC 3711, March 2004.</div></div><div class="col"><div class="txt ru">[11] Baugher, M., McGrew, D., Naslund, M., Carrara, E., and K. Norrman, «The Secure Real-time Transport Protocol (SRTP)», RFC 3711, март 2004.</div></div></div><div id="b92" class="row"><div class="col"><div class="txt en">[12] Housley, R., &quot;Cryptographic Message Syntax (CMS)&quot;, RFC 3852,</div></div><div class="col"><div class="txt ru">[12] Housley, R., «Cryptographic Message Syntax (CMS)», RFC 3852,</div></div></div><div id="b93" class="row"><div class="col"><div class="pre">        July 2004.</div></div><div class="col"><div class="pre">        July 2004.</div></div></div><div id="b94" class="row"><div class="col"><div class="txt en">Authors&#x27; Addresses</div></div><div class="col"><div class="txt ru">Адреса авторов</div></div></div><div id="b95" class="row"><div class="col"><div class="txt en">Kumiko Ono Network Service Systems Laboratories NTT Corporation 9-11, Midori-Cho 3-Chome Musashino-shi, Tokyo 180-8585 Japan</div></div><div class="col"><div class="txt ru">Kumiko Ono Network Service Systems Laboratories NTT Corporation 9-11, Midori-Cho 3-Chome Musashino-shi, Tokyo 180-8585 Япония</div></div></div><div id="b96" class="row"><div class="col"><div class="txt en defitem">EMail: ono.kumiko@lab.ntt.co.jp, kumiko@cs.columbia.edu</div></div><div class="col"><div class="txt ru defitem">Эл. почта: ono.kumiko@lab.ntt.co.jp, kumiko@cs.columbia.edu</div></div></div><div id="b97" class="row"><div class="col"><div class="txt en">Shinya Tachimoto Network Service Systems Laboratories NTT Corporation 9-11, Midori-Cho 3-Chome Musashino-shi, Tokyo 180-8585 Japan</div></div><div class="col"><div class="txt ru">Shinya Tachimoto Network Service Systems Laboratories NTT Corporation 9-11, Midori-Cho 3-Chome Musashino-shi, Tokyo 180-8585 Япония</div></div></div><div id="b98" class="row"><div class="col"><div class="txt en defitem">EMail: tachimoto.shinya@lab.ntt.co.jp Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: tachimoto.shinya@lab.ntt.co.jp Full Copyright Statement</div></div></div><div id="b99" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2005).</div></div><div class="col"><div class="txt ru">Авторские права (C) Интернет-сообщество (2005 г.).</div></div></div><div id="b100" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">На этот документ распространяются права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением случаев, изложенных в нем, авторы сохраняют все свои права.</div></div></div><div id="b101" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Этот документ и информация, содержащаяся в нем, предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРАЯ ОН/ОНА ПРЕДСТАВЛЯЕТ ИЛИ СПОНСИРУЕТСЯ (ЕСЛИ ЕСТЬ), ИНТЕРНЕТ-ОБЩЕСТВО И ЦЕЛЕВАЯ ГРУППА ИНТЕРНЕТ-ИНЖЕНЕРА ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБЫМИ ГАРАНТИЯМИ. ЧТО ИСПОЛЬЗОВАНИЕ ДАННОЙ ИНФОРМАЦИИ НЕ НАРУШАЕТ КАКИХ-ЛИБО ПРАВ ИЛИ КАКИХ-ЛИБО ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ.</div></div></div><div id="b102" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b103" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции относительно действительности или объёма любых прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, или относительно того, в какой степени лицензия по таким правам может быть или не быть доступна; IETF также не заявляет, что предприняла какие-либо независимые усилия для выявления таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b104" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий прав интеллектуальной собственности, направленных в секретариат IETF, и любые гарантии предоставления лицензий, а также результат попытки получить общую лицензию или разрешение на использование таких исключительных прав реализаторами или пользователями настоящей спецификации можно получить у IETF в онлайновом репозитории IPR по адресу http://www.ietf.org/ipr.</div></div></div><div id="b105" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf- ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону обратить её внимание на любые авторские права, патенты или патентные заявки, или иные исключительные права, которые могут охватывать технологию, необходимую для реализации этого стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div><div id="b106" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Признательность</div></div></div><div id="b107" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is currently provided by the Internet Society.</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC в настоящее время обеспечивается Internet Society.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc4189.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=4189;window.ORIG_TXT="txt/rfc4189.txt";window.BLOCK_LINES=[[0,6],[1,12],[3,17],[5,23],[7,27],[9,64],[10,71],[11,81],[12,92],[13,94],[15,100],[16,102],[17,125],[18,133],[19,136],[20,138],[21,149],[22,153],[23,161],[24,164],[25,186],[26,188],[27,196],[28,199],[30,203],[31,206],[32,208],[33,219],[34,230],[35,232],[36,246],[37,248],[38,250],[39,258],[40,263],[41,265],[42,272],[43,274],[44,293],[45,297],[46,299],[47,307],[48,316],[49,319],[50,321],[51,325],[52,327],[53,330],[54,342],[55,346],[56,349],[57,357],[58,359],[59,362],[60,366],[61,371],[62,383],[63,385],[64,401],[65,407],[66,418],[67,420],[68,427],[69,440],[70,458],[71,461],[72,467],[73,470],[74,473],[76,480],[78,487],[79,489],[80,492],[81,496],[82,498],[84,510],[85,513],[86,517],[87,520],[88,523],[89,527],[90,530],[91,534],[92,538],[95,568],[96,575],[97,578],[98,585],[99,624],[100,626],[101,630],[103,640],[104,649],[105,656],[107,664]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -125,6 +176,450 @@ Category: Informational                                  NTT Corporation
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

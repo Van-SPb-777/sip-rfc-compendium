@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc4240.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -361,6 +398,20 @@ Category: Informational                                       A. Spitzer
    locale                    no           RFC 4240
    param[n]                  no           RFC 4240
    extension                 no           RFC 4240</div></div></div><div id="b134" class="row head"><div class="col"><div class="txt en">7. The User Part</div></div><div class="col"><div class="txt ru">7. Пользовательская часть</div></div></div><div id="b135" class="row"><div class="col"><div class="txt en">There has been considerable discussion about the wisdom of using fixed user parts in a request URI. The most common objection is that the user part should be opaque and a local matter. The other objection is that using a fixed user part removes those specified user addresses from the user address space.</div></div><div class="col"><div class="txt ru">Было много дискуссий о целесообразности использования фиксированных пользовательских частей в URI запроса. Наиболее распространенное возражение состоит в том, что пользовательская часть должна быть непрозрачной и решаться локально. Другое возражение состоит в том, что использование фиксированной пользовательской части удаляет указанные адреса пользователей из адресного пространства пользователя.</div></div></div><div id="b136" class="row"><div class="col"><div class="txt en">We address the latter issue first. The common example is the Postmaster address defined by RFC 2821 [15]. The objection is that by using the Postmaster token for something special, one removes that token for anyone. Thus, the Postmaster General of the United States, for example, cannot have the mail address Postmaster@usps.gov. However, one may debate whether this is a significant limitation.</div></div><div class="col"><div class="txt ru">Сначала мы рассмотрим последний вопрос. Типичным примером является адрес почтмейстера, определенный как RFC 2821 [15]. Возражение состоит в том, что, используя токен Postmaster для чего-то особенного, этот токен удаляется для всех. Так, например, генеральный почтмейстер США не может иметь почтовый адрес Postmaster@usps.gov. Однако можно спорить, является ли это существенным ограничением.</div></div></div><div id="b137" class="row"><div class="col"><div class="txt en">This document explicitly addresses this issue. The user names described in the text (namely annc, ivr, dialog, and conf) are available for whatever local use a given SIP user agent or proxy wishes for them. What this document does is give special meaning for these user names at media servers that implement this specification. If a media server chooses not to implement this specification, nothing breaks. If a user wishes to use one of the user names described in this document at their SIP user agent, nothing breaks and their user agent will work as expected.</div></div><div class="col"><div class="txt ru">Этот документ явно рассматривает эту проблему. Имена пользователей, описанные в тексте (а именно annc, ivr, диалог и conf), доступны для любого локального использования, которое желает для них данный пользовательский агент SIP или прокси. Этот документ придает особое значение этим именам пользователей на медиасерверах, реализующих эту спецификацию. Если медиасервер решит не реализовывать эту спецификацию, ничего не сломается. Если пользователь желает использовать одно из имен пользователей, описанных в этом документе, в своем пользовательском агенте SIP, ничего не сломается, и его пользовательский агент будет работать должным образом.</div></div></div><div id="b138" class="row"><div class="col"><div class="txt en">The key point is, one cannot confuse the namespace at a Media Server with the namespace for an organization. For example, let us take the case where a network offers services for &quot;Ann Charles&quot;. She likes to use the name &quot;annc&quot;, and thus she would like to use &quot;sip:annc@example.net&quot;. We offer there is ABSOLUTELY NO NAME</div></div><div class="col"><div class="txt ru">Ключевым моментом является то, что нельзя путать пространство имен на медиасервере с пространством имен организации. Например, давайте возьмем случай, когда сеть предлагает услуги «Энн Чарльз». Ей нравится использовать имя «annc», поэтому она хотела бы использовать «sip:annc@example.net». Мы предлагаем АБСОЛЮТНО НЕТ НАЗВАНИЯ</div></div></div><div id="b139" class="row"><div class="col"><div class="txt en">   COLLISION WHATSOEVER.  Why is this so?  This is so because</div></div><div class="col"><div class="txt ru">СТОЛКНОВЕНИЕ КАКОЕ-ЛИБО. Почему это так? Это так, потому что</div></div></div><div id="b140" class="row"><div class="col"><div class="txt en">sip:annc@example.net will resolve to the specific user at a specific device for Ann. As an example, example.net&#x27;s SIP Proxy Server resolves sip:annc@example.net to annc@anns-phone.example.net. Conversely, one directs requests for the media service annc directly to the Media Server, e.g., sip:annc@ms21.ap.example.net. Moreover, by definition, requests for Ann Charles, or anything other than the announcement service, will NEVER be directly sent to the Media Server. If that were not true, no phone in the world could use the user part &quot;eburger&quot;, as eburger is a reserved user part in the Brooktrout domain. Clearly, this is not the case.</div></div><div class="col"><div class="txt ru">sip:annc@example.net будет соответствовать конкретному пользователю на конкретном устройстве для Анны. Например, SIP-прокси example.net разрешает sip:annc@example.net в annc@anns-phone.example.net. И наоборот, запросы к медиа-сервису annc направляются непосредственно на медиа-сервер, например, sip:annc@ms21.ap.example.net. Более того, по определению, запросы к Энн Чарльз или чему-либо другому, кроме службы объявлений, НИКОГДА не будут отправляться напрямую на медиа-сервер. Если бы это было не так, ни один телефон в мире не мог бы использовать пользовательскую часть «eburger», поскольку eburger — это зарезервированная пользовательская часть в домене Brooktrout. Очевидно, что это не так.</div></div></div><div id="b141" class="row"><div class="col"><div class="txt en">If one wishes to make their media server accessible to the global Internet, but retain one of the Media Server-specific user names in the domain, a SIP Proxy can easily translate whatever opaque name one chooses to the Media Server-specific user name. For example, if a domain wishes to offer services for the above mentioned Ann Charles at sip:annc@example.com, they can offer the announcement service at sip:my-special-announcement-service@example.com. The former address, sip:annc@example.com, would resolve to the actual device where annc resides. The latter would resolve to the media server announcement server address, sip:annc@mediaserver.example.com, as an example. Note that this convention makes it easier to provision this service. With a fixed mapping at the multifunction media server, there are less provisioning data elements to get wrong.</div></div><div class="col"><div class="txt ru">Если вы хотите сделать свой медиасервер доступным для глобального Интернета, но сохранить одно из имен пользователей Media Server-specific в домене, прокси SIP может легко преобразовать любое непрозрачное имя, которое вы выберете, в имя пользователя Media Server-specific. Например, если домен желает предложить услуги для вышеупомянутой Анны Чарльз по адресу sip:annc@example.com, он может предложить услугу объявления по адресу sip:my-special-announcement-service@example.com. Бывший адрес sip:annc@example.com, будет соответствовать фактическому устройству, на котором находится annc. Последний будет соответствовать адресу сервера объявлений медиасервера, например sip:annc@mediaserver.example.com,. Обратите внимание, что это соглашение упрощает предоставление этой услуги. Благодаря фиксированному сопоставлению на многофункциональном медиасервере меньше элементов данных, которые могут ошибиться.</div></div></div><div id="b142" class="row"><div class="col"><div class="txt en">Here is another way of looking at this issue. Unix reserves the special user &quot;root&quot;. Just about all Unix machines have a user root, who has an address &quot;root@a-specific-machine.example.com&quot;, where &quot;a-specific-machine&quot; is the fully-qualified domain name (FQDN) of a particular instance of a machine. There are very well-defined semantics for the &quot;root&quot; user.</div></div><div class="col"><div class="txt ru">Вот еще один взгляд на этот вопрос. Unix резервирует специального пользователя «root». Почти все машины Unix имеют root-пользователя с адресом «root@a-specific-machine.example.com», где «a-specific-machine» — полное доменное имя (FQDN) конкретного экземпляра машины. Для пользователя «root» существует очень четко определенная семантика.</div></div></div><div id="b143" class="row"><div class="col"><div class="txt en">Even though most every Unix machine has a &quot;root&quot; user, often there is no mapping for a &quot;root&quot; user in a domain, such as &quot;root@example.com&quot;. Conversely, there is no restriction on creating an MX record for &quot;root@example.com&quot;. That choice is fully up to the administrative authority for the domain.</div></div><div class="col"><div class="txt ru">Несмотря на то, что почти на каждой машине Unix есть пользователь «root», часто в домене нет сопоставления для пользователя «root», например «root@example.com». И наоборот, нет ограничений на создание записи MX для «root@example.com». Этот выбор полностью зависит от административного органа домена.</div></div></div><div id="b144" class="row"><div class="col"><div class="txt en">The &quot;users&quot; proposed by this document, &quot;annc&quot;, &quot;conf&quot;, and &quot;dialog&quot; are all users at a Media Server, just as the &quot;root&quot;, &quot;bin&quot;, and &quot;nobody&quot; users are &quot;users&quot; at a Unix host.</div></div><div class="col"><div class="txt ru">«users», предложенные в этом документе, «annc», «conf» и «dialog» являются пользователями медиа-сервера, точно так же, как пользователи «root», «bin» и «nobody» являются «users» на хосте Unix.</div></div></div><div id="b145" class="row"><div class="col"><div class="txt en">After much discussion, with input from the W3C URI work group, we considered obfuscating the user name by prepending &quot;__sip-&quot; to the user name. However, as explained above, this obfuscation is not necessary. There is a fundamental difference between a user name at a device and a user name at an MX record (SMTP) or Address-of-Record (SIP). Again, there is no possibility that the name on the device may &quot;leak out&quot; into the SIP routing network. The most important thing to note about this convention is that the left-hand side of the request URI is opaque to the network. The only network elements that need to know about the convention are the Media Server and client. Even proxies doing mapping resolution, as in the example above for public announcement services, do not need to be aware of the convention. The convention is purely a matter of provisioning.</div></div><div class="col"><div class="txt ru">После долгих обсуждений, при участии рабочей группы W3C URI, мы решили запутать имя пользователя, добавив «__sip-» к имени пользователя. Однако, как объяснялось выше, в этом запутывании нет необходимости. Существует фундаментальная разница между именем пользователя на устройстве и именем пользователя в записи MX (SMTP) или Address-of-Record (SIP). Опять же, нет никакой возможности, что имя на устройстве может «просочиться» в сеть маршрутизации SIP. Самое важное, что следует отметить в этом соглашении, — это то, что левая часть URI запроса непрозрачна для сети. Единственные сетевые элементы, которым необходимо знать о соглашении, — это медиасервер и клиент. Даже прокси, выполняющие разрешение сопоставлений, как в приведенном выше примере для служб публичных объявлений, не должны знать об этом соглашении. Конвенция является чисто вопросом обеспечения.</div></div></div><div id="b146" class="row"><div class="col"><div class="txt en">Some have proposed that such naming be a pure matter of local convention. For example, the thesis of the informational RFC RFC 3087 [17] is that you can address services using a request URI. However, some have taken the examples in the document to an extreme. Namely, that the only way to address services is via arbitrary, opaque, long user parts. Clearly, it is possible to provision the service names, rather than fixed names. While this can work in a closed network, where the Application Servers and Media Servers are in the same administrative domain, this does not work across domains, such as in the Internet. This is because the client of the media service has to know the local name for each service / domain pair. This is particularly onerous for situations where there is an ad hoc relationship between the application and the media service. Without a well-known relationship between service and service address, how would the client locate the service?</div></div><div class="col"><div class="txt ru">Некоторые предлагают, чтобы такое наименование было чисто местным соглашением. Например, тезис информационного RFC 3087 [17] заключается в том, что к сервисам можно обращаться с помощью URI запроса. Однако некоторые довели приведенные в документе примеры до крайности. А именно, что единственный способ обращения к сервисам — через произвольные, непрозрачные и длинные пользовательские части. Очевидно, что можно предоставить имена служб, а не фиксированные имена. Хотя это может работать в закрытой сети, где серверы приложений и медиа-серверы находятся в одном административном домене, это не работает в других доменах, например в Интернете. Это связано с тем, что клиент медиа-службы должен знать локальное имя для каждой пары служба/домен. Это особенно обременительно для ситуаций, когда между приложением и медиа-службой существуют специальные отношения. Без хорошо известной взаимосвязи между сервисом и его адресом, как клиент сможет найти сервис?</div></div></div><div id="b147" class="row"><div class="col"><div class="txt en">One very important result of using the user part as the service descriptor is that we can use all of the standard SIP machinery, without modification. For example, Media Servers with different capabilities can SIP Register their capabilities as users. For example, a VoiceXML-only device will register the &quot;dialog&quot; user, while a multi-purpose Media Server will register all of the users. Note that this is why the URI to play is a parameter. Doing otherwise would overburden a normal SIP proxy or redirect server. Conversely, having the conference ID be part of the user part gives an indication that requests get routed similarly (as opposed to requiring a Globally Routable User Agent URI (GRUU), which would restrict routing to the same device).</div></div><div class="col"><div class="txt ru">Одним из очень важных результатов использования пользовательской части в качестве дескриптора службы является то, что мы можем использовать все стандартные механизмы SIP без изменений. Например, медиасерверы с различными возможностями могут SIP регистрировать свои возможности в качестве пользователей. Например, устройство VoiceXML-only зарегистрирует пользователя «dialog», а многоцелевой медиасервер зарегистрирует всех пользователей. Обратите внимание: именно поэтому URI для воспроизведения является параметром. В противном случае это приведет к перегрузке обычного SIP-прокси или сервера перенаправления. И наоборот, если идентификатор конференции является частью пользовательской части, это указывает на то, что запросы маршрутизируются аналогичным образом (в отличие от требования URI агента пользователя с глобальной маршрутизацией (GRUU), который ограничивал бы маршрутизацию на одно и то же устройство).</div></div></div><div id="b148" class="row"><div class="col"><div class="txt en">Likewise, this scheme lets us leverage the standard SIP proxy behavior of using an intelligent redirect server or proxy server to provide high-available services. For example, two Media Servers can register with a SIP redirect server for the annc user. If one of the Media Servers fails, the registration will expire and all requests for the announcement service (&quot;calls to the annc user&quot;) will get sent to the surviving Media Server.</div></div><div class="col"><div class="txt ru">Аналогичным образом, эта схема позволяет нам использовать стандартное поведение прокси SIP, заключающееся в использовании интеллектуального сервера перенаправления или прокси для предоставления услуг с высоким уровнем доступности. Например, два медиасервера могут зарегистрироваться на сервере перенаправления SIP для пользователя annc. Если один из медиа-серверов выйдет из строя, срок регистрации истечет, и все запросы на службу объявлений («вызовы пользователю annc») будут отправлены на оставшийся медиа-сервер.</div></div></div><div id="b149" class="row head"><div class="col"><div class="txt en">8. Security Considerations</div></div><div class="col"><div class="txt ru">8. Вопросы безопасности</div></div></div><div id="b150" class="row"><div class="col"><div class="txt en">Exposing network services with well-known addresses may not be desirable. The Media Server SHOULD authenticate and authorize requesting endpoints per local policy.</div></div><div class="col"><div class="txt ru">Раскрытие сетевых служб с хорошо известными адресами может оказаться нежелательным. Медиа-серверу СЛЕДУЕТ аутентифицировать и авторизовать запрашивающие конечные точки в соответствии с локальной политикой.</div></div></div><div id="b151" class="row"><div class="col"><div class="txt en">Some interactions in this document result in the transfer of confidential information. Moreover, many of the interactions require integrity protection. Thus, the Media Server MUST implement the sips: scheme. In addition, application developers are RECOMMENDED to use the security services offered by the Media Server to ensure the integrity and confidentiality of their user&#x27;s data, as appropriate.</div></div><div class="col"><div class="txt ru">Некоторые взаимодействия в этом документе приводят к передаче конфиденциальной информации. Более того, многие взаимодействия требуют защиты целостности. Таким образом, медиасервер ДОЛЖЕН реализовать схему sips:. Кроме того, разработчикам приложений РЕКОМЕНДУЕТСЯ использовать службы безопасности, предлагаемые Медиа-сервером, для обеспечения целостности и конфиденциальности данных своих пользователей, если это необходимо.</div></div></div><div id="b152" class="row"><div class="col"><div class="txt en">Untrusted network elements could use the convention described here for providing information services. Many extant billing arrangements are for completed calls. Successful call completion occurs with a 2xx result code. This can be an issue for the early media announcement service. This is one of the reasons why the early media announcement service is deprecated.</div></div><div class="col"><div class="txt ru">Недоверенные сетевые элементы могут использовать описанное здесь соглашение для предоставления информационных услуг. Многие существующие механизмы выставления счетов предназначены для завершенных вызовов. Успешное завершение вызова происходит с кодом результата 2xx. Это может стать проблемой для службы раннего оповещения в СМИ. Это одна из причин, по которой служба ранних объявлений в СМИ устарела.</div></div></div><div id="b153" class="row"><div class="col"><div class="txt en">Services such as repeating an announcement forever create the possibility for denial of service attacks. The media server SHOULD have local policies to deal with this, such as time-limiting how long &quot;forever&quot; is, analyzing where multiple requests come from, implementing white-lists for such a service, and so on.</div></div><div class="col"><div class="txt ru">Такие услуги, как вечное повторение объявления, создают возможность атак типа «отказ в обслуживании». Медиа-сервер ДОЛЖЕН иметь локальные политики для решения этой проблемы, такие как ограничение времени «forever», анализ происхождения нескольких запросов, внедрение белых списков для такой службы и т. д.</div></div></div><div id="b154" class="row head"><div class="col"><div class="txt en">9. Contributors</div></div><div class="col"><div class="txt ru">9. Участники</div></div></div><div id="b155" class="row"><div class="col"><div class="txt en">Jeff Van Dyke and Andy Spitzer of SnowShore did just about all of the work developing netann, in conjunction with many application developers, media server manufacturers, and service providers, some of whom are listed in the Acknowledgements section. All I did was do the theory and write it up. That also means all of the mistakes are mine, as well.</div></div><div class="col"><div class="txt ru">Джефф Ван Дайк и Энди Спитцер из SnowShore проделали почти всю работу по разработке netann совместно со многими разработчиками приложений, производителями медиа-серверов и поставщиками услуг, некоторые из которых перечислены в разделе «Благодарности». Все, что я сделал, это разработал теорию и написал ее. Это также означает, что все ошибки тоже мои.</div></div></div><div id="b156" class="row head"><div class="col"><div class="txt en">10. Acknowledgements</div></div><div class="col"><div class="txt ru">10. Благодарности</div></div></div><div id="b157" class="row"><div class="col"><div class="txt en">We would like to thank Kevin Summers and Ravindra Kabre of Sonus Networks for their constructive comments, as well as Jonathan Rosenberg of Dynamicsoft and Tim Melanchuk of Convedia for their encouragement. In addition, the discussion at the Las Vegas Interim Workgroup Meeting in 2002 was invaluable for clearing up the issues surrounding the left-hand-side of the request URI. Christer Holmberg helped tune the language of the multimedia announcement service. Orit Levin from Radvision gave a close read on the most recent version of the document. Pete Danielsen from Lucent has consistently provided excellent reviews of the many different versions of this document. Pascal Jalet provided the theoretical underpinning and David Rio provided the experimental evidence for why the conference identifier belongs in the user part of the request-URI.</div></div><div class="col"><div class="txt ru">Мы хотели бы поблагодарить Кевина Саммерса и Равиндру Кабре из Sonus Networks за их конструктивные комментарии, а также Джонатана Розенберга из Dynamicsoft и Тима Меланчука из Convedia за поддержку. Кроме того, обсуждение на промежуточной встрече рабочей группы в Лас-Вегасе в 2002 году сыграло неоценимую роль в прояснении проблем, связанных с левой частью URI запроса. Кристер Холмберг помог настроить язык службы мультимедийных объявлений. Орит Левин из Radvision внимательно прочитала самую последнюю версию документа. Пит Дэниелсен из Lucent постоянно предоставляет отличные обзоры множества различных версий этого документа. Паскаль Жале предоставил теоретическое обоснование, а Дэвид Рио предоставил экспериментальное подтверждение того, почему идентификатор конференции принадлежит пользовательской части URI запроса.</div></div></div><div id="b158" class="row"><div class="col"><div class="txt en">I am particularly indebted to Alan Johnston for his review of this document and ensuring its conformance with the SIP conference control work in the IETF.</div></div><div class="col"><div class="txt ru">Я особенно признателен Алану Джонстону за его рецензирование этого документа и обеспечение его соответствия работе по управлению конференциями SIP в IETF.</div></div></div><div id="b159" class="row"><div class="col"><div class="txt en">Mary Barnes, as usual, found the holes and showed how to fix them.</div></div><div class="col"><div class="txt ru">Мэри Барнс, как обычно, нашла дыры и показала, как их исправить.</div></div></div><div id="b160" class="row"><div class="col"><div class="txt en">The authors would like to give a special thanks to Walter O&#x27;Connor for doing much of the initial implementation.</div></div><div class="col"><div class="txt ru">Авторы хотели бы выразить особую благодарность Уолтеру О&#x27;Коннору за большую часть первоначальной реализации.</div></div></div><div id="b161" class="row"><div class="col"><div class="txt en">Note that at the time of this writing, there are 7 known independent server implementations that are interoperable with 23 known client implementations. Our apologies if we did not count your implementation.</div></div><div class="col"><div class="txt ru">Обратите внимание, что на момент написания этой статьи существовало 7 известных независимых реализаций серверов, совместимых с 23 известными реализациями клиентов. Приносим извинения, если мы не засчитали вашу реализацию.</div></div></div><div id="b162" class="row head"><div class="col"><div class="txt en">11. References</div></div><div class="col"><div class="txt ru">11. Ссылки</div></div></div><div id="b163" class="row head"><div class="col"><div class="txt en">11.1. Normative References</div></div><div class="col"><div class="txt ru">11.1. Нормативные ссылки</div></div></div><div id="b164" class="row"><div class="col"><div class="txt en">[1] Freed, N. and N. Borenstein, &quot;Multipurpose Internet Mail Extensions (MIME) Part One: Format of Internet Message Bodies&quot;, RFC 2045, November 1996.</div></div><div class="col"><div class="txt ru">[1] Freed, N. and N. Borenstein, «Multipurpose Internet Mail Extensions (MIME) Part One: Format of Internet Message Bodies», RFC 2045, ноябрь 1996.</div></div></div><div id="b165" class="row"><div class="col"><div class="txt en">[2] Freed, N. and N. Borenstein, &quot;Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types&quot;, RFC 2046, November 1996.</div></div><div class="col"><div class="txt ru">[2] Freed, N. and N. Borenstein, «Multipurpose Internet Mail Extensions (MIME) Part Two: Media Types», RFC 2046, ноябрь 1996.</div></div></div><div id="b166" class="row"><div class="col"><div class="txt en">[3] Moore, K., &quot;MIME (Multipurpose Internet Mail Extensions) Part Three: Message Header Extensions for Non-ASCII Text&quot;, RFC 2047, November 1996.</div></div><div class="col"><div class="txt ru">[3] Moore, K., «MIME (Multipurpose Internet Mail Extensions) Part Three: Message Header Extensions for Non-ASCII Text», RFC 2047, ноябрь 1996.</div></div></div><div id="b167" class="row"><div class="col"><div class="txt en">[4] Freed, N., Klensin, J., and J. Postel, &quot;Multipurpose Internet Mail Extensions (MIME) Part Four: Registration Procedures&quot;, BCP 13, RFC 2048, November 1996.</div></div><div class="col"><div class="txt ru">[4] Freed, N., Klensin, J., and J. Postel, «Multipurpose Internet Mail Extensions (MIME) Part Four: Registration Procedures», BCP 13, RFC 2048, ноябрь 1996.</div></div></div><div id="b168" class="row"><div class="col"><div class="txt en">[5] Freed, N. and N. Borenstein, &quot;Multipurpose Internet Mail Extensions (MIME) Part Five: Conformance Criteria and Examples&quot;, RFC 2049, November 1996.</div></div><div class="col"><div class="txt ru">[5] Freed, N. and N. Borenstein, «Multipurpose Internet Mail Extensions (MIME) Part Five: Conformance Criteria and Examples», RFC 2049, ноябрь 1996.</div></div></div><div id="b169" class="row"><div class="col"><div class="txt en">[6] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[6] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b170" class="row"><div class="col"><div class="txt en">[7] Crocker, D. and P. Overell, &quot;Augmented BNF for Syntax Specifications: ABNF&quot;, RFC 4234, October 2005.</div></div><div class="col"><div class="txt ru">[7] Crocker, D. and P. Overell, «Augmented BNF for Syntax Specifications: ABNF», RFC 4234, октябрь 2005.</div></div></div><div id="b171" class="row"><div class="col"><div class="txt en">[8] Berners-Lee, T., Fielding, R., and L. Masinter, &quot;Uniform Resource Identifier (URI): Generic Syntax&quot;, STD 66, RFC 3986, January 2005.</div></div><div class="col"><div class="txt ru">[8] Berners-Lee, T., Fielding, R., and L. Masinter, «Uniform Resource Identifier (URI): Generic Syntax», STD 66, RFC 3986, январь 2005.</div></div></div><div id="b172" class="row"><div class="col"><div class="txt en">[9] Alvestrand, H., &quot;Tags for the Identification of Languages&quot;, BCP 47, RFC 3066, January 2001.</div></div><div class="col"><div class="txt ru">[9] Alvestrand, H., «Tags for the Identification of Languages», BCP 47, RFC 3066, январь 2001.</div></div></div><div id="b173" class="row"><div class="col"><div class="txt en">[10] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[10] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b174" class="row"><div class="col"><div class="txt en">[11] International Organization for Standardization, &quot;Codes for the representation of names of languages -- Part 1: Alpha-2 code&quot;, ISO Standard 639-1, July 2002.</div></div><div class="col"><div class="txt ru">[11] International Organization for Standardization, «Codes for the representation of names of languages -- Part 1: Alpha-2 code», ISO Standard 639-1, июль 2002.</div></div></div><div id="b175" class="row"><div class="col"><div class="txt en">[12] International Organization for Standardization, &quot;Codes for the representation of names of countries and their subdivisions -- Part 1: Country codes&quot;, ISO Standard 3166-1, October 1997.</div></div><div class="col"><div class="txt ru">[12] International Organization for Standardization, «Codes for the representation of names of countries and their subdivisions -- Part 1: Country codes», ISO Standard 3166-1, октябрь 1997.</div></div></div><div id="b176" class="row head"><div class="col"><div class="txt en">11.2. Informative References</div></div><div class="col"><div class="txt ru">11.2. Информативные ссылки</div></div></div><div id="b177" class="row"><div class="col"><div class="txt en">[13] Schulzrinne, H., Casner, S., Frederick, R., and V. Jacobson, &quot;RTP: A Transport Protocol for Real-Time Applications&quot;, STD 64, RFC 3550, July 2003.</div></div><div class="col"><div class="txt ru">[13] Schulzrinne, H., Casner, S., Frederick, R., and V. Jacobson, «RTP: A Transport Protocol for Real-Time Applications», STD 64, RFC 3550, июль 2003.</div></div></div><div id="b178" class="row"><div class="col"><div class="txt en">[14] Callaghan, B., &quot;NFS URL Scheme&quot;, RFC 2224, October 1997.</div></div><div class="col"><div class="txt ru">[14] Callaghan, B., «NFS URL Scheme», RFC 2224, октябрь 1997.</div></div></div><div id="b179" class="row"><div class="col"><div class="txt en">[15] Klensin, J., &quot;Simple Mail Transfer Protocol&quot;, RFC 2821,</div></div><div class="col"><div class="txt ru">[15] Klensin, J., «Simple Mail Transfer Protocol», RFC 2821,</div></div></div><div id="b180" class="row"><div class="col"><div class="pre">         April 2001.</div></div><div class="col"><div class="pre">         April 2001.</div></div></div><div id="b181" class="row"><div class="col"><div class="txt en">[16] Shepler, S., Callaghan, B., Robinson, D., Thurlow, R., Beame, C., Eisler, M., and D. Noveck, &quot;Network File System (NFS) version 4 Protocol&quot;, RFC 3530, April 2003.</div></div><div class="col"><div class="txt ru">[16] Shepler, S., Callaghan, B., Robinson, D., Thurlow, R., Beame, C., Eisler, M., and D. Noveck, «Network File System (NFS) version 4 Protocol», RFC 3530, апрель 2003.</div></div></div><div id="b182" class="row"><div class="col"><div class="txt en">[17] Campbell, B. and R. Sparks, &quot;Control of Service Context using SIP Request-URI&quot;, RFC 3087, April 2001.</div></div><div class="col"><div class="txt ru">[17] Campbell, B. and R. Sparks, «Control of Service Context using SIP Request-URI», RFC 3087, апрель 2001.</div></div></div><div id="b183" class="row"><div class="col"><div class="txt en">[18] Rosenberg, J. and H. Schulzrinne, &quot;An Offer/Answer Model with Session Description Protocol (SDP)&quot;, RFC 3264, June 2002.</div></div><div class="col"><div class="txt ru">[18] Rosenberg, J. and H. Schulzrinne, «An Offer/Answer Model with Session Description Protocol (SDP)», RFC 3264, июнь 2002.</div></div></div><div id="b184" class="row"><div class="col"><div class="txt en">[19] Camarillo, G., &quot;The Internet Assigned Number Authority (IANA) Uniform Resource Identifier (URI) Parameter Registry for the Session Initiation Protocol (SIP)&quot;, BCP 99, RFC 3969, December 2004.</div></div><div class="col"><div class="txt ru">[19] Camarillo, G., «The Internet Assigned Number Authority (IANA) Uniform Resource Identifier (URI) Parameter Registry for the Session Initiation Protocol (SIP)», BCP 99, RFC 3969, декабрь 2004.</div></div></div><div id="b185" class="row"><div class="col"><div class="txt en">[20] Burnett, D., Hunt, A., McGlashan, S., Porter, B., Lucas, B., Ferrans, J., Rehor, K., Carter, J., Danielsen, P., and S. Tryphonas, &quot;Voice Extensible Markup Language (VoiceXML) Version 2.0&quot;, W3C REC REC-voicexml20-20040316, March 2004.</div></div><div class="col"><div class="txt ru">[20] Burnett, D., Hunt, A., McGlashan, S., Porter, B., Lucas, B., Ferrans, J., Rehor, K., Carter, J., Danielsen, P., and S. Tryphonas, «Voice Extensible Markup Language (VoiceXML) Version 2.0», W3C REC REC-voicexml20-20040316, март 2004.</div></div></div><div id="b186" class="row"><div class="col"><div class="txt en">[21] Van Dyke, J., Burger, E., Ed., and A. Spitzer, &quot;Media Server Control Markup Language (MSCML) and Protocol&quot;, Work in Progress, December 2004.</div></div><div class="col"><div class="txt ru">[21] Van Dyke, J., Burger, E., Ed., and A. Spitzer, «Media Server Control Markup Language (MSCML) and Protocol», Work in Progress, декабрь 2004.</div></div></div><div id="b187" class="row"><div class="col"><div class="txt en">[22] Rosenberg, J., &quot;A Framework for Conferencing with the Session Initiation Protocol&quot;, Work in Progress, October 2004.</div></div><div class="col"><div class="txt ru">[22] Rosenberg, J., «A Framework for Conferencing with the Session Initiation Protocol», Work in Progress, октябрь 2004.</div></div></div><div id="b188" class="row"><div class="col"><div class="txt en">Authors&#x27; Addresses</div></div><div class="col"><div class="txt ru">Адреса авторов</div></div></div><div id="b189" class="row"><div class="col"><div class="txt en">Eric Burger Brooktrout Technology, Inc. 18 Keewaydin Dr. Salem, NH 03079 USA</div></div><div class="col"><div class="txt ru">Eric Burger Brooktrout Technology, Inc. 18 Keewaydin Dr. Salem, NH 03079 США</div></div></div><div id="b190" class="row"><div class="col"><div class="txt en defitem">EMail: eburger@brooktrout.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: eburger@brooktrout.com</div></div></div><div id="b191" class="row"><div class="col"><div class="txt en">Jeff Van Dyke Brooktrout Technology, Inc. 18 Keewaydin Dr. Salem, NH 03079 USA</div></div><div class="col"><div class="txt ru">Jeff Van Dyke Brooktrout Technology, Inc. 18 Keewaydin Dr. Salem, NH 03079 США</div></div></div><div id="b192" class="row"><div class="col"><div class="txt en defitem">EMail: jvandyke@brooktrout.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: jvandyke@brooktrout.com</div></div></div><div id="b193" class="row"><div class="col"><div class="txt en">Andy Spitzer Brooktrout Technology, Inc. 18 Keewaydin Dr. Salem, NH 03079 USA</div></div><div class="col"><div class="txt ru">Andy Spitzer Brooktrout Technology, Inc. 18 Keewaydin Dr. Salem, NH 03079 США</div></div></div><div id="b194" class="row"><div class="col"><div class="txt en defitem">EMail: woof@brooktrout.com Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: woof@brooktrout.com Full Copyright Statement</div></div></div><div id="b195" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2005).</div></div><div class="col"><div class="txt ru">Авторские права (C) Интернет-сообщество (2005 г.).</div></div></div><div id="b196" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">На этот документ распространяются права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением случаев, изложенных в нем, авторы сохраняют все свои права.</div></div></div><div id="b197" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Этот документ и информация, содержащаяся в нем, предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРАЯ ОН/ОНА ПРЕДСТАВЛЯЕТ ИЛИ СПОНСИРУЕТСЯ (ЕСЛИ ЕСТЬ), ИНТЕРНЕТ-ОБЩЕСТВО И ЦЕЛЕВАЯ ГРУППА ИНТЕРНЕТ-ИНЖЕНЕРА ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБЫМИ ГАРАНТИЯМИ. ЧТО ИСПОЛЬЗОВАНИЕ ДАННОЙ ИНФОРМАЦИИ НЕ НАРУШАЕТ КАКИХ-ЛИБО ПРАВ ИЛИ КАКИХ-ЛИБО ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ.</div></div></div><div id="b198" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b199" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции относительно действительности или объёма любых прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, или относительно того, в какой степени лицензия по таким правам может быть или не быть доступна; IETF также не заявляет, что предприняла какие-либо независимые усилия для выявления таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b200" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий прав интеллектуальной собственности, направленных в секретариат IETF, и любые гарантии предоставления лицензий, а также результат попытки получить общую лицензию или разрешение на использование таких исключительных прав реализаторами или пользователями настоящей спецификации можно получить у IETF в онлайновом репозитории IPR по адресу http://www.ietf.org/ipr.</div></div></div><div id="b201" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf- ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону обратить её внимание на любые авторские права, патенты или патентные заявки, или иные исключительные права, которые могут охватывать технологию, необходимую для реализации этого стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div><div id="b202" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Признательность</div></div></div><div id="b203" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is currently provided by the Internet Society.</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC в настоящее время обеспечивается Internet Society.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc4240.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=4240;window.ORIG_TXT="txt/rfc4240.txt";window.BLOCK_LINES=[[0,6],[1,13],[3,17],[5,23],[7,27],[8,36],[10,87],[11,92],[12,97],[13,104],[14,123],[15,132],[16,139],[17,141],[19,147],[20,152],[21,155],[22,158],[24,160],[25,162],[26,174],[27,184],[28,188],[29,191],[30,197],[31,201],[32,204],[33,209],[34,212],[35,217],[36,234],[37,237],[38,240],[39,244],[40,251],[42,262],[43,269],[44,293],[45,297],[46,302],[47,308],[48,314],[49,316],[50,319],[51,327],[52,331],[53,345],[54,362],[55,368],[56,373],[57,376],[58,380],[59,402],[60,403],[61,405],[62,406],[64,410],[65,416],[66,420],[67,424],[68,427],[69,428],[70,430],[72,456],[74,480],[75,483],[76,484],[77,486],[78,535],[79,539],[80,543],[81,549],[82,550],[83,553],[84,555],[85,571],[86,576],[87,579],[88,583],[89,586],[90,590],[91,595],[92,597],[93,600],[94,605],[95,606],[96,608],[97,612],[98,628],[99,632],[100,634],[101,637],[103,640],[104,656],[105,661],[106,666],[107,682],[109,689],[110,698],[111,700],[112,709],[113,714],[114,719],[115,738],[116,743],[117,756],[119,763],[120,767],[121,790],[122,849],[123,853],[124,858],[125,865],[126,869],[128,875],[129,878],[130,887],[132,904],[133,908],[135,920],[136,926],[137,933],[138,943],[139,948],[140,949],[141,968],[142,982],[143,989],[144,995],[145,999],[146,1022],[147,1038],[148,1051],[149,1070],[150,1072],[151,1076],[152,1083],[153,1090],[155,1098],[157,1107],[158,1130],[159,1134],[160,1136],[161,1139],[163,1146],[164,1148],[165,1152],[166,1156],[167,1160],[168,1164],[169,1168],[170,1171],[171,1182],[172,1186],[173,1189],[174,1193],[175,1197],[176,1201],[177,1203],[178,1207],[179,1209],[181,1212],[182,1216],[183,1219],[184,1222],[185,1238],[186,1243],[187,1247],[189,1252],[190,1258],[191,1261],[192,1267],[193,1270],[194,1276],[195,1296],[196,1298],[197,1302],[199,1312],[200,1321],[201,1328],[203,1336]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -371,6 +422,450 @@ Category: Informational                                       A. Spitzer
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

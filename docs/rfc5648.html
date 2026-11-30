@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc5648.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -427,6 +464,20 @@ Category: Standards Track                                 V. Devarapalli
                      - ...
 
      Figure 10: Binding Bulk Registration for an IPv4 Care-of Address</div></div></div><div id="b194" class="row"><div class="col"><div class="txt en">When the home agent returns a Binding Acknowledgement for the IPv4 care-of address registration, it SHOULD NOT use the IPv4 Address Acknowledgement mobility option and SHOULD use only the Binding Identifier mobility option. The registration status for the IPv4 care-of address is stored in the Status field of the Binding Identifier mobility option. However, if the home agent needs to store the status value specially defined for the IPv4 Address Acknowledgement mobility option, it MUST store the status value in the IPv4 Address Acknowledgement mobility option and MUST NOT store it in the Binding Identifier mobility option. In such case, the home agent MUST include both the IPv4 Address Acknowledgement mobility option and the Binding Identifier mobility option.</div></div><div class="col"><div class="txt ru">Когда домашний агент возвращает сообщение Binding Acknowledgement для регистрации care-of адреса IPv4, он НЕ ДОЛЖЕН использовать опцию мобильности IPv4 Address Acknowledgement и ДОЛЖЕН использовать только опцию мобильности Binding Identifier. Статус регистрации для care-of адреса IPv4 сохраняется в поле Status опции мобильности Binding Identifier. Однако если домашнему агенту нужно сохранить значение статуса, специально определённое для опции мобильности IPv4 Address Acknowledgement, он ДОЛЖЕН сохранить значение статуса в опции мобильности IPv4 Address Acknowledgement и НЕ ДОЛЖЕН сохранять его в опции мобильности Binding Identifier. В таком случае домашний агент ДОЛЖЕН включить как опцию мобильности IPv4 Address Acknowledgement, так и опцию мобильности Binding Identifier.</div></div></div><div id="b195" class="row head"><div class="col"><div class="txt en">8.2. IPv4 Home Address Management</div></div><div class="col"><div class="txt ru">8.2. Управление домашним адресом IPv4</div></div></div><div id="b196" class="row"><div class="col"><div class="txt en">When the mobile node wants to configure an IPv4 home address in addition to the IPv6 home address, it can request one using the IPv4 Home Address option in the Binding Update. If the home agent accepts the Binding Update, the mobile node can now register multiple care-of addresses for the IPv4 home address in addition to the IPv6 home address. The mobile node MUST always use the IPv4 Home Address mobility option for any purposes of the IPv4 home address management. The same set of care-of addresses will be registered for both IPv6 and IPv4 home addresses. The mobile node cannot bind a different set of care-of addresses to each home address. According to [RFC5555], the home agent includes the IPv4 Address Acknowledgement option in the Binding Acknowledgement only if the mobile node had requested an IPv4 home address in the corresponding Binding Update. The IPv4 Address Acknowledgement option MUST be present before any Binding Identifier mobility option. The Status field of the IPv4 Address Acknowledgement option contains only the error code defined in Section 3.2.1 of [RFC5555]. The home agent MUST always include the IPv4 Address Acknowledgement mobility option in the Binding Acknowledgement for the IPv4 home address registration.</div></div><div class="col"><div class="txt ru">Когда мобильный узел хочет настроить домашний адрес IPv4 в дополнение к домашнему адресу IPv6, он может запросить его с помощью опции IPv4 Home Address в сообщении Binding Update. Если домашний агент принимает сообщение Binding Update, мобильный узел теперь может регистрировать несколько care-of адресов для домашнего адреса IPv4 в дополнение к домашнему адресу IPv6. Мобильный узел ДОЛЖЕН всегда использовать опцию мобильности IPv4 Home Address для любых целей управления домашним адресом IPv4. Один и тот же набор care-of адресов будет зарегистрирован как для домашнего адреса IPv6, так и для домашнего адреса IPv4. Мобильный узел не может привязать разный набор care-of адресов к каждому домашнему адресу. Согласно [RFC5555] домашний агент включает опцию IPv4 Address Acknowledgement в сообщение Binding Acknowledgement только в том случае, если мобильный узел запросил домашний адрес IPv4 в соответствующем сообщении Binding Update. Опция IPv4 Address Acknowledgement ДОЛЖНА присутствовать перед любой опцией мобильности Binding Identifier. Поле Status опции IPv4 Address Acknowledgement содержит только код ошибки, определённый в разделе 3.2.1 в [RFC5555]. Домашний агент ДОЛЖЕН всегда включать опцию мобильности IPv4 Address Acknowledgement в сообщение Binding Acknowledgement для регистрации домашнего адреса IPv4.</div></div></div><div id="b197" class="row head"><div class="col"><div class="txt en">9. IPsec and IKEv2 Interaction</div></div><div class="col"><div class="txt ru">9. Взаимодействие с IPsec и IKEv2</div></div></div><div id="b198" class="row"><div class="col"><div class="txt en">Mobile IPv6 [RFC3775] and the NEMO protocol [RFC3963] require the use of IPsec to protect signaling messages, including Binding Updates, Binding Acknowledgements, and return routability messages. IPsec may also be used to protect all tunneled data traffic. The Mobile IPv6- IKEv2 specification [RFC4877] specifies how IKEv2 can be used to set up the required IPsec security associations. The following assumptions were made in [RFC3775], [RFC3963], and [RFC4877] with respect to the use of IKEv2 and IPsec.</div></div><div class="col"><div class="txt ru">Mobile IPv6 [RFC3775] и протокол NEMO [RFC3963] требуют использования IPsec для защиты сообщений сигнализации, включая Binding Update, Binding Acknowledgement и сообщения проверки обратной маршрутизации. IPsec также может использоваться для защиты всего туннелируемого трафика данных. Спецификация Mobile IPv6-IKEv2 [RFC4877] определяет, как IKEv2 может использоваться для установления необходимых безопасных ассоциаций IPsec. В [RFC3775], [RFC3963] и [RFC4877] были сделаны следующие допущения относительно использования IKEv2 и IPsec.</div></div></div><div id="b199" class="row"><div class="col"><div class="txt en">o There is only one primary care-of address per mobile node.</div></div><div class="col"><div class="txt ru">o На каждый мобильный узел приходится только один первичный care-of адрес.</div></div></div><div id="b200" class="row"><div class="col"><div class="txt en">o The primary care-of address is stored in the IPsec database for tunnel encapsulation and decapsulation.</div></div><div class="col"><div class="txt ru">o Первичный care-of адрес хранится в базе данных IPsec для инкапсуляции и декапсуляции туннеля.</div></div></div><div id="b201" class="row"><div class="col"><div class="txt en">o When the home agent receives a packet from the mobile node, the source address is verified against the care-of address in the corresponding binding cache entry. If the packet is a reverse- tunneled packet from the mobile node, the care-of address check is done against the source address on the outer IPv6 header. The reverse-tunneled packet could either be a tunneled Home Test Init message or tunneled data traffic to the correspondent node.</div></div><div class="col"><div class="txt ru">o Когда домашний агент получает пакет от мобильного узла, адрес источника проверяется по care-of адресу в соответствующей записи кэша привязок. Если пакет является обратно туннелированным пакетом от мобильного узла, проверка care-of адреса выполняется по адресу источника во внешнем заголовке IPv6. Обратно туннелированный пакет может быть либо туннелированным сообщением Home Test Init, либо туннелируемым трафиком данных к корреспондентскому узлу.</div></div></div><div id="b202" class="row"><div class="col"><div class="txt en">o The mobile node runs IKEv2 (or IKEv1) with the home agent using the care-of address. The IKE SA is based on the care-of address of the mobile node.</div></div><div class="col"><div class="txt ru">o Мобильный узел запускает IKEv2 (или IKEv1) с домашним агентом, используя care-of адрес. SA IKE основана на care-of адресе мобильного узла.</div></div></div><div id="b203" class="row"><div class="col"><div class="txt en">The above assumptions may not be valid when multiple care-of addresses are used by the mobile node. In the following sections, the main issues with the use of multiple care-of addresses with IPsec are addressed.</div></div><div class="col"><div class="txt ru">Вышеуказанные допущения могут оказаться неверными, когда мобильный узел использует несколько care-of адресов. В следующих разделах рассматриваются основные проблемы использования нескольких care-of адресов с IPsec.</div></div></div><div id="b204" class="row head"><div class="col"><div class="txt en">9.1. Use of Care-of Address in the IKEv2 Exchange</div></div><div class="col"><div class="txt ru">9.1. Использование care-of адреса в обмене IKEv2</div></div></div><div id="b205" class="row"><div class="col"><div class="txt en">For each home address for which the mobile node sets up security associations with the home agent, the mobile node must pick one care-of address and use that as the source address for all IKEv2 messages exchanged to create and maintain the IPsec security associations associated with the home address. The resultant IKEv2 security association is created based on this care-of address.</div></div><div class="col"><div class="txt ru">Для каждого домашнего адреса, для которого мобильный узел устанавливает безопасные ассоциации с домашним агентом, мобильный узел должен выбрать один care-of адрес и использовать его в качестве адреса источника для всех сообщений IKEv2, которыми создаются и поддерживаются безопасные ассоциации IPsec, связанные с домашним адресом. Результирующая безопасная ассоциация IKEv2 создаётся на основе этого care-of адреса.</div></div></div><div id="b206" class="row"><div class="col"><div class="txt en">If the mobile node needs to change the care-of address, it just sends a Binding Update with the care-of address it wants to use, with the corresponding Binding Identifier mobility option, and with the &#x27;K&#x27; bit set. This will force the home agent to update the IKEv2 security association to use the new care-of address. If the &#x27;K&#x27; bit is not supported on the mobile node or the home agent, the mobile node MUST re-establish the IKEv2 security association with the new care-of address. This will also result in new IPsec security associations being set up for the home address.</div></div><div class="col"><div class="txt ru">Если мобильному узлу нужно изменить care-of адрес, он просто отправляет сообщение Binding Update с care-of адресом, который хочет использовать, с соответствующей опцией мобильности Binding Identifier и с установленным битом &#x27;K&#x27;. Это заставит домашний агент обновить безопасную ассоциацию IKEv2, чтобы использовать новый care-of адрес. Если бит &#x27;K&#x27; не поддерживается на мобильном узле или на домашнем агенте, мобильный узел ДОЛЖЕН повторно установить безопасную ассоциацию IKEv2 с новым care-of адресом. Это также приведёт к установлению новых безопасных ассоциаций IPsec для домашнего адреса.</div></div></div><div id="b207" class="row head"><div class="col"><div class="txt en">9.2. Transport Mode IPsec-Protected Messages</div></div><div class="col"><div class="txt ru">9.2. Сообщения, защищённые IPsec в транспортном режиме</div></div></div><div id="b208" class="row"><div class="col"><div class="txt en">For Mobile IPv6 signaling message protected using IPsec in transport mode, the use of a particular care-of address among multiple care-of addresses does not matter for IPsec processing.</div></div><div class="col"><div class="txt ru">Для сообщений сигнализации Mobile IPv6, защищаемых с помощью IPsec в транспортном режиме, использование конкретного care-of адреса из нескольких care-of адресов не имеет значения для обработки IPsec.</div></div></div><div id="b209" class="row"><div class="col"><div class="txt en">The home agent processes Mobile Prefix Discovery messages with the same rules of data packets described in Section 6.5.</div></div><div class="col"><div class="txt ru">Домашний агент обрабатывает сообщения Mobile Prefix Discovery по тем же правилам, что и пакеты данных, описанным в разделе 6.5.</div></div></div><div id="b210" class="row head"><div class="col"><div class="txt en">9.3. Tunnel Mode IPsec-Protected Messages</div></div><div class="col"><div class="txt ru">9.3. Сообщения, защищённые IPsec в туннельном режиме</div></div></div><div id="b211" class="row"><div class="col"><div class="txt en">The use of IPsec in tunnel mode with multiple care-of addresses introduces a few issues that require changes to how the mobile node and the home agent send and receive tunneled traffic. The route optimization mechanism described in [RFC3775] mandates the use of IPsec protection in tunnel mode for the Home Test Init and Home Test messages. The mobile node and the home agent may also choose to protect all reverse-tunneled payload traffic with IPsec in tunnel mode. The following sections address multiple care-of address support for these two types of messages.</div></div><div class="col"><div class="txt ru">Использование IPsec в туннельном режиме с несколькими care-of адресами порождает ряд проблем, требующих изменений в том, как мобильный узел и домашний агент отправляют и принимают туннелируемый трафик. Механизм оптимизации маршрутизации, описанный в [RFC3775], предписывает использование защиты IPsec в туннельном режиме для сообщений Home Test Init и Home Test. Мобильный узел и домашний агент могут также выбрать защиту всего обратно туннелируемого трафика данных с помощью IPsec в туннельном режиме. В следующих разделах рассматривается поддержка нескольких care-of адресов для этих двух типов сообщений.</div></div></div><div id="b212" class="row head"><div class="col"><div class="txt en">9.3.1. Tunneled Home Test Init and Home Test Messages</div></div><div class="col"><div class="txt ru">9.3.1. Туннелированные сообщения Home Test Init и Home Test</div></div></div><div id="b213" class="row"><div class="col"><div class="txt en">The mobile node MAY use the same care-of address for all Home Test Init messages sent reverse tunneled through the home agent. The mobile node may use the same care-of address irrespective of which correspondent node the Home Test Init message is being to. RFC 3775 requires the home agent to verify that the mobile node is using the care-of address that is in the binding cache entry when it receives a reverse-tunneled Home Test Init message. If a different address is used as the source address, the message is silently dropped by the home agent. This document requires the home agent implementation to decapsulate and forward the Home Test Init message as long as the source address is one of the care-of addresses in the binding cache entry for the mobile node.</div></div><div class="col"><div class="txt ru">Мобильный узел МОЖЕТ использовать один и тот же care-of адрес для всех сообщений Home Test Init, отправляемых обратно туннелированными через домашний агент. Мобильный узел может использовать один и тот же care-of адрес независимо от того, какому корреспондентскому узлу предназначено сообщение Home Test Init. RFC 3775 требует, чтобы домашний агент проверял, что мобильный узел использует care-of адрес, содержащийся в записи кэша привязок, при получении обратно туннелированного сообщения Home Test Init. Если в качестве адреса источника используется другой адрес, сообщение молча отбрасывается домашним агентом. Настоящий документ требует, чтобы реализация домашнего агента декапсулировала и пересылала сообщение Home Test Init, пока адрес источника является одним из care-of адресов в записи кэша привязок для мобильного узла.</div></div></div><div id="b214" class="row"><div class="col"><div class="txt en">When the home agent tunnels a Home Test message to the mobile node, the care-of address used in the outer IPv6 header is not relevant to the Home Test message. So regular IPsec tunnel encapsulation with the care-of address known to the IPsec implementation on the home agent is sufficient.</div></div><div class="col"><div class="txt ru">Когда домашний агент туннелирует сообщение Home Test мобильному узлу, care-of адрес, используемый во внешнем заголовке IPv6, не имеет значения для сообщения Home Test. Поэтому достаточно обычной инкапсуляции туннеля IPsec с care-of адресом, известным реализации IPsec на домашнем агенте.</div></div></div><div id="b215" class="row head"><div class="col"><div class="txt en">9.3.2. Tunneled Payload Traffic</div></div><div class="col"><div class="txt ru">9.3.2. Туннелируемый трафик данных</div></div></div><div id="b216" class="row"><div class="col"><div class="txt en">When the mobile node sends and receives multiple traffic flows protected by IPsec to different care-of addresses, the use of the correct care-of address for each flow becomes important. Support for this requires the following two considerations on the home agent.</div></div><div class="col"><div class="txt ru">Когда мобильный узел отправляет и принимает несколько защищённых IPsec потоков трафика к разным care-of адресам, использование правильного care-of адреса для каждого потока становится важным. Для поддержки этого на домашнем агенте требуются два следующих условия.</div></div></div><div id="b217" class="row"><div class="col"><div class="txt en">o When the home agent receives a reverse-tunneled payload message protected by IPsec in tunnel mode, the source address used in the outer IPv6 header is irrelevant to IPsec, since the tunnel mode security association is based on the addresses in the inner IPv6 header. Therefore, the same IPsec security association can be used for payload traffic tunneled from any of the care-of addresses. Note that the care-of address used in the reverse- tunneled traffic can be different from the care-of address used as the source address in the IKEv2 exchange. However, this does not cause an issue due to the above-mentioned reason.</div></div><div class="col"><div class="txt ru">o Когда домашний агент получает обратно туннелированное сообщение данных, защищённое IPsec в туннельном режиме, адрес источника, используемый во внешнем заголовке IPv6, не имеет значения для IPsec, поскольку безопасная ассоциация туннельного режима основана на адресах во внутреннем заголовке IPv6. Поэтому одна и та же безопасная ассоциация IPsec может использоваться для трафика данных, туннелированного с любого из care-of адресов. Отметим, что care-of адрес, используемый в обратно туннелированном трафике, может отличаться от care-of адреса, используемого в качестве адреса источника в обмене IKEv2. Однако по вышеуказанной причине это не создаёт проблемы.</div></div></div><div id="b218" class="row"><div class="col"><div class="txt en">o For tunneled IPsec traffic from the home agent to the mobile node, the IPsec implementation on the home agent will not be aware of which care-of address to use when performing IPsec tunnel encapsulation. The Mobile IP stack on the home agent, based on the binding cache entries created by the mobile node, knows to which care-of address the packet belonging to a particular flow needs to be tunneled. The destination address for the outer IP header must either be conveyed dynamically per packet to the IPsec stack when it performs the encapsulation or the Mobile IPv6 stack must get access to the packet after IPsec processing is done and modify the destination address. The first option requires changes to the IPsec implementation. In the second option, there is a need for special processing in the forwarding function to replace the destination address on the outer header with the correct care-of address. The exact technique to achieve the above is implementation specific.</div></div><div class="col"><div class="txt ru">o Для туннелируемого трафика IPsec от домашнего агента мобильному узлу реализация IPsec на домашнем агенте не будет знать, какой care-of адрес использовать при выполнении инкапсуляции туннеля IPsec. Стек Mobile IP на домашнем агенте на основе записей кэша привязок, созданных мобильным узлом, знает, на какой care-of адрес нужно туннелировать пакет, принадлежащий конкретному потоку. Адрес назначения для внешнего заголовка IP должен либо динамически передаваться стеку IPsec для каждого пакета при выполнении инкапсуляции, либо стек Mobile IPv6 должен получить доступ к пакету после завершения обработки IPsec и изменить адрес назначения. Первый вариант требует изменений в реализации IPsec. Во втором варианте требуется специальная обработка в функции пересылки для замены адреса назначения во внешнем заголовке правильным care-of адресом. Точный способ достижения вышеуказанного зависит от реализации.</div></div></div><div id="b219" class="row head"><div class="col"><div class="txt en">10. Security Considerations</div></div><div class="col"><div class="txt ru">10. Вопросы безопасности</div></div></div><div id="b220" class="row"><div class="col"><div class="txt en">The security considerations for securing the Binding Update and Binding Acknowledgement messages with multiple care-of addresses are very similar to the security considerations for securing the Binding Update and Binding Acknowledgement. Please see [RFC3775] for more information. The Binding Update and Binding Acknowledgement messages with multiple care-of addresses are securely exchanged as described in [RFC3775], [RFC4877], and Section 9 of this document. Additional security considerations are described below.</div></div><div class="col"><div class="txt ru">Вопросы безопасности для защиты сообщений Binding Update и Binding Acknowledgement с несколькими care-of адресами очень похожи на вопросы безопасности для защиты сообщений Binding Update и Binding Acknowledgement. Дополнительные сведения см. в [RFC3775]. Сообщения Binding Update и Binding Acknowledgement с несколькими care-of адресами безопасно обмениваются, как описано в [RFC3775], [RFC4877] и разделе 9 настоящего документа. Дополнительные вопросы безопасности описаны ниже.</div></div></div><div id="b221" class="row"><div class="col"><div class="txt en">With simultaneous binding support, it is possible for a malicious mobile node to successfully bind a number of victims&#x27; addresses as valid care-of addresses for the mobile node with its home agent. Once these addresses have been bound, the malicious mobile node can perform a re-direction attack by instructing the home agent (e.g., setting filtering rules to direct a large file transfer) to tunnel packets to the victims&#x27; addresses. Such risk is highlighted in [MIP6ANALYSIS]. These attacks are possible because the care-of addresses sent by the mobile node in the Binding Update messages are not verified by the home agent, i.e., the home agent does not check if the mobile node is at the care-of address at which it claims to be. The security model for Mobile IPv6 assumes that there is a trust relationship between the mobile node and its home agent. Any malicious attack by the mobile node is traceable by the home agent. This acts as a deterrent for the mobile node to launch such attacks.</div></div><div class="col"><div class="txt ru">При поддержке одновременных привязок злонамеренный мобильный узел может успешно привязать ряд адресов жертв в качестве допустимых care-of адресов мобильного узла у своего домашнего агента. После того как эти адреса привязаны, злонамеренный мобильный узел может выполнить атаку перенаправления, предписав домашнему агенту (например, установив правила фильтрации для направления передачи большого файла) туннелировать пакеты на адреса жертв. Такая угроза отмечена в [MIP6ANALYSIS]. Эти атаки возможны потому, что care-of адреса, отправляемые мобильным узлом в сообщениях Binding Update, не проверяются домашним агентом, то есть домашний агент не проверяет, находится ли мобильный узел по тому care-of адресу, который он заявляет. Модель безопасности Mobile IPv6 предполагает наличие доверительных отношений между мобильным узлом и его домашним агентом. Любая злонамеренная атака мобильного узла может быть отслежена домашним агентом. Это удерживает мобильный узел от запуска таких атак.</div></div></div><div id="b222" class="row"><div class="col"><div class="txt en">Although such a risk exists in Mobile IPv6, the risk level is increased when simultaneous multiple care-of address bindings are performed. In Mobile IPv6, a mobile node can only have a single care-of address binding per home address at a given time. However, for simultaneous multiple care-of address bindings, a mobile node can have more than one care-of address binding per home address at a given time. This implies that a mobile node using simultaneous binding support can effectively bind more than a single victim&#x27;s address. Another difference is the degree of risk involved. In the single care-of address binding case, once the re-direction attack is initiated, a malicious mobile node would be unable to use its home address for communications (such as to receive control packets pertaining to the file transfer). However, in the simultaneous binding support case, a malicious mobile node could bind a valid care-of address in addition to multiple victims addresses. This valid care-of address could then be used by the malicious mobile node to set up flow filtering rules at its home agent, thereby controlling and/or launching new re-direction attacks. Thus, in view of such risks, it is advisable for a home agent to employ some form of care-of address verification mechanism before using the care-of addresses as a valid routing path to a mobile node.</div></div><div class="col"><div class="txt ru">Хотя такая угроза существует в Mobile IPv6, уровень риска возрастает при выполнении одновременных привязок нескольких care-of адресов. В Mobile IPv6 мобильный узел может иметь только одну привязку care-of адреса на домашний адрес в данный момент времени. Однако при одновременных привязках нескольких care-of адресов мобильный узел может иметь более одной привязки care-of адреса на домашний адрес в данный момент времени. Это означает, что мобильный узел, использующий поддержку одновременных привязок, может фактически привязать более одного адреса жертвы. Ещё одно различие состоит в степени риска. В случае привязки одного care-of адреса после начала атаки перенаправления злонамеренный мобильный узел не смог бы использовать свой домашний адрес для связи (например, для получения управляющих пакетов, относящихся к передаче файла). Однако в случае поддержки одновременных привязок злонамеренный мобильный узел мог бы привязать допустимый care-of адрес в дополнение к нескольким адресам жертв. Этот допустимый care-of адрес затем мог бы использоваться злонамеренным мобильным узлом для настройки правил фильтрации потоков у своего домашнего агента, тем самым управляя новыми атаками перенаправления и (или) запуская их. Таким образом, учитывая такие риски, домашнему агенту целесообразно применять некоторую форму механизма проверки care-of адресов, прежде чем использовать care-of адреса в качестве допустимого пути маршрутизации к мобильному узлу.</div></div></div><div id="b223" class="row"><div class="col"><div class="txt en">These mechanisms are out of scope for this document.</div></div><div class="col"><div class="txt ru">Эти механизмы выходят за рамки настоящего документа.</div></div></div><div id="b224" class="row"><div class="col"><div class="txt en">In the binding registration of Mobile IPv6, a care-of address is always verified by its reachability by a home agent. This reachability test may decrease the above risks. However, when bulk registration is used, a home agent cannot verify reachability of care-of addresses carried in a Binding Identifier mobility option. Therefore, the home agent can choose to reject bulk registration by using [MCOA BULK REGISTRATION PROHIBITED] in a Binding Acknowledgement. Alternatively, when a mobile node first registers a care-of address, it uses the individual Binding Updates for the first appeared care-of address. During the initial binding registration, a home agent can verify the address reachability for that given care-of address. After that, the mobile node uses bulk registration to refresh the care-of address.</div></div><div class="col"><div class="txt ru">При регистрации привязки в Mobile IPv6 care-of адрес всегда проверяется на достижимость домашним агентом. Эта проверка достижимости может снизить вышеуказанные риски. Однако при использовании массовой регистрации домашний агент не может проверить достижимость care-of адресов, переносимых в опции мобильности Binding Identifier. Поэтому домашний агент может выбрать отклонение массовой регистрации с помощью [MCOA BULK REGISTRATION PROHIBITED] в сообщении Binding Acknowledgement. В качестве альтернативы, когда мобильный узел впервые регистрирует care-of адрес, он использует индивидуальные сообщения Binding Update для впервые появившегося care-of адреса. При начальной регистрации привязки домашний агент может проверить достижимость адреса для данного care-of адреса. После этого мобильный узел использует массовую регистрацию для обновления care-of адреса.</div></div></div><div id="b225" class="row head"><div class="col"><div class="txt en">11. IANA Considerations</div></div><div class="col"><div class="txt ru">11. Вопросы IANA</div></div></div><div id="b226" class="row"><div class="col"><div class="txt en">The following Extension Types have been assigned by IANA:</div></div><div class="col"><div class="txt ru">IANA назначила следующие типы расширений:</div></div></div><div id="b227" class="row"><div class="col"><div class="txt en">o Binding Identifier mobility option type: (35) has been assigned from the same space as the mobility option in [RFC3775].</div></div><div class="col"><div class="txt ru">o Тип опции мобильности Binding Identifier: (35) назначен из того же пространства, что и опция мобильности в [RFC3775].</div></div></div><div id="b228" class="row"><div class="col"><div class="txt en">o New Successful Status of Binding Acknowledgement: These status codes have been assigned from the same space as the Binding Acknowledgement status codes in [RFC3775].</div></div><div class="col"><div class="txt ru">o Новый успешный статус Binding Acknowledgement: эти коды статуса назначены из того же пространства, что и коды статуса Binding Acknowledgement в [RFC3775].</div></div></div><div id="b229" class="row"><div class="col"><div class="txt en">* MCOA NOTCOMPLETE (4)</div></div><div class="col"><div class="txt ru">* MCOA NOTCOMPLETE (4)</div></div></div><div id="b230" class="row"><div class="col"><div class="txt en">* MCOA RETURNHOME WO/NDP (5)</div></div><div class="col"><div class="txt ru">* MCOA RETURNHOME WO/NDP (5)</div></div></div><div id="b231" class="row"><div class="col"><div class="txt en">o New Unsuccessful Status of Binding Acknowledgement: These status codes have also been assigned from the same space as the Binding Acknowledgement status codes in [RFC3775].</div></div><div class="col"><div class="txt ru">o Новый неуспешный статус Binding Acknowledgement: эти коды статуса также назначены из того же пространства, что и коды статуса Binding Acknowledgement в [RFC3775].</div></div></div><div id="b232" class="row"><div class="col"><div class="txt en">* MCOA MALFORMED (164)</div></div><div class="col"><div class="txt ru">* MCOA MALFORMED (164)</div></div></div><div id="b233" class="row"><div class="col"><div class="txt en">* MCOA NON-MCOA BINDING EXISTS (165)</div></div><div class="col"><div class="txt ru">* MCOA NON-MCOA BINDING EXISTS (165)</div></div></div><div id="b234" class="row"><div class="col"><div class="txt en">* MCOA PROHIBITED (166)</div></div><div class="col"><div class="txt ru">* MCOA PROHIBITED (166)</div></div></div><div id="b235" class="row"><div class="col"><div class="txt en">* MCOA UNKNOWN COA (167)</div></div><div class="col"><div class="txt ru">* MCOA UNKNOWN COA (167)</div></div></div><div id="b236" class="row"><div class="col"><div class="txt en">* MCOA BULK REGISTRATION PROHIBITED (168)</div></div><div class="col"><div class="txt ru">* MCOA BULK REGISTRATION PROHIBITED (168)</div></div></div><div id="b237" class="row"><div class="col"><div class="txt en">* MCOA SIMULTANEOUS HOME AND FOREIGN PROHIBITED (169)</div></div><div class="col"><div class="txt ru">* MCOA SIMULTANEOUS HOME AND FOREIGN PROHIBITED (169)</div></div></div><div id="b238" class="row head"><div class="col"><div class="txt en">12. Acknowledgements</div></div><div class="col"><div class="txt ru">12. Благодарности</div></div></div><div id="b239" class="row"><div class="col"><div class="txt en">Ryuji Wakikawa and Thierry Ernst are grateful to Keio University for its initial support on this specification at the time when they were working there. In addition, the authors would like to thank Masafumi Aramoto, Keigo Aso, Julien Charbon, Tero Kauppinen, Martti Kuparinen, Romain Kuntz, Benjamin Lim, Heikki Mahkonen, Nicolas Montavont, and Chan-Wah Ng for their discussions and inputs. Thanks to Susumu Koshiba, Hiroki Matutani, Koshiro Mitsuya, Koji Okada, Keisuke Uehara, Masafumi Watari, and Jun Murai for earlier work on this subject.</div></div><div class="col"><div class="txt ru">Ryuji Wakikawa и Thierry Ernst благодарны университету Кэйо за первоначальную поддержку этой спецификации в то время, когда они там работали. Кроме того, авторы хотели бы поблагодарить Masafumi Aramoto, Keigo Aso, Julien Charbon, Tero Kauppinen, Martti Kuparinen, Romain Kuntz, Benjamin Lim, Heikki Mahkonen, Nicolas Montavont и Chan-Wah Ng за обсуждения и вклад. Спасибо Susumu Koshiba, Hiroki Matutani, Koshiro Mitsuya, Koji Okada, Keisuke Uehara, Masafumi Watari и Jun Murai за более раннюю работу по этой теме.</div></div></div><div id="b240" class="row head"><div class="col"><div class="txt en">13. References</div></div><div class="col"><div class="txt ru">13. Литература</div></div></div><div id="b241" class="row head"><div class="col"><div class="txt en">13.1. Normative References</div></div><div class="col"><div class="txt ru">13.1. Нормативные ссылки</div></div></div><div id="b242" class="row"><div class="col"><div class="txt en">[RFC2119] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[RFC2119] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b243" class="row"><div class="col"><div class="txt en">[RFC4861] Narten, T., Nordmark, E., Simpson, W., and H. Soliman, &quot;Neighbor Discovery for IP version 6 (IPv6)&quot;, RFC 4861, September 2007.</div></div><div class="col"><div class="txt ru">[RFC4861] Narten, T., Nordmark, E., Simpson, W. и H. Soliman, «Neighbor Discovery for IP version 6 (IPv6)», RFC 4861, сентябрь 2007.</div></div></div><div id="b244" class="row"><div class="col"><div class="txt en">[RFC3775] Johnson, D., Perkins, C., and J. Arkko, &quot;Mobility Support in IPv6&quot;, RFC 3775, June 2004.</div></div><div class="col"><div class="txt ru">[RFC3775] Johnson, D., Perkins, C. и J. Arkko, «Mobility Support in IPv6», RFC 3775, июнь 2004.</div></div></div><div id="b245" class="row"><div class="col"><div class="txt en">[RFC4877] Devarapalli, V. and F. Dupont, &quot;Mobile IPv6 Operation with IKEv2 and the Revised IPsec Architecture&quot;, RFC 4877, April 2007.</div></div><div class="col"><div class="txt ru">[RFC4877] Devarapalli, V. и F. Dupont, «Mobile IPv6 Operation with IKEv2 and the Revised IPsec Architecture», RFC 4877, апрель 2007.</div></div></div><div id="b246" class="row"><div class="col"><div class="txt en">[RFC3963] Devarapalli, V., Wakikawa, R., Petrescu, A., and P. Thubert, &quot;Network Mobility (NEMO) Basic Support Protocol&quot;, RFC 3963, January 2005.</div></div><div class="col"><div class="txt ru">[RFC3963] Devarapalli, V., Wakikawa, R., Petrescu, A. и P. Thubert, «Network Mobility (NEMO) Basic Support Protocol», RFC 3963, январь 2005.</div></div></div><div id="b247" class="row"><div class="col"><div class="txt en">[RFC5555] Soliman, H., Ed., &quot;Mobile IPv6 Support for Dual Stack Hosts and Routers&quot;, RFC 5555, June 2009.</div></div><div class="col"><div class="txt ru">[RFC5555] Soliman, H., Ed., «Mobile IPv6 Support for Dual Stack Hosts and Routers», RFC 5555, июнь 2009.</div></div></div><div id="b248" class="row"><div class="col"><div class="txt en">[RFC5568] Koodli, R., Ed., &quot;Mobile IPv6 Fast Handovers&quot;, RFC 5568, July 2009.</div></div><div class="col"><div class="txt ru">[RFC5568] Koodli, R., Ed., «Mobile IPv6 Fast Handovers», RFC 5568, июль 2009.</div></div></div><div id="b249" class="row head"><div class="col"><div class="txt en">13.2. Informative References</div></div><div class="col"><div class="txt ru">13.2. Информативные ссылки</div></div></div><div id="b250" class="row"><div class="col"><div class="txt en">[MOTIVATION] Ernst, T., Montavont, N., Wakikawa, R., Ng, C., and K. Kuladinithi, &quot;Motivations and Scenarios for Using Multiple Interfaces and Global Addresses&quot;, Work in Progress, May 2008.</div></div><div class="col"><div class="txt ru">[MOTIVATION] Ernst, T., Montavont, N., Wakikawa, R., Ng, C. и K. Kuladinithi, «Motivations and Scenarios for Using Multiple Interfaces and Global Addresses», работа в процессе, май 2008.</div></div></div><div id="b251" class="row"><div class="col"><div class="txt en">[RFC4980] Ng, C., Ernst, T., Paik, E., and M. Bagnulo, &quot;Analysis of Multihoming in Network Mobility Support&quot;, RFC 4980, October 2007.</div></div><div class="col"><div class="txt ru">[RFC4980] Ng, C., Ernst, T., Paik, E. и M. Bagnulo, «Analysis of Multihoming in Network Mobility Support», RFC 4980, октябрь 2007.</div></div></div><div id="b252" class="row"><div class="col"><div class="txt en">[MIP6ANALYSIS] Montavont, N., Wakikawa, R., Ernst, T., Ng, C., and K. Kuladinithi, &quot;Analysis of Multihoming in Mobile IPv6&quot;, Work in Progress, May 2008.</div></div><div class="col"><div class="txt ru">[MIP6ANALYSIS] Montavont, N., Wakikawa, R., Ernst, T., Ng, C. и K. Kuladinithi, «Analysis of Multihoming in Mobile IPv6», работа в процессе, май 2008.</div></div></div><div id="b253" class="row"><div class="col"><div class="txt en">[RFC3753] Manner, J., Ed., and M. Kojo, Ed., &quot;Mobility Related Terminology&quot;, RFC 3753, June 2004.</div></div><div class="col"><div class="txt ru">[RFC3753] Manner, J., Ed., и M. Kojo, Ed., «Mobility Related Terminology», RFC 3753, июнь 2004.</div></div></div><div id="b254" class="row"><div class="col"><div class="txt en">[RFC4885] Ernst, T. and H-Y. Lach, &quot;Network Mobility Support Terminology&quot;, RFC 4885, July 2007.</div></div><div class="col"><div class="txt ru">[RFC4885] Ernst, T. и H-Y. Lach, «Network Mobility Support Terminology», RFC 4885, июль 2007.</div></div></div><div id="b255" class="row"><div class="col"><div class="txt en">Authors&#x27; Addresses</div></div><div class="col"><div class="txt ru">Адреса авторов RFC</div></div></div><div id="b256" class="row"><div class="col"><div class="txt en">Ryuji Wakikawa (Editor) TOYOTA InfoTechnology Center Co., Ltd.</div></div><div class="col"><div class="txt ru">Ryuji Wakikawa (редактор) TOYOTA InfoTechnology Center Co., Ltd.</div></div></div><div id="b257" class="row"><div class="col"><div class="txt en defitem">EMail: ryuji.wakikawa@gmail.com (ryuji@jp.toyota-itc.com)</div></div><div class="col"><div class="txt ru defitem">Эл. почта: ryuji.wakikawa@gmail.com (ryuji@jp.toyota-itc.com)</div></div></div><div id="b258" class="row"><div class="col"><div class="txt en">Vijay Devarapalli Wichorus</div></div><div class="col"><div class="txt ru">Vijay Devarapalli, Wichorus</div></div></div><div id="b259" class="row"><div class="col"><div class="txt en defitem">EMail: vijay@wichorus.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: vijay@wichorus.com</div></div></div><div id="b260" class="row"><div class="col"><div class="txt en">George Tsirtsis Qualcomm</div></div><div class="col"><div class="txt ru">George Tsirtsis, Qualcomm</div></div></div><div id="b261" class="row"><div class="col"><div class="txt en defitem">EMail: Tsirtsis@gmail.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: Tsirtsis@gmail.com</div></div></div><div id="b262" class="row"><div class="col"><div class="txt en">Thierry Ernst INRIA</div></div><div class="col"><div class="txt ru">Thierry Ernst, INRIA</div></div></div><div id="b263" class="row"><div class="col"><div class="txt en defitem">EMail: thierry.ernst@inria.fr</div></div><div class="col"><div class="txt ru defitem">Эл. почта: thierry.ernst@inria.fr</div></div></div><div id="b264" class="row"><div class="col"><div class="txt en">Kenichi Nagami INTEC NetCore Inc.</div></div><div class="col"><div class="txt ru">Kenichi Nagami, INTEC NetCore Inc.</div></div></div><div id="b265" class="row"><div class="col"><div class="txt en defitem">EMail: nagami@inetcore.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: nagami@inetcore.com</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc5648.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=5648;window.ORIG_TXT="txt/rfc5648.txt";window.BLOCK_LINES=[[0,6],[1,19],[3,23],[5,37],[6,43],[7,45],[8,48],[10,133],[11,147],[13,160],[14,178],[15,180],[16,194],[18,201],[20,212],[21,241],[22,253],[23,286],[24,312],[25,320],[26,350],[27,354],[28,359],[29,398],[30,421],[31,454],[32,493],[33,495],[34,520],[35,522],[36,525],[37,527],[38,530],[39,539],[40,541],[41,544],[43,568],[46,577],[47,579],[48,586],[49,600],[51,606],[53,624],[55,631],[56,644],[57,646],[59,653],[61,658],[62,678],[63,680],[65,685],[66,691],[67,693],[69,699],[70,714],[71,716],[73,721],[74,734],[75,739],[76,741],[77,745],[78,747],[79,750],[80,752],[81,754],[82,760],[83,763],[84,769],[85,774],[86,790],[87,796],[88,798],[89,802],[90,810],[91,819],[92,832],[94,848],[95,856],[96,865],[97,880],[98,886],[99,888],[100,902],[101,912],[102,915],[103,920],[104,922],[105,932],[106,934],[107,941],[108,958],[109,960],[110,962],[111,965],[112,983],[113,985],[114,990],[115,995],[116,1018],[117,1041],[118,1043],[119,1051],[120,1059],[121,1077],[122,1083],[123,1085],[124,1092],[125,1111],[126,1113],[127,1126],[128,1128],[129,1132],[130,1149],[131,1156],[132,1162],[133,1166],[134,1171],[135,1182],[136,1187],[137,1195],[138,1197],[139,1201],[141,1210],[142,1218],[143,1220],[144,1238],[145,1245],[146,1251],[147,1259],[148,1261],[149,1268],[150,1273],[151,1278],[152,1294],[153,1300],[154,1307],[155,1313],[156,1318],[157,1323],[158,1327],[159,1334],[160,1337],[161,1350],[162,1356],[163,1361],[164,1365],[165,1375],[166,1380],[167,1392],[168,1394],[169,1406],[170,1413],[171,1417],[172,1420],[173,1423],[174,1427],[175,1441],[176,1450],[177,1466],[178,1475],[179,1477],[180,1484],[181,1486],[182,1494],[183,1496],[184,1503],[185,1505],[186,1522],[187,1524],[188,1528],[189,1535],[190,1540],[191,1552],[192,1562],[193,1583],[194,1595],[195,1608],[196,1610],[197,1641],[198,1643],[199,1652],[200,1654],[201,1657],[202,1665],[203,1669],[204,1686],[205,1688],[206,1695],[207,1705],[208,1707],[209,1711],[210,1714],[211,1716],[212,1726],[213,1728],[214,1749],[215,1755],[216,1757],[217,1762],[218,1773],[219,1798],[220,1800],[221,1809],[222,1825],[223,1857],[224,1859],[226,1875],[227,1877],[228,1880],[230,1886],[231,1888],[233,1894],[235,1898],[236,1900],[237,1910],[239,1914],[241,1926],[242,1928],[243,1931],[244,1935],[245,1938],[246,1942],[247,1946],[248,1949],[249,1952],[250,1954],[251,1966],[252,1970],[253,1974],[254,1977],[256,1982],[257,1985],[258,1988],[259,1991],[260,1994],[261,1997],[263,2003],[264,2006],[265,2009]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -437,6 +488,450 @@ Category: Standards Track                                 V. Devarapalli
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

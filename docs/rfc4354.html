@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc4354.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -227,6 +264,20 @@ Category: Informational                                     January 2006</div></
         &lt;sss-settings&gt;
           &lt;simultaneous-sessions-support active=&quot;true&quot;/&gt;
         &lt;/sss-settings&gt;</div></div></div><div id="b134" class="row"><div class="col"><div class="txt en">&lt;/entity&gt; &lt;/poc-settings&gt;</div></div><div class="col"><div class="txt ru">&lt;/entity&gt; &lt;/poc-settings&gt;</div></div></div><div id="b135" class="row head"><div class="col"><div class="txt en">7. Security Considerations</div></div><div class="col"><div class="txt ru">7. Вопросы безопасности</div></div></div><div id="b136" class="row"><div class="col"><div class="txt en">The &quot;poc-settings&quot; event package defined by this document is meant to be transported with SIP PUBLISH requests. Therefore, the Security Considerations (Section 14) in RFC 3903 [8] apply to this document. In particular, the settings contained in the &quot;poc-settings&quot; event package are applicable to the user that generated the SIP PUBLISH request. Therefore, servers that receive SIP PUBLISH requests containing a &quot;poc-settings&quot; event package SHOULD authenticate the user prior to authorizing the event publication (as required by RFC 3903 [8]).</div></div><div class="col"><div class="txt ru">Пакет событий «poc-settings», определенный в этом документе, предназначен для передачи с запросами SIP PUBLISH. Таким образом, к этому документу применимы соображения безопасности (раздел 14) в RFC 3903 [8]. В частности, настройки, содержащиеся в пакете событий «poc-settings» применимы к пользователю, сгенерировавшему запрос SIP PUBLISH. Таким образом, серверы, которые получают запросы SIP PUBLISH, содержащие пакет событий «poc-settings», ДОЛЖНЫ аутентифицировать пользователя перед авторизацией публикации события (как того требует RFC 3903 [8]).</div></div></div><div id="b137" class="row"><div class="col"><div class="txt en">Authentication and authorization of subscriptions have been discussed in Section 5.6. Lack of authentication or authorization may provide poc-settings information to unauthorized parties, who can use that information for creating attacks. For example, an unauthorized recipient of a PoC-settings document can learn that the publisher&#x27;s terminal is set to answer PoC sessions in automatic answer mode and then create a malicious session containing inappropriate media that the UAS will play automatically. Or the attacker can learn that the terminal is willing to receive simultaneous PoC sessions and then try to exhaust resources in the SIP UA by creating bogus PoC sessions that leave hung states in the attacked SIP UA.</div></div><div class="col"><div class="txt ru">Аутентификация и авторизация подписок обсуждались в разделе 5.6. Отсутствие аутентификации или авторизации может предоставить информацию о настройках poc неавторизованным лицам, которые могут использовать эту информацию для создания атак. Например, неавторизованный получатель документа PoC-settings может узнать, что терминал издателя настроен на ответ на сессии PoC в режиме автоматического ответа, а затем создать вредоносный сессия, содержащий неподходящие медиафайлы, которые UAS будет воспроизводить автоматически. Или злоумышленник может узнать, что терминал готов получать одновременные сессии PoC, а затем попытаться исчерпать ресурсы SIP UA, создавая поддельные сессии PoC, которые оставляют зависшие состояния в атакованном SIP UA.</div></div></div><div id="b138" class="row"><div class="col"><div class="txt en">Integrity protection and confidentiality of notifications are also discussed in Section 5.7. If a notifier does not encrypt bodies of NOTIFY requests, an eavesdropper could learn the status of a SIP user agent and use it to create malicious PoC sessions. If the notifier does not integrity protect the bodies of NOTIFY requests, a man-in- the-middle attacker or malicious SIP proxy could modify the contents of the poc-settings event package notification. Although this does not cause harm, it can create annoyances (e.g., media clip due to lack of buffering) when PoC sessions are delivered to the user.</div></div><div class="col"><div class="txt ru">Защита целостности и конфиденциальность уведомлений также обсуждаются в разделе 5.7. Если уведомитель не шифрует тела запросов NOTIFY, перехватчик может узнать статус пользовательского агента SIP и использовать его для создания вредоносных сессий PoC. Если уведомитель не обеспечивает целостность тела запросов NOTIFY, злоумышленник «посредник» или вредоносный прокси SIP могут изменить содержимое уведомления пакета событий poc-settings. Хотя это и не причиняет вреда, но может создавать неудобства (например, медиаклип из-за отсутствия буферизации), когда сессии PoC доставляются пользователю.</div></div></div><div id="b139" class="row head"><div class="col"><div class="txt en">8. Acknowledgements</div></div><div class="col"><div class="txt ru">8. Благодарности</div></div></div><div id="b140" class="row"><div class="col"><div class="txt en">The author wants to thank Ilkka Westman, Andrew Allen, Chinmay Padhye, Gonzalo Camarillo, Paul Kyzivat, Haris Zisimopoulos, Joel M. Halpern, and Russ Housley for their comments.</div></div><div class="col"><div class="txt ru">Автор благодарит Илкку Вестмана, Эндрю Аллена, Чинмэя Пэдхи, Гонсало Камарильо, Пола Кизивата, Хариса Зисимопулоса, Джоэла М. Халперна и Расса Хаусли за их комментарии.</div></div></div><div id="b141" class="row head"><div class="col"><div class="txt en">9. IANA Considerations</div></div><div class="col"><div class="txt ru">9. Вопросы IANA</div></div></div><div id="b142" class="row head"><div class="col"><div class="txt en">9.1. Registration of the &quot;poc-settings&quot; Event Package</div></div><div class="col"><div class="txt ru">9.1. Регистрация пакета мероприятий «poc-settings»</div></div></div><div id="b143" class="row"><div class="col"><div class="txt en">This specification registers an event package, based on the registration procedures defined in RFC 3265 [5]. The following is the information required for such a registration: Package Name: poc-settings</div></div><div class="col"><div class="txt ru">Эта спецификация регистрирует пакет событий на основе процедур регистрации, определенных в RFC 3265 [5]. Для такой регистрации необходима следующая информация: Имя пакета: poc-settings.</div></div></div><div id="b144" class="row"><div class="col"><div class="txt en defitem">Package or Template-Package: This is a package.</div></div><div class="col"><div class="txt ru defitem">пакет или шаблон-пакет (Package or Template-Package): это пакет;</div></div></div><div id="b145" class="row"><div class="col"><div class="txt en defitem">Published Document: RFC 4354</div></div><div class="col"><div class="txt ru defitem">Опубликованный документ: RFC 4354</div></div></div><div id="b146" class="row"><div class="col"><div class="txt en defitem">Person to Contact: Miguel A. Garcia-Martin, miguel.an.garcia@nokia.com</div></div><div class="col"><div class="txt ru defitem">Контактное лицо: Мигель А. Garcia-Martin, miguel.an.garcia@nokia.com</div></div></div><div id="b147" class="row head"><div class="col"><div class="txt en">9.2. Registration of the &quot;application/poc-settings+xml&quot; MIME type</div></div><div class="col"><div class="txt ru">9.2. Регистрация MIME-типа «application/poc-settings+xml»</div></div></div><div id="b148" class="row"><div class="col"><div class="txt en">To: ietf-types@iana.org</div></div><div class="col"><div class="txt ru">Кому: ietf-types@iana.org</div></div></div><div id="b149" class="row"><div class="col"><div class="txt en defitem">Subject: Registration of MIME media type application/ poc-settings+xml</div></div><div class="col"><div class="txt ru defitem">Тема: Регистрация приложения типа мультимедиа MIME/poc-settings+xml</div></div></div><div id="b150" class="row"><div class="col"><div class="txt en defitem">MIME media type name: application</div></div><div class="col"><div class="txt ru defitem">Имя типа носителя MIME: application</div></div></div><div id="b151" class="row"><div class="col"><div class="txt en defitem">MIME subtype name: poc-settings+xml</div></div><div class="col"><div class="txt ru defitem">Имя подтипа MIME: poc-settings+xml</div></div></div><div id="b152" class="row"><div class="col"><div class="txt en defitem">Required parameters: (none)</div></div><div class="col"><div class="txt ru defitem">Обязательные параметры: (нет)</div></div></div><div id="b153" class="row"><div class="col"><div class="txt en defitem">Optional parameters: charset; Indicates the character encoding of enclosed XML. Default is UTF-8 [7].</div></div><div class="col"><div class="txt ru defitem">Необязательные параметры: кодировка; Указывает кодировку символов вложенного XML. По умолчанию — UTF-8 [7].</div></div></div><div id="b154" class="row"><div class="col"><div class="txt en defitem">Encoding considerations: Uses XML, which can employ 8-bit characters, depending on the character encoding used. See RFC 3023 [3], Section 3.2.</div></div><div class="col"><div class="txt ru defitem">Рекомендации по кодированию: используется XML, который может использовать 8-битные символы, в зависимости от используемой кодировки символов. См. RFC 3023 [3], раздел 3.2.</div></div></div><div id="b155" class="row"><div class="col"><div class="txt en defitem">Security considerations: This content type is designed to carry information about current PoC user settings, which in some cases may be considered private information. Appropriate precautions should be adopted to limit disclosure of this information.</div></div><div class="col"><div class="txt ru defitem">Соображения безопасности. Этот тип контента предназначен для передачи информации о текущих настройках пользователя PoC, которая в некоторых случаях может считаться частной информацией. Должны быть приняты соответствующие меры предосторожности для ограничения раскрытия этой информации.</div></div></div><div id="b156" class="row"><div class="col"><div class="txt en defitem">Interoperability considerations: This content type provides a common format for exchange of PoC settings information.</div></div><div class="col"><div class="txt ru defitem">Вопросы совместимости. Этот тип контента обеспечивает общий формат для обмена информацией о настройках PoC.</div></div></div><div id="b157" class="row"><div class="col"><div class="txt en defitem">Published specification: RFC 4354 (this document).</div></div><div class="col"><div class="txt ru defitem">Опубликованная спецификация: RFC 4354 (данный документ).</div></div></div><div id="b158" class="row"><div class="col"><div class="txt en defitem">Applications which use this media type: Push-to-talk over Cellular systems in compliance with the Open Mobile Alliance (OMA) PoC specifications.</div></div><div class="col"><div class="txt ru defitem">Приложения, использующие этот тип носителя: Push-to-talk через системы сотовой связи в соответствии со спецификациями PoC Open Mobile Alliance (OMA).</div></div></div><div id="b159" class="row"><div class="col"><div class="txt en defitem">Additional information: The Open Mobile Alliance publishes the Push-to-talk over Cellular specifications in the OMA web site at http://www.openmobilealliance.org Person &amp; email address to contact for further information: Miguel A. Garcia-Martin, miguel.an.garcia@nokia.com</div></div><div class="col"><div class="txt ru defitem">Дополнительная информация: Open Mobile Alliance публикует Push-to-talk спецификации сотовой связи на веб-сайте OMA по адресу http://www.openmobilealliance.org. Лицо и адрес электронной почты для связи для получения дополнительной информации: Мигель А. Garcia-Martin, miguel.an.garcia@nokia.com</div></div></div><div id="b160" class="row"><div class="col"><div class="txt en defitem">Intended usage: Limited use, restricted to PoC terminals and servers.</div></div><div class="col"><div class="txt ru defitem">Использование по назначению: Ограниченное использование, ограниченное терминалами и серверами PoC.</div></div></div><div id="b161" class="row"><div class="col"><div class="txt en defitem">Author/Change controller: Open Mobile Alliance (http://www.openmobilealliance.org), PoC working group.</div></div><div class="col"><div class="txt ru defitem">Автор/контролер изменений: Open Mobile Alliance (http://www.openmobilealliance.org), рабочая группа PoC.</div></div></div><div id="b162" class="row"><div class="col"><div class="txt en defitem">Other information: This media type is a specialization of application/xml RFC 3023 [3], and many of the considerations described there also apply to application/poc-settings+xml.</div></div><div class="col"><div class="txt ru defitem">Дополнительная информация: Этот тип носителя является специализацией application/xml RFC 3023 [3], и многие из описанных там соображений также применимы к application/poc-settings+xml.</div></div></div><div id="b163" class="row head"><div class="col"><div class="txt en">10. References</div></div><div class="col"><div class="txt ru">10. Литература</div></div></div><div id="b164" class="row head"><div class="col"><div class="txt en">10.1. Normative References</div></div><div class="col"><div class="txt ru">10.1. Нормативные ссылки</div></div></div><div id="b165" class="row"><div class="col"><div class="txt en">[1] Bradner, S., &quot;Key words for use in RFCs to Indicate Requirement Levels&quot;, BCP 14, RFC 2119, March 1997.</div></div><div class="col"><div class="txt ru">[1] Bradner, S., «Key words for use in RFCs to Indicate Requirement Levels», BCP 14, RFC 2119, март 1997.</div></div></div><div id="b166" class="row"><div class="col"><div class="txt en">[2] Moats, R., &quot;URN Syntax&quot;, RFC 2141, May 1997.</div></div><div class="col"><div class="txt ru">[2] Moats, R., «URN Syntax», RFC 2141, май 1997.</div></div></div><div id="b167" class="row"><div class="col"><div class="txt en">[3] Murata, M., St. Laurent, S., and D. Kohn, &quot;XML Media Types&quot;, RFC 3023, January 2001.</div></div><div class="col"><div class="txt ru">[3] Murata, M., St. Laurent, S., and D. Kohn, «XML Media Types», RFC 3023, январь 2001.</div></div></div><div id="b168" class="row"><div class="col"><div class="txt en">[4] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[4] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b169" class="row"><div class="col"><div class="txt en">[5] Roach, A., &quot;Session Initiation Protocol (SIP)-Specific Event Notification&quot;, RFC 3265, June 2002.</div></div><div class="col"><div class="txt ru">[5] Roach, A., «Session Initiation Protocol (SIP)-Specific Event Notification», RFC 3265, июнь 2002.</div></div></div><div id="b170" class="row"><div class="col"><div class="txt en">[6] Mankin, A., Bradner, S., Mahy, R., Willis, D., Ott, J., and B. Rosen, &quot;Change Process for the Session Initiation Protocol (SIP)&quot;, BCP 67, RFC 3427, December 2002.</div></div><div class="col"><div class="txt ru">[6] Mankin, A., Bradner, S., Mahy, R., Willis, D., Ott, J., and B. Rosen, «Change Process for the Session Initiation Protocol (SIP)», BCP 67, RFC 3427, декабрь 2002.</div></div></div><div id="b171" class="row"><div class="col"><div class="txt en">[7] Yergeau, F., &quot;UTF-8, a transformation format of ISO 10646&quot;, STD 63, RFC 3629, November 2003.</div></div><div class="col"><div class="txt ru">[7] Yergeau, F., «UTF-8, a transformation format of ISO 10646», STD 63, RFC 3629, ноябрь 2003.</div></div></div><div id="b172" class="row"><div class="col"><div class="txt en">[8] Niemi, A., &quot;Session Initiation Protocol (SIP) Extension for Event State Publication&quot;, RFC 3903, October 2004.</div></div><div class="col"><div class="txt ru">[8] Niemi, A., «Session Initiation Protocol (SIP) Extension for Event State Publication», RFC 3903, октябрь 2004.</div></div></div><div id="b173" class="row"><div class="col"><div class="txt en">[9] Ramsdell, B., &quot;Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 3.1 Message Specification&quot;, RFC 3851, July 2004.</div></div><div class="col"><div class="txt ru">[9] Ramsdell, B., «Secure/Multipurpose Internet Mail Extensions (S/MIME) Version 3.1 Message Specification», RFC 3851, июль 2004.</div></div></div><div id="b174" class="row"><div class="col"><div class="txt en">[10] Paoli, J., Sperberg-McQueen, C., Bray, T., and E. Maler, &quot;Extensible Markup Language (XML) 1.0 (Second Edition)&quot;, W3C FirstEdition REC-xml-20001006, October 2000.</div></div><div class="col"><div class="txt ru">[10] Paoli, J., Sperberg-McQueen, C., Bray, T., and E. Maler, «Extensible Markup Language (XML) 1.0 (Second Edition)», W3C FirstEdition REC-xml-20001006, октябрь 2000.</div></div></div><div id="b175" class="row head"><div class="col"><div class="txt en">10.2. Informative References</div></div><div class="col"><div class="txt ru">10.2. Информативные ссылки</div></div></div><div id="b176" class="row"><div class="col"><div class="txt en">[11] Camarillo, G. and A. Roach, &quot;Requirements and Framework for Session Initiation Protocol (SIP) Uniform Resource Identifier (URI)-List Services&quot;, Work in Progress, April 2005.</div></div><div class="col"><div class="txt ru">[11] Camarillo, G. and A. Roach, «Requirements and Framework for Session Initiation Protocol (SIP) Uniform Resource Identifier (URI)-List Services», Work in Progress, апрель 2005.</div></div></div><div id="b177" class="row"><div class="col"><div class="txt en">[12] Rosenberg, J., &quot;A Framework for Conferencing with the Session Initiation Protocol (SIP)&quot;, RFC 4353, January 2006.</div></div><div class="col"><div class="txt ru">[12] Rosenberg, J., «A Framework for Conferencing with the Session Initiation Protocol (SIP)», RFC 4353, январь 2006.</div></div></div><div id="b178" class="row"><div class="col"><div class="txt en">Author&#x27;s Address</div></div><div class="col"><div class="txt ru">Адрес автора</div></div></div><div id="b179" class="row"><div class="col"><div class="txt en">Miguel A. Garcia-Martin Nokia P.O.Box 407 NOKIA GROUP, FIN 00045 Finland</div></div><div class="col"><div class="txt ru">Miguel A. Garcia-Martin Nokia P.O.Box 407 NOKIA GROUP, FIN 00045 Финляндия</div></div></div><div id="b180" class="row"><div class="col"><div class="txt en defitem">EMail: miguel.an.garcia@nokia.com Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: miguel.an.garcia@nokia.com Full Copyright Statement</div></div></div><div id="b181" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2006).</div></div><div class="col"><div class="txt ru">Авторские права (C) Интернет-сообщество (2006 г.).</div></div></div><div id="b182" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">На этот документ распространяются права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением случаев, изложенных в нем, авторы сохраняют все свои права.</div></div></div><div id="b183" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Этот документ и информация, содержащаяся в нем, предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРАЯ ОН/ОНА ПРЕДСТАВЛЯЕТ ИЛИ СПОНСИРУЕТСЯ (ЕСЛИ ЕСТЬ), ИНТЕРНЕТ-ОБЩЕСТВО И ЦЕЛЕВАЯ ГРУППА ИНТЕРНЕТ-ИНЖЕНЕРА ОТКАЗЫВАЮТСЯ ОТ ВСЕХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ЛЮБЫМИ ГАРАНТИЯМИ. ЧТО ИСПОЛЬЗОВАНИЕ ДАННОЙ ИНФОРМАЦИИ НЕ НАРУШАЕТ КАКИХ-ЛИБО ПРАВ ИЛИ КАКИХ-ЛИБО ПОДРАЗУМЕВАЕМЫХ ГАРАНТИЙ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ ОПРЕДЕЛЕННОЙ ЦЕЛИ.</div></div></div><div id="b184" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b185" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции относительно действительности или объёма любых прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, или относительно того, в какой степени лицензия по таким правам может быть или не быть доступна; IETF также не заявляет, что предприняла какие-либо независимые усилия для выявления таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b186" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий прав интеллектуальной собственности, направленных в секретариат IETF, и любые гарантии предоставления лицензий, а также результат попытки получить общую лицензию или разрешение на использование таких исключительных прав реализаторами или пользователями настоящей спецификации можно получить у IETF в онлайновом репозитории IPR по адресу http://www.ietf.org/ipr.</div></div></div><div id="b187" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf-ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону обратить её внимание на любые авторские права, патенты или патентные заявки, или иные исключительные права, которые могут охватывать технологию, необходимую для реализации этого стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div><div id="b188" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Признательность</div></div></div><div id="b189" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is provided by the IETF Administrative Support Activity (IASA).</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC обеспечивается Административной службой поддержки IETF (IASA).</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc4354.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=4354;window.ORIG_TXT="txt/rfc4354.txt";window.BLOCK_LINES=[[0,6],[1,11],[3,17],[5,23],[7,27],[8,96],[10,120],[11,126],[12,132],[13,147],[14,155],[15,182],[16,195],[17,199],[18,207],[19,211],[20,236],[22,252],[23,258],[24,260],[26,266],[27,271],[28,288],[29,291],[30,294],[31,302],[32,304],[33,311],[34,318],[36,326],[37,342],[38,344],[40,350],[41,354],[42,357],[43,359],[45,365],[46,371],[47,381],[48,398],[49,400],[51,410],[53,416],[54,424],[55,426],[56,433],[57,443],[58,459],[59,464],[60,473],[61,487],[62,489],[63,493],[64,510],[65,512],[66,515],[67,523],[68,525],[69,528],[71,533],[72,537],[74,551],[75,553],[76,555],[78,571],[79,574],[80,582],[81,585],[82,587],[83,590],[84,592],[85,595],[86,604],[87,606],[88,610],[89,622],[90,624],[91,627],[92,632],[93,634],[94,643],[95,647],[96,662],[97,666],[98,682],[99,690],[100,696],[101,703],[102,711],[104,736],[105,740],[106,742],[107,747],[108,749],[110,758],[111,760],[112,761],[114,770],[115,771],[117,795],[118,796],[120,809],[121,810],[123,825],[124,826],[126,847],[130,864],[131,866],[132,868],[133,870],[134,882],[135,902],[136,904],[137,914],[138,926],[140,938],[142,944],[143,946],[144,960],[145,962],[146,964],[147,967],[149,971],[150,974],[151,976],[152,978],[153,980],[154,983],[155,987],[156,992],[157,995],[158,997],[159,1001],[160,1017],[161,1020],[162,1023],[164,1029],[165,1031],[166,1034],[167,1036],[168,1039],[169,1043],[170,1046],[171,1050],[172,1053],[173,1056],[174,1070],[175,1074],[176,1076],[177,1080],[179,1085],[180,1091],[181,1128],[182,1130],[183,1134],[185,1144],[186,1153],[187,1160],[189,1168]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -237,6 +288,450 @@ Category: Informational                                     January 2006</div></
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

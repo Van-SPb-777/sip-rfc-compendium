@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc6749.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -522,6 +559,20 @@ o  Документ спецификации: RFC 6749</div></div></div><div id=
    into the octet sequence below (using hexadecimal notation):</div></div><div class="col"><div class="pre">Например, значение, состоящее из шести кодовых точек Unicode: (1) U+0020 (SPACE), (2) U+0025 (PERCENT SIGN), (3) U+0026 (AMPERSAND), (4) U+002B (PLUS SIGN), (5) U+00A3 (POUND SIGN) и (6) U+20AC (EURO SIGN), было бы закодировано в приведённую ниже последовательность октетов (в шестнадцатеричной нотации):</div></div></div><div id="b728" class="row"><div class="col"><div class="txt en">20 25 26 2B C2 A3 E2 82 AC</div></div><div class="col"><div class="txt ru">20 25 26 2B C2 A3 E2 82 AC</div></div></div><div id="b729" class="row"><div class="col"><div class="txt en">and then represented in the payload as:</div></div><div class="col"><div class="txt ru">а затем представлено в полезной нагрузке как:</div></div></div><div id="b730" class="row"><div class="col"><div class="txt en">+%25%26%2B%C2%A3%E2%82%AC Appendix C. Acknowledgements</div></div><div class="col"><div class="txt ru">+%25%26%2B%C2%A3%E2%82%AC Приложение C. Благодарности</div></div></div><div id="b731" class="row"><div class="col"><div class="txt en">The initial OAuth 2.0 protocol specification was edited by David Recordon, based on two previous publications: the OAuth 1.0 community specification [RFC5849], and OAuth WRAP (OAuth Web Resource Authorization Profiles) [OAuth-WRAP]. Eran Hammer then edited many of the intermediate drafts that evolved into this RFC. The Security Considerations section was drafted by Torsten Lodderstedt, Mark McGloin, Phil Hunt, Anthony Nadalin, and John Bradley. The section on use of the &quot;application/x-www-form-urlencoded&quot; media type was drafted by Julian Reschke. The ABNF section was drafted by Michael B. Jones.</div></div><div class="col"><div class="txt ru">Первоначальную спецификацию протокола OAuth 2.0 редактировал Дэвид Рекордон (David Recordon) на основе двух предыдущих публикаций: спецификации сообщества OAuth 1.0 [RFC5849] и OAuth WRAP (OAuth Web Resource Authorization Profiles) [OAuth-WRAP]. Затем Эран Хаммер (Eran Hammer) редактировал многие промежуточные черновики, которые превратились в настоящий RFC. Раздел «Соображения безопасности» подготовлен Торстеном Лоддерштедтом (Torsten Lodderstedt), Марком Макглойном (Mark McGloin), Филом Хантом (Phil Hunt), Энтони Надалином (Anthony Nadalin) и Джоном Брэдли (John Bradley). Раздел об использовании типа носителя «application/x-www-form-urlencoded» подготовлен Джулианом Решке (Julian Reschke). Раздел ABNF подготовлен Майклом Б. Джонсом (Michael B. Jones).</div></div></div><div id="b732" class="row"><div class="col"><div class="txt en">The OAuth 1.0 community specification was edited by Eran Hammer and authored by Mark Atwood, Dirk Balfanz, Darren Bounds, Richard M. Conlan, Blaine Cook, Leah Culver, Breno de Medeiros, Brian Eaton, Kellan Elliott-McCrea, Larry Halff, Eran Hammer, Ben Laurie, Chris Messina, John Panzer, Sam Quigley, David Recordon, Eran Sandler, Jonathan Sergent, Todd Sieling, Brian Slesinsky, and Andy Smith.</div></div><div class="col"><div class="txt ru">Спецификацию сообщества OAuth 1.0 редактировал Eran Hammer, а её авторами являются Mark Atwood, Dirk Balfanz, Darren Bounds, Richard M. Conlan, Blaine Cook, Leah Culver, Breno de Medeiros, Brian Eaton, Kellan Elliott-McCrea, Larry Halff, Eran Hammer, Ben Laurie, Chris Messina, John Panzer, Sam Quigley, David Recordon, Eran Sandler, Jonathan Sergent, Todd Sieling, Brian Slesinsky и Andy Smith.</div></div></div><div id="b733" class="row"><div class="col"><div class="txt en">The OAuth WRAP specification was edited by Dick Hardt and authored by Brian Eaton, Yaron Y. Goland, Dick Hardt, and Allen Tom.</div></div><div class="col"><div class="txt ru">Спецификацию OAuth WRAP редактировал Dick Hardt, а её авторами являются Brian Eaton, Yaron Y. Goland, Dick Hardt и Allen Tom.</div></div></div><div id="b734" class="row"><div class="col"><div class="txt en">This specification is the work of the OAuth Working Group, which includes dozens of active and dedicated participants. In particular, the following individuals contributed ideas, feedback, and wording that shaped and formed the final specification:</div></div><div class="col"><div class="txt ru">Настоящая спецификация является результатом работы рабочей группы OAuth, включающей десятки активных и преданных участников. В частности, следующие лица внесли идеи, отзывы и формулировки, которые сформировали окончательную спецификацию:</div></div></div><div id="b735" class="row"><div class="col"><div class="txt en">Michael Adams, Amanda Anganes, Andrew Arnott, Dirk Balfanz, Aiden Bell, John Bradley, Marcos Caceres, Brian Campbell, Scott Cantor, Blaine Cook, Roger Crew, Leah Culver, Bill de hOra, Andre DeMarre, Brian Eaton, Wesley Eddy, Wolter Eldering, Brian Ellin, Igor Faynberg, George Fletcher, Tim Freeman, Luca Frosini, Evan Gilbert, Yaron Y. Goland, Brent Goldman, Kristoffer Gronowski, Eran Hammer, Dick Hardt, Justin Hart, Craig Heath, Phil Hunt, Michael B. Jones, Terry Jones, John Kemp, Mark Kent, Raffi Krikorian, Chasen Le Hara, Rasmus Lerdorf, Torsten Lodderstedt, Hui-Lan Lu, Casey Lucas, Paul Madsen, Alastair Mair, Eve Maler, James Manger, Mark McGloin, Laurence Miao, William Mills, Chuck Mortimore, Anthony Nadalin, Julian Reschke, Justin Richer, Peter Saint-Andre, Nat Sakimura, Rob Sayre, Marius Scurtescu, Naitik Shah, Luke Shepard, Vlad Skvortsov, Justin Smith, Haibin Song, Niv Steingarten, Christian Stuebner, Jeremy Suriel, Paul Tarjan, Christopher Thomas, Henry S. Thompson, Allen Tom, Franklin Tse, Nick Walker, Shane Weeden, and Skylar Woodward. This document was produced under the chairmanship of Blaine Cook, Peter Saint-Andre, Hannes Tschofenig, Barry Leiba, and Derek Atkins. The area directors included Lisa Dusseault, Peter Saint-Andre, and Stephen Farrell.</div></div><div class="col"><div class="txt ru">Michael Adams, Amanda Anganes, Andrew Arnott, Dirk Balfanz, Aiden Bell, John Bradley, Marcos Caceres, Brian Campbell, Scott Cantor, Blaine Cook, Roger Crew, Leah Culver, Bill de hOra, Andre DeMarre, Brian Eaton, Wesley Eddy, Wolter Eldering, Brian Ellin, Igor Faynberg, George Fletcher, Tim Freeman, Luca Frosini, Evan Gilbert, Yaron Y. Goland, Brent Goldman, Kristoffer Gronowski, Eran Hammer, Dick Hardt, Justin Hart, Craig Heath, Phil Hunt, Michael B. Jones, Terry Jones, John Kemp, Mark Kent, Raffi Krikorian, Chasen Le Hara, Rasmus Lerdorf, Torsten Lodderstedt, Hui-Lan Lu, Casey Lucas, Paul Madsen, Alastair Mair, Eve Maler, James Manger, Mark McGloin, Laurence Miao, William Mills, Chuck Mortimore, Anthony Nadalin, Julian Reschke, Justin Richer, Peter Saint-Andre, Nat Sakimura, Rob Sayre, Marius Scurtescu, Naitik Shah, Luke Shepard, Vlad Skvortsov, Justin Smith, Haibin Song, Niv Steingarten, Christian Stuebner, Jeremy Suriel, Paul Tarjan, Christopher Thomas, Henry S. Thompson, Allen Tom, Franklin Tse, Nick Walker, Shane Weeden, and Skylar Woodward. This document was produced under the chairmanship of Blaine Cook, Peter Saint-Andre, Hannes Tschofenig, Barry Leiba, and Derek Atkins. The area directors included Lisa Dusseault, Peter Saint-Andre, and Stephen Farrell.</div></div></div><div id="b736" class="row"><div class="col"><div class="txt en">Author&#x27;s Address</div></div><div class="col"><div class="txt ru">Адрес автора</div></div></div><div id="b737" class="row"><div class="col"><div class="txt en">Dick Hardt (editor) Microsoft</div></div><div class="col"><div class="txt ru">Dick Hardt (редактор) Microsoft</div></div></div><div id="b738" class="row"><div class="col"><div class="pre">   EMail: dick.hardt@gmail.com
    URI:   http://dickhardt.org/</div></div><div class="col"><div class="pre">   EMail: dick.hardt@gmail.com
    URI:   http://dickhardt.org/</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc6749.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=6749;window.ORIG_TXT="txt/rfc6749.txt";window.BLOCK_LINES=[[0,6],[1,13],[3,17],[5,27],[6,29],[7,30],[8,31],[9,35],[11,41],[12,44],[14,198],[15,205],[16,209],[17,212],[18,217],[19,230],[20,234],[21,241],[22,248],[23,256],[24,259],[26,288],[27,290],[28,295],[29,299],[30,306],[31,310],[33,344],[34,362],[35,364],[36,367],[37,368],[38,372],[39,380],[40,383],[41,398],[42,401],[43,404],[44,409],[45,411],[46,418],[47,420],[48,427],[49,433],[51,441],[52,458],[53,465],[54,473],[55,475],[56,483],[57,490],[58,492],[60,512],[61,514],[62,515],[63,519],[64,526],[65,533],[67,542],[68,553],[69,570],[70,591],[71,593],[72,595],[73,598],[74,602],[75,605],[76,608],[77,609],[78,612],[79,622],[80,627],[81,631],[83,636],[84,645],[86,650],[88,659],[89,665],[90,682],[91,686],[92,688],[93,692],[94,697],[95,703],[97,708],[98,714],[99,736],[100,738],[102,741],[104,747],[105,751],[106,757],[107,764],[108,769],[109,793],[110,801],[111,810],[113,825],[114,832],[115,846],[116,848],[117,854],[118,858],[119,863],[121,868],[122,878],[123,880],[124,882],[125,886],[126,890],[127,902],[128,909],[129,913],[130,917],[131,920],[132,923],[133,927],[134,929],[135,935],[136,937],[138,960],[139,963],[140,966],[141,969],[142,971],[143,975],[144,978],[145,980],[146,987],[147,991],[148,996],[149,1002],[151,1021],[152,1026],[153,1033],[154,1038],[155,1042],[156,1044],[157,1051],[158,1070],[159,1072],[160,1083],[161,1090],[162,1092],[164,1097],[165,1099],[166,1099],[167,1111],[168,1114],[169,1126],[170,1128],[171,1133],[172,1141],[173,1143],[174,1148],[175,1150],[176,1156],[178,1167],[179,1186],[180,1191],[181,1196],[182,1199],[183,1204],[184,1206],[185,1211],[186,1217],[187,1223],[188,1238],[190,1249],[191,1254],[192,1260],[193,1263],[194,1270],[195,1276],[196,1278],[197,1294],[198,1296],[199,1303],[200,1329],[201,1332],[202,1350],[203,1352],[204,1358],[205,1362],[206,1369],[207,1376],[208,1382],[209,1384],[210,1388],[211,1391],[212,1394],[213,1406],[214,1410],[215,1417],[216,1421],[217,1425],[218,1426],[219,1427],[220,1429],[221,1435],[222,1440],[223,1442],[224,1448],[225,1468],[226,1473],[227,1476],[229,1480],[231,1488],[232,1494],[233,1500],[234,1504],[235,1518],[236,1522],[237,1526],[238,1530],[239,1533],[240,1540],[241,1547],[242,1550],[243,1557],[244,1574],[245,1579],[246,1582],[247,1585],[248,1587],[249,1592],[250,1595],[251,1599],[252,1604],[253,1608],[254,1633],[255,1638],[256,1641],[257,1643],[258,1647],[259,1649],[260,1653],[261,1655],[262,1660],[263,1662],[264,1688],[265,1693],[268,1703],[269,1709],[270,1714],[271,1719],[272,1742],[273,1775],[274,1778],[275,1798],[276,1800],[277,1806],[278,1810],[279,1815],[280,1820],[281,1826],[282,1829],[283,1831],[284,1835],[285,1837],[286,1841],[287,1844],[288,1854],[289,1857],[290,1861],[291,1868],[292,1872],[293,1876],[294,1877],[295,1878],[296,1880],[297,1886],[298,1890],[299,1910],[300,1912],[301,1918],[302,1921],[303,1925],[304,1932],[305,1937],[306,1942],[307,1944],[308,1948],[309,1950],[310,1952],[312,1973],[313,1979],[314,1985],[315,1989],[316,1994],[317,1998],[318,2002],[319,2006],[320,2022],[321,2029],[322,2036],[323,2039],[324,2046],[325,2054],[326,2059],[327,2062],[328,2065],[329,2067],[330,2082],[331,2089],[332,2107],[333,2109],[334,2111],[335,2114],[336,2119],[337,2134],[338,2136],[339,2140],[340,2142],[341,2147],[342,2150],[343,2153],[344,2156],[345,2160],[346,2165],[347,2169],[348,2174],[349,2192],[350,2196],[351,2198],[352,2201],[353,2206],[354,2208],[355,2214],[356,2216],[357,2221],[359,2229],[360,2231],[361,2249],[362,2257],[363,2259],[364,2261],[365,2264],[366,2267],[367,2269],[368,2272],[369,2274],[370,2279],[371,2282],[372,2286],[373,2306],[374,2311],[375,2313],[376,2315],[377,2317],[378,2319],[379,2320],[380,2323],[381,2325],[382,2330],[385,2339],[386,2363],[387,2367],[388,2371],[389,2377],[390,2379],[391,2385],[392,2387],[393,2391],[394,2394],[395,2398],[396,2414],[397,2419],[398,2424],[399,2432],[401,2440],[402,2445],[404,2453],[406,2472],[407,2476],[408,2480],[409,2487],[410,2499],[411,2506],[412,2510],[413,2526],[414,2530],[415,2533],[416,2540],[417,2548],[419,2558],[420,2563],[422,2582],[423,2584],[424,2590],[425,2593],[426,2596],[427,2603],[428,2610],[429,2614],[430,2619],[431,2640],[432,2644],[433,2648],[434,2650],[435,2655],[436,2663],[437,2665],[438,2674],[440,2696],[441,2702],[442,2705],[443,2709],[444,2714],[445,2717],[446,2720],[447,2724],[449,2731],[450,2737],[451,2754],[452,2758],[454,2765],[455,2767],[456,2771],[457,2776],[458,2782],[459,2785],[460,2787],[461,2791],[462,2795],[463,2806],[464,2812],[465,2814],[466,2820],[467,2822],[468,2827],[469,2831],[470,2836],[471,2842],[472,2844],[473,2868],[474,2873],[476,2878],[477,2884],[478,2889],[479,2898],[480,2903],[481,2906],[482,2922],[483,2925],[484,2932],[485,2935],[486,2939],[487,2943],[488,2945],[489,2951],[490,2955],[491,2957],[492,2981],[493,2990],[494,2995],[495,2997],[496,3001],[497,3010],[498,3016],[500,3032],[501,3040],[502,3043],[503,3047],[504,3052],[506,3058],[507,3061],[508,3069],[509,3075],[510,3091],[511,3095],[512,3097],[513,3104],[514,3111],[515,3117],[516,3121],[517,3123],[518,3130],[519,3146],[520,3157],[521,3166],[522,3168],[523,3173],[524,3179],[525,3186],[526,3198],[527,3200],[528,3204],[529,3208],[530,3210],[531,3217],[532,3219],[533,3223],[534,3227],[536,3232],[537,3239],[538,3258],[539,3260],[540,3266],[541,3273],[542,3281],[543,3293],[544,3297],[546,3312],[547,3323],[548,3333],[549,3335],[550,3341],[552,3347],[553,3353],[554,3370],[555,3373],[556,3377],[557,3384],[558,3389],[559,3395],[560,3399],[561,3405],[563,3424],[564,3426],[565,3428],[566,3436],[567,3440],[568,3446],[569,3450],[570,3452],[571,3455],[572,3461],[573,3466],[574,3478],[575,3484],[576,3486],[577,3488],[578,3498],[579,3502],[580,3508],[581,3512],[582,3514],[583,3517],[584,3522],[585,3534],[586,3540],[587,3542],[588,3544],[589,3549],[590,3554],[591,3559],[592,3564],[593,3567],[594,3570],[596,3573],[597,3576],[598,3595],[599,3600],[600,3605],[601,3610],[602,3615],[603,3620],[604,3625],[605,3630],[606,3646],[607,3648],[608,3651],[609,3659],[610,3663],[611,3669],[612,3673],[613,3675],[614,3678],[615,3683],[616,3702],[617,3704],[618,3707],[619,3708],[620,3709],[621,3711],[622,3712],[623,3713],[624,3715],[625,3717],[626,3719],[627,3728],[628,3732],[629,3738],[630,3758],[631,3760],[632,3765],[633,3772],[634,3777],[635,3782],[637,3790],[638,3792],[639,3795],[640,3798],[641,3802],[642,3814],[643,3816],[644,3819],[645,3823],[646,3826],[647,3829],[648,3833],[649,3836],[650,3839],[651,3845],[652,3849],[653,3855],[654,3870],[655,3872],[656,3876],[657,3880],[658,3885],[659,3890],[661,3893],[662,3926],[663,3928],[664,3934],[665,3934],[666,3939],[667,3943],[668,3945],[670,3951],[672,3955],[673,3957],[675,3961],[676,3963],[677,3965],[679,3984],[680,3986],[682,3991],[684,3996],[685,3998],[686,4001],[688,4005],[690,4010],[691,4012],[692,4015],[694,4019],[695,4022],[696,4038],[697,4040],[698,4043],[700,4049],[702,4053],[703,4055],[705,4059],[706,4061],[707,4063],[708,4067],[709,4069],[712,4075],[713,4077],[715,4081],[716,4083],[717,4094],[718,4096],[719,4098],[720,4100],[721,4102],[722,4104],[723,4107],[724,4109],[725,4117],[726,4123],[727,4128],[728,4134],[729,4136],[730,4138],[731,4152],[732,4163],[733,4170],[734,4173],[735,4178],[737,4213],[738,4216]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -532,6 +583,450 @@ o  Документ спецификации: RFC 6749</div></div></div><div id=
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

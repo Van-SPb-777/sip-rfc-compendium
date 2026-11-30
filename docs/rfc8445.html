@@ -59,6 +59,42 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
 .doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
 .doctitle.ru{color:#e0a51a;}
 .doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
 </style></head><body>
 <header class="topbar">
   <div class="head">
@@ -69,6 +105,7 @@ nav.index a.btn-open:hover{border-color:var(--accent)}
   <nav class="index inside">
     <a class="back btn-back" href="index.html">← Все RFC</a>
     <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
     <a class="view btn-open" href="txt/rfc8445.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
   </nav>
 </header>
@@ -1062,6 +1099,20 @@ ISSN: 2070-1721                                              jdrosen.net
    Monmouth, NJ
    United States of America</div></div><div class="col"><div class="pre">Jonathan Rosenberg, jdrosen.net, Monmouth, NJ, Соединённые Штаты Америки</div></div></div><div id="b839" class="row"><div class="col"><div class="pre">   Email: jdrosen@jdrosen.net
    URI:   http://www.jdrosen.net</div></div><div class="col"><div class="pre">Эл. почта: jdrosen@jdrosen.net  URI: http://www.jdrosen.net</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc8445.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=8445;window.ORIG_TXT="txt/rfc8445.txt";window.BLOCK_LINES=[[0,6],[1,14],[3,19],[4,25],[6,29],[7,31],[8,32],[9,33],[10,37],[11,64],[12,67],[13,77],[14,138],[15,267],[17,288],[18,299],[19,314],[20,329],[22,344],[23,350],[24,356],[25,364],[26,369],[27,398],[28,404],[29,406],[30,409],[32,412],[33,422],[34,424],[35,431],[36,439],[37,458],[38,489],[39,498],[40,510],[41,518],[42,529],[43,535],[44,537],[45,549],[46,551],[47,553],[48,555],[49,569],[50,579],[51,585],[52,593],[53,600],[54,606],[55,611],[56,629],[57,632],[58,634],[59,640],[60,646],[61,651],[62,654],[64,659],[66,680],[67,684],[68,686],[70,697],[71,704],[72,708],[74,713],[75,719],[76,736],[77,742],[78,747],[79,750],[80,754],[81,760],[82,766],[83,769],[84,775],[85,790],[86,791],[87,798],[88,803],[89,807],[90,811],[91,814],[92,821],[93,831],[94,846],[95,849],[97,852],[98,858],[100,861],[101,866],[102,869],[103,873],[104,876],[105,881],[106,884],[107,885],[108,887],[109,902],[110,908],[111,912],[112,915],[113,922],[114,926],[115,936],[116,941],[117,943],[118,958],[119,960],[120,967],[121,969],[122,971],[123,982],[124,988],[125,990],[126,994],[127,1001],[128,1025],[129,1028],[130,1034],[131,1039],[132,1041],[133,1044],[134,1047],[135,1051],[136,1055],[137,1074],[138,1078],[139,1080],[140,1089],[141,1097],[142,1110],[143,1140],[144,1149],[145,1151],[146,1154],[148,1157],[149,1159],[150,1163],[151,1165],[152,1182],[153,1184],[154,1192],[155,1198],[156,1200],[157,1207],[158,1213],[159,1216],[160,1218],[161,1223],[162,1227],[163,1246],[164,1254],[165,1256],[166,1258],[167,1262],[168,1270],[169,1274],[170,1276],[171,1294],[172,1296],[173,1306],[174,1314],[175,1326],[176,1336],[177,1350],[178,1352],[179,1357],[180,1359],[181,1362],[182,1366],[183,1368],[184,1372],[185,1374],[186,1376],[187,1381],[188,1384],[189,1386],[190,1390],[191,1395],[193,1406],[194,1410],[195,1417],[197,1424],[198,1430],[199,1434],[200,1436],[201,1441],[203,1445],[204,1446],[205,1447],[206,1465],[207,1474],[208,1487],[209,1499],[210,1505],[211,1518],[212,1522],[213,1525],[214,1530],[215,1534],[216,1536],[217,1543],[218,1545],[219,1548],[220,1551],[221,1554],[222,1561],[223,1563],[224,1582],[225,1592],[226,1598],[227,1633],[228,1686],[229,1688],[230,1693],[231,1695],[232,1699],[233,1701],[234,1710],[235,1717],[236,1719],[237,1731],[238,1746],[239,1748],[240,1752],[242,1755],[243,1758],[244,1761],[245,1765],[246,1798],[247,1800],[248,1854],[249,1857],[250,1860],[252,1863],[253,1866],[254,1874],[255,1880],[256,1912],[257,1916],[258,1919],[259,1921],[260,1923],[261,1926],[262,1935],[263,1941],[266,1945],[268,1947],[269,1951],[270,1955],[271,1969],[272,1974],[274,1979],[275,1983],[276,1985],[277,1987],[278,1995],[279,1997],[280,2026],[281,2032],[282,2040],[283,2047],[284,2054],[285,2060],[286,2065],[287,2078],[288,2080],[289,2084],[290,2091],[291,2093],[292,2095],[294,2102],[295,2107],[297,2111],[299,2118],[300,2134],[301,2136],[302,2140],[303,2143],[304,2145],[305,2147],[306,2160],[307,2162],[308,2165],[309,2169],[310,2171],[311,2190],[312,2192],[313,2197],[314,2200],[315,2202],[316,2207],[317,2211],[318,2213],[319,2216],[321,2225],[322,2231],[323,2249],[325,2256],[326,2259],[327,2263],[328,2265],[330,2276],[332,2285],[333,2288],[334,2290],[336,2304],[337,2307],[338,2309],[339,2312],[340,2315],[341,2317],[342,2324],[343,2326],[344,2329],[346,2332],[347,2334],[348,2338],[349,2358],[350,2360],[351,2365],[352,2369],[353,2374],[354,2378],[355,2380],[356,2384],[357,2389],[358,2414],[359,2423],[360,2425],[361,2429],[362,2432],[363,2435],[364,2437],[365,2444],[366,2452],[367,2455],[368,2457],[369,2474],[370,2476],[371,2480],[372,2499],[373,2504],[374,2509],[375,2511],[376,2526],[377,2528],[378,2533],[379,2537],[380,2540],[381,2545],[382,2549],[383,2552],[384,2556],[385,2561],[386,2566],[387,2586],[388,2588],[389,2597],[390,2599],[391,2603],[392,2605],[394,2608],[395,2613],[396,2616],[397,2619],[398,2621],[399,2639],[400,2640],[401,2642],[402,2644],[403,2647],[404,2661],[405,2669],[406,2672],[407,2674],[408,2680],[409,2698],[410,2700],[411,2705],[412,2710],[413,2719],[414,2724],[415,2727],[416,2729],[417,2738],[418,2750],[419,2752],[420,2754],[421,2756],[423,2761],[424,2766],[425,2773],[426,2781],[427,2786],[428,2793],[429,2814],[430,2819],[431,2826],[432,2828],[433,2833],[434,2844],[435,2849],[436,2866],[437,2869],[438,2881],[439,2886],[440,2888],[441,2891],[442,2899],[444,2926],[445,2928],[446,2933],[447,2943],[448,2946],[449,2948],[451,2954],[452,2977],[453,2979],[454,2981],[455,2983],[456,2986],[457,2990],[459,2996],[460,3004],[461,3007],[463,3013],[464,3032],[465,3033],[466,3035],[467,3038],[468,3042],[469,3049],[470,3061],[473,3068],[474,3071],[475,3074],[476,3091],[477,3093],[478,3097],[479,3102],[480,3106],[481,3108],[483,3121],[484,3129],[485,3153],[486,3155],[487,3163],[488,3168],[489,3180],[492,3202],[493,3209],[494,3213],[495,3217],[497,3232],[498,3235],[499,3242],[500,3258],[502,3263],[503,3266],[504,3270],[505,3273],[506,3275],[507,3277],[508,3280],[509,3283],[510,3287],[512,3293],[513,3296],[514,3315],[515,3322],[516,3325],[517,3327],[518,3330],[519,3366],[520,3373],[521,3505],[522,3507],[523,3508],[524,3510],[525,3513],[526,3518],[527,3521],[528,3538],[529,3539],[531,3545],[532,3546],[533,3547],[534,3552],[535,3557],[537,3564],[538,3565],[539,3566],[540,3572],[542,3591],[543,3592],[544,3593],[545,3599],[546,3610],[547,3612],[548,3614],[549,3646],[550,3651],[551,3652],[552,3653],[553,3659],[554,3733],[555,3738],[556,3741],[557,3746],[558,3761],[560,3769],[561,3770],[562,3771],[563,3775],[565,3781],[566,3782],[567,3783],[568,3787],[570,3794],[571,3795],[572,3796],[573,3800],[576,3823],[577,3826],[578,3831],[579,3836],[580,3847],[581,3870],[582,3872],[583,3874],[584,3880],[585,3882],[586,3885],[587,3887],[588,3894],[589,3901],[590,3903],[591,3906],[592,3908],[593,3930],[594,3938],[595,3942],[596,3944],[597,3956],[599,3966],[601,3988],[602,3991],[603,3995],[604,3997],[605,4002],[606,4013],[607,4018],[608,4020],[610,4040],[611,4053],[612,4055],[613,4057],[614,4064],[615,4066],[616,4069],[618,4074],[619,4076],[620,4080],[621,4102],[622,4108],[623,4110],[624,4112],[625,4117],[626,4121],[627,4122],[628,4127],[629,4127],[630,4155],[631,4158],[632,4162],[633,4165],[634,4167],[635,4169],[636,4173],[637,4177],[638,4179],[639,4181],[640,4184],[641,4191],[642,4210],[643,4212],[644,4214],[645,4231],[646,4237],[647,4240],[648,4242],[649,4268],[650,4273],[651,4278],[652,4285],[653,4289],[654,4305],[655,4334],[656,4343],[657,4343],[658,4362],[659,4363],[660,4375],[661,4376],[662,4384],[663,4392],[664,4403],[665,4405],[666,4411],[667,4416],[668,4420],[669,4430],[670,4440],[671,4450],[672,4452],[673,4461],[675,4469],[676,4486],[677,4488],[678,4499],[679,4500],[680,4507],[681,4513],[682,4515],[683,4516],[684,4518],[685,4522],[686,4525],[688,4544],[690,4551],[691,4553],[692,4558],[693,4560],[694,4562],[696,4567],[700,4575],[703,4581],[706,4598],[707,4600],[708,4602],[709,4604],[710,4608],[711,4613],[712,4615],[713,4617],[714,4620],[715,4622],[716,4624],[717,4626],[718,4628],[720,4633],[721,4635],[722,4640],[723,4654],[724,4659],[725,4665],[726,4670],[727,4675],[728,4679],[729,4681],[730,4688],[731,4693],[732,4698],[733,4710],[734,4715],[735,4720],[736,4726],[737,4731],[738,4736],[739,4741],[740,4747],[741,4752],[742,4766],[743,4771],[744,4777],[745,4781],[746,4786],[747,4792],[748,4798],[749,4802],[750,4806],[751,4810],[752,4822],[753,4828],[754,4833],[755,4838],[756,4843],[757,4848],[758,4854],[759,4859],[760,4864],[761,4878],[762,4883],[763,4888],[764,4894],[765,4899],[766,4934],[767,4936],[768,4942],[769,4955],[770,4961],[771,4973],[772,4994],[773,4996],[774,5002],[775,5004],[776,5010],[777,5024],[778,5046],[779,5063],[780,5069],[781,5073],[782,5077],[783,5080],[784,5084],[785,5089],[786,5102],[787,5106],[788,5111],[789,5158],[790,5160],[791,5166],[792,5214],[793,5222],[794,5234],[795,5236],[796,5240],[797,5248],[798,5274],[799,5276],[800,5283],[801,5286],[802,5287],[803,5293],[804,5294],[805,5304],[806,5332],[807,5334],[808,5338],[809,5348],[810,5349],[811,5352],[812,5354],[813,5365],[814,5369],[815,5387],[816,5389],[817,5392],[818,5393],[819,5399],[820,5401],[821,5406],[822,5418],[823,5423],[824,5425],[825,5449],[826,5449],[827,5449],[828,5496],[829,5500],[830,5502],[832,5552],[834,5566],[835,5572],[836,5575],[837,5581],[838,5584],[839,5589]];</script>
 <script>
 (function () {
   // страница всегда в двоичном виде (EN слева, RU справа);
@@ -1072,6 +1123,450 @@ ISSN: 2070-1721                                              jdrosen.net
   if (!el) return;
   el.classList.add('flash');
   setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
 })();
 </script>
 </body></html>

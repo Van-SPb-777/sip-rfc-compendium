@@ -93,6 +93,9 @@ mark{background:rgba(217,164,65,.35);color:inherit;border-radius:2px;padding:0 1
 #results .nothing{padding:12px 14px;background:var(--en);border:1px solid var(--line);border-radius:6px}
 #results .more{padding:12px 14px;text-align:center;color:var(--dim);font-size:13px;
  border:1px dashed var(--line);border-radius:6px;margin-top:4px}
+.note-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:10px}
+.note-row .ai-note{flex:1 1 auto;margin:0}
+.note-row .q850{flex:0 0 auto;font-size:13px;padding:8px 14px}
 .hit{padding:14px 16px;margin-bottom:12px;background:var(--en);border:2px solid #4a5568;border-radius:8px}
 .hit .src{font-size:12px;color:var(--dim);margin-bottom:7px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .hit .src b{color:var(--accent);font-weight:600}
@@ -106,7 +109,7 @@ mark{background:rgba(217,164,65,.35);color:inherit;border-radius:2px;padding:0 1
 </style></head><body>
 <header><h1>SIP RFC Compendium</h1>
 <div class="meta">Двуязычное издание: оригинал EN слева, перевод RU справа</div>
-<div class="ai-note">Переведено с помощью ИИ (DSF 4.1). Перевод может иметь неточности — сверяйтесь с оригиналом.</div><div style="margin-top:10px;font-size:13px"><a class="btn" href="https://www.itu.int/rec/T-REC-Q.850" target="_blank" rel="noopener">ITU-T Q.850 (ITU) ↗</a></div></header>
+<div class="note-row"><div class="ai-note">Переведено с помощью ИИ (DSF 4.1). Перевод может иметь неточности — сверяйтесь с оригиналом.</div><a class="btn q850" href="https://www.itu.int/rec/T-REC-Q.850" target="_blank" rel="noopener">ITU-T Q.850 (ITU) ↗</a></div></header>
 <div class="wrap">
 <div class="search">
   <input id="q" type="text" placeholder="Поиск по RFC: номер или название" autocomplete="off">

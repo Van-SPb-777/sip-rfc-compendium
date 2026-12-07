@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta name="yandex-verification" content="09bb7d0e31ecfd0b"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFC 4317 — Session Description Protocol (SDP) Offer/Answer Examples</title><meta name="description" content="RFC 4317 — Session Description Protocol (SDP) Offer/Answer Examples — двуязычное издание: английский оригинал RFC и русский перевод параллельно, с PDF."><meta property="og:type" content="website"><meta property="og:title" content="RFC 4317 — Session Description Protocol (SDP) Offer/Answer Examples"><meta property="og:description" content="RFC 4317 — Session Description Protocol (SDP) Offer/Answer Examples — двуязычное издание: английский оригинал RFC и русский перевод параллельно, с PDF."><meta property="og:url" content="https://van-spb-777.github.io/sip-rfc-compendium/rfc4317.html"><meta name="twitter:card" content="summary"><link rel="canonical" href="https://van-spb-777.github.io/sip-rfc-compendium/rfc4317.html">
+<style>
+:root{--bg:#16181d;--fg:#e6e6e6;--dim:#9aa0a6;--en:#0f1115;--ru:#141a14;
+--head:#1a3a5c;--accent:#7fb3ff;--accru:#9fd67f;--line:#2a2f38;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);
+font:15px/1.55 -apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12161c,#16181d);
+border-bottom:1px solid var(--line);padding:14px 22px}
+h1{margin:0 0 4px;font-size:19px;color:#fff}
+.meta{color:var(--dim);font-size:13px}
+.wrap{max-width:1680px;margin:0 auto;padding:18px 22px 120px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px;
+border-bottom:1px solid var(--line);padding:11px 0}
+.col{min-width:0}
+.lab{font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--dim);margin-bottom:5px}
+.lab.en{color:var(--accent)} .lab.ru{color:var(--accru)}
+.txt{white-space:pre-wrap;word-wrap:break-word}
+.txt.en{font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.45}
+.txt.ru{font-size:14px}
+.head .txt{font-weight:700;font-size:15px;color:#fff}
+.head .txt.en{color:var(--accent);font-family:inherit;font-size:14.5px}
+.head .txt.ru{color:var(--accru)}
+.pre{background:transparent;border:0;border-left:2px solid var(--line);border-radius:0;padding:4px 0 4px 10px;
+font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.42;
+white-space:pre-wrap;overflow-x:auto}
+.note{margin-top:7px;padding:7px 10px;background:#241d10;border-left:3px solid #b98b3a;
+border-radius:4px;font-size:13px;color:#e5cf9e}
+.typo{margin-top:7px;padding:6px 10px;background:#2a1414;border-left:3px solid #c05050;
+border-radius:4px;font-size:12.5px;color:#f0b0b0;font-style:italic}
+.miss{color:#8a6b4a;font-style:italic}
+nav.index{padding:9px 22px 11px;background:#12161c;border-bottom:1px solid var(--line);font-size:17px;
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* кнопки навигации: «← Все RFC» и «Открыть оригинал ↗» */
+nav.index a{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;
+ background:transparent;color:var(--dim);text-decoration:none;line-height:1.25;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index a:hover{background:rgba(127,179,255,.12);color:var(--fg);text-decoration:none}
+nav.index a:active{transform:translateY(1px)}
+/* заголовок + навигация — одна закреплённая плашка */
+header.topbar{position:sticky;top:0;z-index:9;background:linear-gradient(180deg,#12161c,#16181d);
+ border-bottom:1px solid var(--line)}
+header.topbar > .head{padding:14px 22px 0}
+nav.index.inside{border-bottom:0}
+nav.index .spacer{flex:1}
+nav.index a.btn-back{border-color:var(--accent);color:var(--accent);font-size:15px}
+nav.index a.btn-back:hover{background:var(--accent);color:#0f1115}
+nav.index a.btn-open{color:var(--fg)}
+nav.index a.btn-open:hover{border-color:var(--accent)}
+.row.flash{background:rgba(217,164,65,.14);box-shadow:inset 3px 0 0 #d9a441}
+.row{scroll-margin-top:170px}
+@media(max-width:900px){.row{grid-template-columns:1fr}}
+.defitem{text-indent:-1.7em;padding-left:1.7em}
+.doctitle{font-weight:bold;font-size:15px;text-align:center;padding:6px 0;}
+.doctitle.ru{color:#e0a51a;}
+.doctitle.en{color:#2f7fe0;}
+/* ===== плавающая панель «Оригинал RFC» ===== */
+nav.index .btn-orig{display:inline-flex;align-items:center;gap:7px;
+ padding:7px 16px;border:1px solid var(--line);border-radius:8px;background:transparent;
+ color:var(--fg);font:inherit;line-height:1.25;cursor:pointer;
+ transition:background .15s,color .15s,border-color .15s}
+nav.index .btn-orig:hover{background:rgba(127,179,255,.12);border-color:var(--accent)}
+nav.index .btn-orig:active{transform:translateY(1px)}
+nav.index .btn-orig[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.orig-panel{position:fixed;left:0;top:50vh;width:50vw;height:50vh;
+ min-width:260px;min-height:120px;max-width:100vw;max-height:100vh;
+ display:flex;flex-direction:column;z-index:60;overflow:hidden;resize:both;
+ background:var(--en);color:var(--fg);border:1px solid var(--accent);border-radius:8px;
+ box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.orig-panel[hidden]{display:none!important}
+.orig-head{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;
+ padding:6px 8px 6px 11px;background:#1a3a5c;border-bottom:1px solid var(--line);cursor:move;
+ touch-action:none;user-select:none;-webkit-user-select:none}
+.orig-title{flex:1 1 auto;min-width:90px;
+ font:600 12.5px/1.3 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#fff;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orig-tools{margin-left:auto;display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.orig-btn{font:12px/1.2 -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:5px 10px;
+ border:1px solid var(--accent);border-radius:5px;background:transparent;color:var(--accent);cursor:pointer}
+.orig-btn:hover{background:var(--accent);color:#0f1115}
+.orig-auto{color:var(--dim);border-color:var(--line)}
+.orig-auto[data-auto="on"]{color:var(--accru);border-color:var(--accru)}
+.orig-body{flex:1 1 auto;min-height:0;overflow:auto;background:#0b0d11}
+.orig-pre{margin:0;padding:2px 0;font-family:Consolas,"Courier New",monospace;font-size:12px;
+ line-height:16px;white-space:pre;color:#cfd6df;tab-size:8}
+.orig-pre[hidden]{display:none}
+.orig-msg{padding:12px 14px;font-size:12.5px;line-height:1.55;color:#e5cf9e}
+.orig-msg[hidden]{display:none}
+.orig-msg code{background:#1b1f27;border:1px solid var(--line);border-radius:3px;padding:0 4px;
+ font-family:Consolas,"Courier New",monospace;font-size:11.5px;color:#cfd6df}
+.orig-msg a{color:var(--accent)}
+.orig-msg .orig-err{color:#c98b8b;font-size:11.5px}
+</style></head><body>
+<header class="topbar">
+  <div class="head">
+    <h1>RFC 4317 — Session Description Protocol (SDP) Offer/Answer Examples</h1>
+    <div class="meta">Протокол описания сессий (SDP): примеры предложения и ответа &nbsp;·&nbsp; INFORMATIONAL &nbsp;·&nbsp; December 2005</div>
+    
+  </div>
+  <nav class="index inside">
+    <a class="back btn-back" href="index.html">← Все RFC</a>
+    <span class="spacer"></span>
+    <button class="btn-orig" id="toggle-orig" type="button" aria-pressed="false" aria-controls="orig-panel" title="показать сырой текст RFC в плавающем окне">Показать оригинал</button>
+    <a class="view btn-open" href="txt/rfc4317.txt" target="_blank" rel="noopener" title="открыть официальный текст RFC в новой вкладке">Открыть оригинал ↗</a>
+  </nav>
+</header>
+<div class="wrap"><div id="b0" class="row"><div class="col"><div class="pre">Network Working Group                                        A. Johnston
+Request for Comments: 4317                             Tello Corporation
+Category: Informational                                        R. Sparks
+                                                        Estacado Systems
+                                                           December 2005</div></div><div class="col"><div class="pre">Network Working Group                                        A. Johnston
+Request for Comments: 4317                             Tello Corporation
+Category: Informational                                        R. Sparks
+                                                        Estacado Systems
+                                                           December 2005</div></div></div><div id="b1" class="row title"><div class="col"><div class="doctitle en">Session Description Protocol (SDP) Offer/Answer Examples</div></div><div class="col"><div class="doctitle ru">Протокол описания сессий (SDP): примеры предложения и ответа</div></div></div><div id="b2" class="row"><div class="col"><div class="txt en">Status of this Memo</div></div><div class="col"><div class="txt ru">Статус данного документа</div></div></div><div id="b3" class="row"><div class="col"><div class="txt en">This memo provides information for the Internet community. It does not specify an Internet standard of any kind. Distribution of this memo is unlimited.</div></div><div class="col"><div class="txt ru">Настоящий меморандум предоставляет информацию сообществу Интернета. Он не определяет какого-либо стандарта Интернета. Распространение данного меморандума не ограничено.</div></div></div><div id="b4" class="row"><div class="col"><div class="txt en">Copyright Notice</div></div><div class="col"><div class="txt ru">Уведомление об авторских правах</div></div></div><div id="b5" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2005).</div></div><div class="col"><div class="txt ru">Copyright (C) The Internet Society (2005).</div></div></div><div id="b6" class="row"><div class="col"><div class="txt en">Abstract</div></div><div class="col"><div class="txt ru">Аннотация</div></div></div><div id="b7" class="row"><div class="col"><div class="txt en">This document gives examples of Session Description Protocol (SDP) offer/answer exchanges. Examples include codec negotiation and selection, hold and resume, and addition and deletion of media streams. The examples show multiple media types, bidirectional, unidirectional, inactive streams, and dynamic payload types. Common Third Party Call Control (3pcc) examples are also given.</div></div><div class="col"><div class="txt ru">В настоящем документе приведены примеры обмена предложениями и ответами протокола описания сессий (SDP). Примеры охватывают согласование и выбор кодеков, удержание и возобновление, а также добавление и удаление медиапотоков. В примерах показаны множественные типы медиа, двунаправленные, однонаправленные и неактивные потоки, а также динамические типы полезной нагрузки. Приведены также типичные примеры управления вызовом третьей стороны (3pcc).</div></div></div><div id="b8" class="row head"><div class="col"><div class="txt en">1. Overview</div></div><div class="col"><div class="txt ru">1. Обзор</div></div></div><div id="b9" class="row"><div class="col"><div class="txt en">This document describes offer/answer examples of Session Description Protocol (SDP) based on RFC 3264 [1]. The SDP in these examples is defined by RFC 2327 [2]. The offers and answers are assumed to be transported using a protocol such as Session Initiation Protocol (SIP) [3].</div></div><div class="col"><div class="txt ru">В настоящем документе описаны примеры предложения/ответа для протокола описания сессий (SDP) на основе RFC 3264 [1]. SDP в этих примерах определён в RFC 2327 [2]. Предполагается, что предложения и ответы передаются с помощью протокола, подобного протоколу инициирования сессий (SIP) [3].</div></div></div><div id="b10" class="row"><div class="col"><div class="txt en">Examples include codec negotiation and selection, hold and resume, and addition and deletion of media streams. The examples show multiple media types, bidirectional, unidirectional, inactive streams, and dynamic payload types. Common Third Party Call Control (3pcc) [5] examples are also given.</div></div><div class="col"><div class="txt ru">Примеры включают согласование и выбор кодеков, удержание и возобновление, а также добавление и удаление медиапотоков. В примерах показаны множественные типы медиа, двунаправленные, однонаправленные и неактивные потоки, а также динамические типы полезной нагрузки. Приведены также типичные примеры управления вызовом третьей стороны (3pcc) [5].</div></div></div><div id="b11" class="row"><div class="col"><div class="txt en">The following sections contain examples in which two parties, Alice and Bob, exchange SDP offers, answers, and, in some cases, additional offers and answers. Note that the subject line (s=) contains a single space character.</div></div><div class="col"><div class="txt ru">В следующих разделах приведены примеры, в которых две стороны, Алиса и Боб, обмениваются предложениями и ответами SDP, а в некоторых случаях — дополнительными предложениями и ответами. Обратите внимание, что строка темы (s=) содержит один пробельный символ.</div></div></div><div id="b12" class="row head"><div class="col"><div class="txt en">2. Codec Negotiation and Selection</div></div><div class="col"><div class="txt ru">2. Согласование и выбор кодеков</div></div></div><div id="b13" class="row head"><div class="col"><div class="txt en">2.1. Audio and Video 1</div></div><div class="col"><div class="txt ru">2.1. Аудио и видео 1</div></div></div><div id="b14" class="row"><div class="col"><div class="txt en">This common scenario shows a video and audio session in which multiple codecs are offered but only one is accepted. As a result of the exchange shown below, Alice and Bob may send only PCMU audio and MPV video. Note: Dynamic payload type 97 is used for iLBC codec [6].</div></div><div class="col"><div class="txt ru">Этот типичный сценарий показывает сессию видео и аудио, в которой предлагаются несколько кодеков, но принимается только один. В результате показанного ниже обмена Алиса и Боб могут передавать только аудио PCMU и видео MPV. Примечание: динамический тип полезной нагрузки 97 используется для кодека iLBC [6].</div></div></div><div id="b15" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b16" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b17" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b18" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49170 RTP/AVP 32
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49170 RTP/AVP 32
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b19" class="row head"><div class="col"><div class="txt en">2.2. Audio and Video 2</div></div><div class="col"><div class="txt ru">2.2. Аудио и видео 2</div></div></div><div id="b20" class="row"><div class="col"><div class="txt en">Alice can support PCMU, PCMA, and iLBC codecs, but not more than one at the same time. Alice offers all three to maximize chances of a successful exchange, and Bob accepts two of them. An audio-only session is established in the initial exchange between Alice and Bob, using either PCMU or PCMA codecs (payload type in RTP packet tells which is being used). Since Alice only supports one audio codec at a time, a second offer is made with just that one codec, to limit the codec choice to just one.</div></div><div class="col"><div class="txt ru">Алиса может поддерживать кодеки PCMU, PCMA и iLBC, но не более одного одновременно. Алиса предлагает все три, чтобы повысить шансы успешного обмена, а Боб принимает два из них. В начальном обмене между Алисой и Бобом устанавливается сессия только с аудио с использованием кодека PCMU или PCMA (тип полезной нагрузки в пакете RTP указывает, какой из них используется). Поскольку Алиса поддерживает только один аудиокодек одновременно, формируется второе предложение только с этим одним кодеком, чтобы ограничить выбор кодека одним.</div></div></div><div id="b21" class="row"><div class="col"><div class="txt en defitem">Note: the version number is incremented in both SDP messages in the second exchange. After this exchange, only the PCMU codec may be used for media session between Alice and Bob.</div></div><div class="col"><div class="txt ru defitem">Примечание: номер версии увеличивается в обоих сообщениях SDP во втором обмене. После этого обмена для медиасессии между Алисой и Бобом может использоваться только кодек PCMU.</div></div></div><div id="b22" class="row"><div class="col"><div class="txt en defitem">Note: The declined video stream still present in the second exchange of SDP with ports set to zero.</div></div><div class="col"><div class="txt ru defitem">Примечание: отклонённый видеопоток по-прежнему присутствует во втором обмене SDP с портами, установленными в ноль.</div></div></div><div id="b23" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b24" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b25" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b26" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0 8
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0 8
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b27" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b28" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 51372 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 51372 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b29" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b30" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b31" class="row head"><div class="col"><div class="txt en">2.3. Audio and Video 3</div></div><div class="col"><div class="txt ru">2.3. Аудио и видео 3</div></div></div><div id="b32" class="row"><div class="col"><div class="txt en">Alice offers three audio and two video codecs, while Bob accepts with a single audio and video codec. As a result of this exchange, Bob and Alice use iLBC for audio and H261 for video.</div></div><div class="col"><div class="txt ru">Алиса предлагает три аудиокодека и два видеокодека, а Боб принимает один аудиокодек и один видеокодек. В результате этого обмена Боб и Алиса используют iLBC для аудио и H261 для видео.</div></div></div><div id="b33" class="row"><div class="col"><div class="txt en defitem">Note: change of dynamic payload type from 97 to 99 between the offer and the answer is OK since the same codec is referenced.</div></div><div class="col"><div class="txt ru defitem">Примечание: изменение динамического типа полезной нагрузки с 97 на 99 между предложением и ответом допустимо, поскольку ссылка идёт на один и тот же кодек.</div></div></div><div id="b34" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b35" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b36" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b37" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51374 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51374 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b38" class="row head"><div class="col"><div class="txt en">2.4. Two Audio Streams</div></div><div class="col"><div class="txt ru">2.4. Два аудиопотока</div></div></div><div id="b39" class="row"><div class="col"><div class="txt en">In this example, Alice wishes to establish separate audio streams, one for normal audio and the other for telephone-events. Alice offers two separate streams, one audio with two codecs and the other with RFC 2833 [4] tones (for DTMF). Bob accepts both audio streams choosing the iLBC codec and telephone-events.</div></div><div class="col"><div class="txt ru">В этом примере Алиса желает установить отдельные аудиопотоки: один для обычного аудио, другой для телефонных событий. Алиса предлагает два отдельных потока: один аудиопоток с двумя кодеками, другой — с тональными сигналами RFC 2833 [4] (для DTMF). Боб принимает оба аудиопотока, выбирая кодек iLBC и телефонные события.</div></div></div><div id="b40" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b41" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div></div><div id="b42" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b43" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 49174 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 49174 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div></div><div id="b44" class="row head"><div class="col"><div class="txt en">2.5. Audio and Video 4</div></div><div class="col"><div class="txt ru">2.5. Аудио и видео 4</div></div></div><div id="b45" class="row"><div class="col"><div class="txt en">Alice and Bob establish an audio and video session with a single audio and video codec. In a second exchange, Bob changes his address for media and Alice accepts with the same SDP as the initial exchange (and as a result does not increment the version number).</div></div><div class="col"><div class="txt ru">Алиса и Боб устанавливают сессию аудио и видео с одним аудиокодеком и одним видеокодеком. Во втором обмене Боб меняет свой адрес для медиа, и Алиса принимает с тем же SDP, что и в начальном обмене (и в результате не увеличивает номер версии).</div></div></div><div id="b46" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b47" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b48" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b49" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 49170 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 49170 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b50" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b51" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 newhost.biloxi.example.com
+      t=0 0
+      m=audio 49178 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 49188 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 newhost.biloxi.example.com
+      t=0 0
+      m=audio 49178 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 49188 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b52" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b53" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b54" class="row head"><div class="col"><div class="txt en">2.6. Audio Only 1</div></div><div class="col"><div class="txt ru">2.6. Только аудио 1</div></div></div><div id="b55" class="row"><div class="col"><div class="txt en">Alice wishes to establish an audio session with Bob using either PCMU codec or iLBC codec with RFC2833 tones, but not both at the same time. The offer contains these two media streams. Bob declines the first one and accepts the second one. If both media streams had been accepted, Alice would have sent a second declining one of the streams, as shown in Section 4.3.</div></div><div class="col"><div class="txt ru">Алиса желает установить аудиосессию с Бобом, используя либо кодек PCMU, либо кодек iLBC с тональными сигналами RFC2833, но не оба одновременно. Предложение содержит эти два медиапотока. Боб отклоняет первый и принимает второй. Если бы оба медиапотока были приняты, Алиса отправила бы второе предложение, отклоняющее один из потоков, как показано в разделе 4.3.</div></div></div><div id="b56" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b57" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=audio 51372 RTP/AVP 97 101
+      a=rtpmap:97 iLBC/8000
+      a=rtpmap:101 telephone-event/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=audio 51372 RTP/AVP 97 101
+      a=rtpmap:97 iLBC/8000
+      a=rtpmap:101 telephone-event/8000</div></div></div><div id="b58" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b59" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 0 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=audio 49170 RTP/AVP 97 101
+      a=rtpmap:97 iLBC/8000
+      a=rtpmap:101 telephone-event/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 0 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=audio 49170 RTP/AVP 97 101
+      a=rtpmap:97 iLBC/8000
+      a=rtpmap:101 telephone-event/8000</div></div></div><div id="b60" class="row head"><div class="col"><div class="txt en">2.7. Audio and Video 5</div></div><div class="col"><div class="txt ru">2.7. Аудио и видео 5</div></div></div><div id="b61" class="row"><div class="col"><div class="txt en">Alice and Bob establish an audio and video session in the first exchange with a single audio and video codec. In the second exchange, Alice adds a second video codec, which Bob accepts. This allows Alice and Bob to switch between the two video codecs without another offer/answer exchange.</div></div><div class="col"><div class="txt ru">В первом обмене Алиса и Боб устанавливают сессию аудио и видео с одним аудиокодеком и одним видеокодеком. Во втором обмене Алиса добавляет второй видеокодек, который Боб принимает. Это позволяет Алисе и Бобу переключаться между двумя видеокодеками без ещё одного обмена предложение/ответ.</div></div></div><div id="b62" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b63" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b64" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b65" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51374 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51374 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b66" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b67" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b68" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b69" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51374 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 99
+      a=rtpmap:99 iLBC/8000
+      m=video 51374 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b70" class="row head"><div class="col"><div class="txt en">2.8. Audio and Video 6</div></div><div class="col"><div class="txt ru">2.8. Аудио и видео 6</div></div></div><div id="b71" class="row"><div class="col"><div class="txt en">This example shows an audio and video offer that is accepted, but the answerer wants the video sent to a different address than that of the audio. This is a common scenario in conferencing where the video and audio mixing utilizes different servers. In this example, Alice offers audio and video, and Bob accepts.</div></div><div class="col"><div class="txt ru">Этот пример показывает предложение аудио и видео, которое принимается, но отвечающий хочет получать видео на другой адрес, отличный от адреса аудио. Это типичный сценарий в конференциях, где микширование видео и аудио выполняется разными серверами. В этом примере Алиса предлагает аудио и видео, и Боб принимает.</div></div></div><div id="b72" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b73" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 8 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:8 PCMA/8000
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31 32
+      a=rtpmap:31 H261/90000
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b74" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b75" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49172 RTP/AVP 32
+      c=IN IP4 otherhost.biloxi.example.com
+      a=rtpmap:32 MPV/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49172 RTP/AVP 32
+      c=IN IP4 otherhost.biloxi.example.com
+      a=rtpmap:32 MPV/90000</div></div></div><div id="b76" class="row head"><div class="col"><div class="txt en">3. Hold and Resume Scenarios</div></div><div class="col"><div class="txt ru">3. Сценарии удержания и возобновления</div></div></div><div id="b77" class="row head"><div class="col"><div class="txt en">3.1. Hold and Unhold 1</div></div><div class="col"><div class="txt ru">3.1. Удержание и снятие с удержания 1</div></div></div><div id="b78" class="row"><div class="col"><div class="txt en">Alice calls Bob, but when Bob answers he places Alice on hold. Bob then takes Alice off hold in the second offer. Alice changes port number in the second exchange. The media session between Alice and Bob is now active after Alice&#x27;s second answer. Note that a=sendrecv could be present in both second offer and answer exchange. This is a common flow in 3pcc [5] scenarios.</div></div><div class="col"><div class="txt ru">Алиса звонит Бобу, но, когда Боб отвечает, он ставит Алису на удержание. Затем Боб снимает Алису с удержания во втором предложении. Алиса меняет номер порта во втором обмене. Медиасессия между Алисой и Бобом теперь активна после второго ответа Алисы. Обратите внимание, что a=sendrecv может присутствовать как во втором предложении, так и в обмене ответом. Это типичная схема в сценариях 3pcc [5].</div></div></div><div id="b79" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b80" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b81" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b82" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 placeholder.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      a=sendonly</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 placeholder.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      a=sendonly</div></div></div><div id="b83" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b84" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b85" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b86" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49178 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49178 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b87" class="row head"><div class="col"><div class="txt en">3.2. Hold with Two Streams</div></div><div class="col"><div class="txt ru">3.2. Удержание с двумя потоками</div></div></div><div id="b88" class="row"><div class="col"><div class="txt en">In this example, two audio streams have been established in the first offer/answer exchange. In this second offer/answer exchange, one of the audio streams is placed on hold. Alice offers two media streams, a bidirectional audio stream and a send-only telephone event stream. Bob accepts both streams. Bob then puts Alice&#x27;s audio stream on hold but not the tone stream. Alice responds with identical SDP to the initial offer.</div></div><div class="col"><div class="txt ru">В этом примере в первом обмене предложение/ответ установлены два аудиопотока. Во втором обмене предложение/ответ один из аудиопотоков ставится на удержание. Алиса предлагает два медиапотока: двунаправленный аудиопоток и поток телефонных событий только на передачу. Боб принимает оба потока. Затем Боб ставит аудиопоток Алисы на удержание, но не тональный поток. Алиса отвечает тем же SDP, что и в начальном предложении.</div></div></div><div id="b89" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b90" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div></div><div id="b91" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b92" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 49174 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 49174 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div></div><div id="b93" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b94" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      a=sendonly
+      m=audio 49174 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      a=sendonly
+      m=audio 49174 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div></div><div id="b95" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b96" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div></div><div id="b97" class="row head"><div class="col"><div class="txt en">4. Addition and Deletion of Media Streams</div></div><div class="col"><div class="txt ru">4. Добавление и удаление медиапотоков</div></div></div><div id="b98" class="row"><div class="col"><div class="txt en">This section shows addition and deletion of media streams.</div></div><div class="col"><div class="txt ru">В этом разделе показано добавление и удаление медиапотоков.</div></div></div><div id="b99" class="row head"><div class="col"><div class="txt en">4.1. Second Audio Stream Added</div></div><div class="col"><div class="txt ru">4.1. Добавлен второй аудиопоток</div></div></div><div id="b100" class="row"><div class="col"><div class="txt en">In this example, the first offer/answer exchange establishes a single audio stream with a single codec. The second offer/answer exchange adds a second audio stream for telephone events. The second stream is added by Bob&#x27;s media server (different connection address) to receive RFC 2833 telephone-events (DTMF digits, typically) from Alice. Alice accepts. Even though the second stream is unidirectional, Alice receives RTCP packets on port 49173 from the media server.</div></div><div class="col"><div class="txt ru">В этом примере первый обмен предложение/ответ устанавливает один аудиопоток с одним кодеком. Второй обмен предложение/ответ добавляет второй аудиопоток для телефонных событий. Второй поток добавляет медиасервер Боба (другой адрес соединения) для приёма телефонных событий RFC 2833 (обычно цифр DTMF) от Алисы. Алиса принимает. Хотя второй поток однонаправленный, Алиса получает пакеты RTCP на порт 49173 от медиасервера.</div></div></div><div id="b101" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b102" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0 97
+      a=rtpmap:0 PCMU/8000
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b103" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b104" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b105" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b106" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 48282 RTP/AVP 98
+      c=IN IP4 mediaserver.biloxi.example.com
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 48282 RTP/AVP 98
+      c=IN IP4 mediaserver.biloxi.example.com
+      a=rtpmap:98 telephone-event/8000
+      a=recvonly</div></div></div><div id="b107" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b108" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      c=IN IP4 host.atlanta.example.com
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=audio 49172 RTP/AVP 98
+      c=IN IP4 host.atlanta.example.com
+      a=rtpmap:98 telephone-event/8000
+      a=sendonly</div></div></div><div id="b109" class="row head"><div class="col"><div class="txt en">4.2. Audio, then Video Added</div></div><div class="col"><div class="txt ru">4.2. Сначала аудио, затем добавлено видео</div></div></div><div id="b110" class="row"><div class="col"><div class="txt en">An audio-only session is established in the initial exchange between Alice and Bob using PCMU codec. Alice adds a video stream that is accepted by Bob.</div></div><div class="col"><div class="txt ru">В начальном обмене между Алисой и Бобом устанавливается сессия только с аудио с использованием кодека PCMU. Алиса добавляет видеопоток, который принимает Боб.</div></div></div><div id="b111" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b112" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000</div></div></div><div id="b113" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b114" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000</div></div></div><div id="b115" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b116" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49172 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49172 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b117" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b118" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49168 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 0
+      a=rtpmap:0 PCMU/8000
+      m=video 49168 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b119" class="row head"><div class="col"><div class="txt en">4.3. Audio and Video, Then Video Deleted</div></div><div class="col"><div class="txt ru">4.3. Аудио и видео, затем видео удалено</div></div></div><div id="b120" class="row"><div class="col"><div class="txt en">Alice and Bob establish an audio and video session. In a second exchange, Bob deletes the video session, resulting in an audio-only session.</div></div><div class="col"><div class="txt ru">Алиса и Боб устанавливают сессию аудио и видео. Во втором обмене Боб удаляет видеосессию, в результате чего остаётся сессия только с аудио.</div></div></div><div id="b121" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b122" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 51372 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b123" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b124" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 49170 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 49170 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b125" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b126" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49174 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b127" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b128" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000
+      m=video 0 RTP/AVP 31
+      a=rtpmap:31 H261/90000</div></div></div><div id="b129" class="row head"><div class="col"><div class="txt en">5. Third Party Call Control (3pcc)</div></div><div class="col"><div class="txt ru">5. Управление вызовом третьей стороны (3pcc)</div></div></div><div id="b130" class="row"><div class="col"><div class="txt en">This section shows examples common in Third Party Call Control (3pcc) flows [5]. Call hold and resume flows are also common in 3pcc.</div></div><div class="col"><div class="txt ru">В этом разделе показаны примеры, типичные для схем управления вызовом третьей стороны (3pcc) [5]. Удержание и возобновление вызова также типичны для 3pcc.</div></div></div><div id="b131" class="row head"><div class="col"><div class="txt en">5.1. No Media, Then Audio Added</div></div><div class="col"><div class="txt ru">5.1. Без медиа, затем добавлено аудио</div></div></div><div id="b132" class="row"><div class="col"><div class="txt en">The first offer from Alice contains no media lines, so Bob accepts with no media lines. In the second exchange, Alice adds an audio stream that Bob accepts.</div></div><div class="col"><div class="txt ru">Первое предложение Алисы не содержит строк медиа, поэтому Боб принимает без строк медиа. Во втором обмене Алиса добавляет аудиопоток, который Боб принимает.</div></div></div><div id="b133" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b134" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0</div></div></div><div id="b135" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b136" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0</div></div></div><div id="b137" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b138" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b139" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b140" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b141" class="row head"><div class="col"><div class="txt en">5.2. Hold and Unhold 2</div></div><div class="col"><div class="txt ru">5.2. Удержание и снятие с удержания 2</div></div></div><div id="b142" class="row"><div class="col"><div class="txt en">The first offer from Alice contains the connection address 0.0.0.0 and a random port number, which means that Bob can not send media to Alice (the media stream is &quot;black holed&quot; or &quot;bh&quot;). Bob accepts with normal SDP. In the second exchange, Alice changes the connection address, Bob accepts, and a media session is established.</div></div><div class="col"><div class="txt ru">Первое предложение Алисы содержит адрес соединения 0.0.0.0 и случайный номер порта, что означает, что Боб не может отправлять медиа Алисе (медиапоток направлен в «чёрную дыру», black hole, или «bh»). Боб принимает с обычным SDP. Во втором обмене Алиса меняет адрес соединения, Боб принимает, и устанавливается медиасессия.</div></div></div><div id="b143" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b144" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 0.0.0.0
+      t=0 0
+      m=audio 23442 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 0.0.0.0
+      t=0 0
+      m=audio 23442 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b145" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b146" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b147" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b148" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844527 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b149" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b150" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b151" class="row head"><div class="col"><div class="txt en">5.3. Hold and Unhold 3</div></div><div class="col"><div class="txt ru">5.3. Удержание и снятие с удержания 3</div></div></div><div id="b152" class="row"><div class="col"><div class="txt en">The first offer from Alice contains an audio stream, but the answer from Bob contains the connection address 0.0.0.0 and a random port number, which means that Alice can not send media to Bob (the media stream is &quot;black holed&quot; or &quot;bh&quot;). In the second exchange, Bob changes the connection address, Alice accepts, and a media session is established.</div></div><div class="col"><div class="txt ru">Первое предложение Алисы содержит аудиопоток, но ответ Боба содержит адрес соединения 0.0.0.0 и случайный номер порта, что означает, что Алиса не может отправлять медиа Бобу (медиапоток направлен в «чёрную дыру», black hole, или «bh»). Во втором обмене Боб меняет адрес соединения, Алиса принимает, и устанавливается медиасессия.</div></div></div><div id="b153" class="row"><div class="col"><div class="pre">[Offer]</div></div><div class="col"><div class="pre">[Offer]</div></div></div><div id="b154" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b155" class="row"><div class="col"><div class="pre">[Answer]</div></div><div class="col"><div class="pre">[Answer]</div></div></div><div id="b156" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 0.0.0.0
+      t=0 0
+      m=audio 9322 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844564 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 0.0.0.0
+      t=0 0
+      m=audio 9322 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b157" class="row"><div class="col"><div class="pre">[Second-Offer]</div></div><div class="col"><div class="pre">[Second-Offer]</div></div></div><div id="b158" class="row"><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=bob 2808844564 2808844565 IN IP4 host.biloxi.example.com
+      s=
+      c=IN IP4 host.biloxi.example.com
+      t=0 0
+      m=audio 49172 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b159" class="row"><div class="col"><div class="pre">[Second-Answer]</div></div><div class="col"><div class="pre">[Second-Answer]</div></div></div><div id="b160" class="row"><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div><div class="col"><div class="pre">      v=0
+      o=alice 2890844526 2890844526 IN IP4 host.atlanta.example.com
+      s=
+      c=IN IP4 host.atlanta.example.com
+      t=0 0
+      m=audio 49170 RTP/AVP 97
+      a=rtpmap:97 iLBC/8000</div></div></div><div id="b161" class="row head"><div class="col"><div class="txt en">6. Security Considerations</div></div><div class="col"><div class="txt ru">6. Вопросы безопасности</div></div></div><div id="b162" class="row"><div class="col"><div class="txt en">SDP offer and answer messages can contain private information about addresses and sessions to be established between parties. If this information needs to be kept private, some security mechanism in the protocol used to carry the offers and answers must be used. For SIP, this means using TLS transport and/or S/MIME encryption of the SDP message body.</div></div><div class="col"><div class="txt ru">Сообщения предложения и ответа SDP могут содержать конфиденциальную информацию об адресах и сессиях, устанавливаемых между сторонами. Если эту информацию нужно сохранять конфиденциальной, должен использоваться какой-либо механизм безопасности в протоколе, применяемом для переноса предложений и ответов. Для SIP это означает использование транспорта TLS и/или шифрования тела сообщения SDP средствами S/MIME.</div></div></div><div id="b163" class="row"><div class="col"><div class="txt en">It is important that SDP offer and answer messages be properly authenticated and authorized before they are used to establish a media session. Examples of SIP mechanisms include SIP Digest, certs, and cryptographically-verified SIP identity.</div></div><div class="col"><div class="txt ru">Важно, чтобы сообщения предложения и ответа SDP были должным образом аутентифицированы и авторизованы, прежде чем они будут использованы для установления медиасессии. Примеры механизмов SIP включают SIP Digest, сертификаты и криптографически проверенную идентичность SIP.</div></div></div><div id="b164" class="row head"><div class="col"><div class="txt en">7. Informative References</div></div><div class="col"><div class="txt ru">7. Информативные ссылки</div></div></div><div id="b165" class="row"><div class="col"><div class="txt en">[1] Rosenberg, J. and H. Schulzrinne, &quot;An Offer/Answer Model with Session Description Protocol (SDP)&quot;, RFC 3264, June 2002.</div></div><div class="col"><div class="txt ru">[1] Rosenberg, J. and H. Schulzrinne, «An Offer/Answer Model with Session Description Protocol (SDP)», RFC 3264, июнь 2002.</div></div></div><div id="b166" class="row"><div class="col"><div class="txt en">[2] Handley, M. and V. Jacobson, &quot;SDP: Session Description Protocol&quot;, RFC 2327, April 1998.</div></div><div class="col"><div class="txt ru">[2] Handley, M. and V. Jacobson, «SDP: Session Description Protocol», RFC 2327, апрель 1998.</div></div></div><div id="b167" class="row"><div class="col"><div class="txt en">[3] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, &quot;SIP: Session Initiation Protocol&quot;, RFC 3261, June 2002.</div></div><div class="col"><div class="txt ru">[3] Rosenberg, J., Schulzrinne, H., Camarillo, G., Johnston, A., Peterson, J., Sparks, R., Handley, M., and E. Schooler, «SIP: Session Initiation Protocol», RFC 3261, июнь 2002.</div></div></div><div id="b168" class="row"><div class="col"><div class="txt en">[4] Schulzrinne, H. and S. Petrack, &quot;RTP Payload for DTMF Digits, Telephony Tones and Telephony Signals&quot;, RFC 2833, May 2000.</div></div><div class="col"><div class="txt ru">[4] Schulzrinne, H. and S. Petrack, «RTP Payload for DTMF Digits, Telephony Tones and Telephony Signals», RFC 2833, май 2000.</div></div></div><div id="b169" class="row"><div class="col"><div class="txt en">[5] Rosenberg, J., Peterson, J., Schulzrinne, H., and G. Camarillo, &quot;Best Current Practices for Third Party Call Control (3pcc) in the Session Initiation Protocol (SIP)&quot;, BCP 85, RFC 3725, April 2004.</div></div><div class="col"><div class="txt ru">[5] Rosenberg, J., Peterson, J., Schulzrinne, H., and G. Camarillo, «Best Current Practices for Third Party Call Control (3pcc) in the Session Initiation Protocol (SIP)», BCP 85, RFC 3725, апрель 2004.</div></div></div><div id="b170" class="row"><div class="col"><div class="txt en">[6] Duric, A. and S. Andersen, &quot;Real-time Transport Protocol (RTP) Payload Format for internet Low Bit Rate Codec (iLBC) Speech&quot;, RFC 3952, December 2004.</div></div><div class="col"><div class="txt ru">[6] Duric, A. and S. Andersen, «Real-time Transport Protocol (RTP) Payload Format for internet Low Bit Rate Codec (iLBC) Speech», RFC 3952, декабрь 2004.</div></div></div><div id="b171" class="row"><div class="col"><div class="txt en">Authors&#x27; Addresses</div></div><div class="col"><div class="txt ru">Адреса авторов</div></div></div><div id="b172" class="row"><div class="col"><div class="pre">   Alan Johnston
+   Tello Corporation
+   999 Baker Way, Suite 250
+   San Mateo, CA 94404</div></div><div class="col"><div class="pre">   Alan Johnston
+   Tello Corporation
+   999 Baker Way, Suite 250
+   San Mateo, CA 94404</div></div></div><div id="b173" class="row"><div class="col"><div class="txt en defitem">EMail: ajohnston@tello.com</div></div><div class="col"><div class="txt ru defitem">Эл. почта: ajohnston@tello.com</div></div></div><div id="b174" class="row"><div class="col"><div class="pre">   Robert J. Sparks
+   Estacado Systems</div></div><div class="col"><div class="pre">   Robert J. Sparks
+   Estacado Systems</div></div></div><div id="b175" class="row"><div class="col"><div class="txt en defitem">EMail: rjsparks@estacado.net Full Copyright Statement</div></div><div class="col"><div class="txt ru defitem">Эл. почта: rjsparks@estacado.net Полное заявление об авторских правах</div></div></div><div id="b176" class="row"><div class="col"><div class="txt en">Copyright (C) The Internet Society (2005).</div></div><div class="col"><div class="txt ru">Copyright (C) The Internet Society (2005).</div></div></div><div id="b177" class="row"><div class="col"><div class="txt en">This document is subject to the rights, licenses and restrictions contained in BCP 78, and except as set forth therein, the authors retain all their rights.</div></div><div class="col"><div class="txt ru">Настоящий документ подпадает под права, лицензии и ограничения, содержащиеся в BCP 78, и, за исключением изложенного в нём, авторы сохраняют все свои права.</div></div></div><div id="b178" class="row"><div class="col"><div class="txt en">This document and the information contained herein are provided on an &quot;AS IS&quot; basis and THE CONTRIBUTOR, THE ORGANIZATION HE/SHE REPRESENTS OR IS SPONSORED BY (IF ANY), THE INTERNET SOCIETY AND THE INTERNET ENGINEERING TASK FORCE DISCLAIM ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTY THAT THE USE OF THE INFORMATION HEREIN WILL NOT INFRINGE ANY RIGHTS OR ANY IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE.</div></div><div class="col"><div class="txt ru">Настоящий документ и содержащаяся в нём информация предоставляются на условиях «КАК ЕСТЬ», и УЧАСТНИК, ОРГАНИЗАЦИЯ, КОТОРУЮ ОН/ОНА ПРЕДСТАВЛЯЕТ ИЛИ КОТОРАЯ ЕГО/ЕЁ СПОНСИРУЕТ (ЕСЛИ ТАКАЯ ЕСТЬ), INTERNET SOCIETY И INTERNET ENGINEERING TASK FORCE ОТКАЗЫВАЮТСЯ ОТ ЛЮБЫХ ГАРАНТИЙ, ЯВНЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НЕ ОГРАНИЧИВАЯСЬ, ЛЮБУЮ ГАРАНТИЮ ТОГО, ЧТО ИСПОЛЬЗОВАНИЕ СОДЕРЖАЩЕЙСЯ ЗДЕСЬ ИНФОРМАЦИИ НЕ НАРУШИТ КАКИХ-ЛИБО ПРАВ, А ТАКЖЕ ЛЮБЫЕ ПОДРАЗУМЕВАЕМЫЕ ГАРАНТИИ ТОВАРНОЙ ПРИГОДНОСТИ ИЛИ ПРИГОДНОСТИ ДЛЯ КОНКРЕТНОЙ ЦЕЛИ.</div></div></div><div id="b179" class="row"><div class="col"><div class="txt en">Intellectual Property</div></div><div class="col"><div class="txt ru">Интеллектуальная собственность</div></div></div><div id="b180" class="row"><div class="col"><div class="txt en">The IETF takes no position regarding the validity or scope of any Intellectual Property Rights or other rights that might be claimed to pertain to the implementation or use of the technology described in this document or the extent to which any license under such rights might or might not be available; nor does it represent that it has made any independent effort to identify any such rights. Information on the procedures with respect to rights in RFC documents can be found in BCP 78 and BCP 79.</div></div><div class="col"><div class="txt ru">IETF не занимает никакой позиции относительно действительности или объёма каких-либо прав интеллектуальной собственности или иных прав, которые могут быть заявлены как относящиеся к реализации или использованию технологии, описанной в настоящем документе, или относительно того, в какой степени лицензия на такие права может быть или не быть доступна; IETF также не заявляет, что предприняла какие-либо независимые усилия по выявлению таких прав. Информацию о процедурах в отношении прав в документах RFC можно найти в BCP 78 и BCP 79.</div></div></div><div id="b181" class="row"><div class="col"><div class="txt en">Copies of IPR disclosures made to the IETF Secretariat and any assurances of licenses to be made available, or the result of an attempt made to obtain a general license or permission for the use of such proprietary rights by implementers or users of this specification can be obtained from the IETF on-line IPR repository at http://www.ietf.org/ipr.</div></div><div class="col"><div class="txt ru">Копии раскрытий интеллектуальной собственности, сделанных Секретариату IETF, и любые заверения о предоставлении лицензий или результат попытки получить общую лицензию или разрешение на использование таких проприетарных прав реализаторами или пользователями настоящей спецификации можно получить от IETF в оперативном репозитории интеллектуальной собственности по адресу http://www.ietf.org/ipr.</div></div></div><div id="b182" class="row"><div class="col"><div class="txt en">The IETF invites any interested party to bring to its attention any copyrights, patents or patent applications, or other proprietary rights that may cover technology that may be required to implement this standard. Please address the information to the IETF at ietf- ipr@ietf.org.</div></div><div class="col"><div class="txt ru">IETF приглашает любую заинтересованную сторону сообщить ей о любых авторских правах, патентах или патентных заявках, или иных проприетарных правах, которые могут охватывать технологию, необходимую для реализации этого стандарта. Пожалуйста, направляйте информацию в IETF по адресу ietf-ipr@ietf.org.</div></div></div><div id="b183" class="row"><div class="col"><div class="txt en">Acknowledgement</div></div><div class="col"><div class="txt ru">Благодарность</div></div></div><div id="b184" class="row"><div class="col"><div class="txt en">Funding for the RFC Editor function is currently provided by the Internet Society.</div></div><div class="col"><div class="txt ru">Финансирование функции редактора RFC в настоящее время обеспечивается Internet Society.</div></div></div></div>
+<div id="orig-panel" class="orig-panel" hidden aria-label="Оригинал RFC">
+  <div class="orig-head" id="orig-head">
+    <span class="orig-title">Оригинал rfc4317.txt</span>
+    <span class="orig-tools">
+      <button type="button" class="orig-btn orig-auto" id="orig-auto" data-auto="on" aria-pressed="true" title="Автоскролл: страница и окно оригинала прокручиваются вместе">Автоскролл: ВКЛ</button>
+      <button type="button" class="orig-btn" id="orig-close" title="Закрыть панель">Закрыть</button>
+    </span>
+  </div>
+  <div class="orig-body" id="orig-body">
+    <pre class="orig-pre" id="orig-pre">Загрузка оригинала…</pre>
+    <div class="orig-msg" id="orig-msg" hidden></div>
+  </div>
+</div>
+<script>window.RFC_NUM=4317;window.ORIG_TXT="txt/rfc4317.txt";window.BLOCK_LINES=[[0,6],[1,13],[3,18],[5,24],[7,28],[9,120],[10,126],[11,132],[12,137],[14,141],[16,148],[18,176],[20,188],[21,197],[22,201],[24,206],[26,232],[28,245],[30,257],[32,269],[33,273],[35,288],[37,303],[39,315],[41,344],[43,358],[45,371],[47,378],[49,400],[51,412],[53,424],[55,436],[57,456],[59,469],[61,482],[63,490],[65,513],[67,525],[69,538],[71,551],[73,568],[75,583],[76,622],[78,626],[80,635],[82,646],[84,657],[86,681],[87,689],[88,691],[90,701],[92,715],[94,736],[96,750],[97,790],[98,792],[99,794],[100,796],[102,807],[104,818],[106,849],[108,863],[109,875],[110,877],[112,883],[114,905],[116,915],[118,927],[119,937],[120,939],[122,960],[124,972],[126,984],[128,996],[129,1014],[130,1016],[131,1019],[132,1021],[134,1027],[136,1035],[138,1043],[140,1053],[142,1072],[144,1080],[146,1090],[148,1100],[150,1110],[152,1128],[154,1137],[156,1147],[158,1157],[160,1167],[161,1182],[162,1184],[163,1191],[164,1196],[165,1198],[166,1201],[167,1204],[168,1208],[169,1211],[170,1216],[172,1240],[173,1245],[174,1248],[175,1251],[176,1296],[177,1298],[178,1302],[180,1312],[181,1321],[182,1328],[184,1336]];</script>
+<script>
+(function () {
+  // страница всегда в двоичном виде (EN слева, RU справа);
+  // при переходе из поиска (?b=N#bN) — подкрутить к блоку и подсветить
+  var m = location.hash.match(/^#b(?:\d+)$/);
+  if (!m) return;
+  var el = document.getElementById('b' + m[1]);
+  if (!el) return;
+  el.classList.add('flash');
+  setTimeout(function () { el.classList.remove('flash'); }, 4000);
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var panel = document.getElementById('orig-panel');
+  var toggleBtn = document.getElementById('toggle-orig');
+  var closeBtn = document.getElementById('orig-close');
+  var head = document.getElementById('orig-head');
+  var autoBtn = document.getElementById('orig-auto');
+  var body = document.getElementById('orig-body');
+  var pre = document.getElementById('orig-pre');
+  var msg = document.getElementById('orig-msg');
+  if (!panel || !toggleBtn || !body || !pre) return;
+
+  var RFC = window.RFC_NUM;
+  var SRC = window.ORIG_TXT || ('txt/rfc' + RFC + '.txt');
+  var KEY = 'rfcbook.origPanel.' + RFC;
+  var LH = 16;             // line-height .orig-pre в px, уточняется после загрузки
+  var PAUSE_MS = 2500;     // ручной скролл панели: столько страница её не трогает
+
+  var auto = true;         // автоскролл: страница и окно едут вместе (по блокам)
+  var open = false;
+  var loaded = false;
+  var loading = false;
+  var pausePanelUntil = 0; // до этого момента страница панель не двигает
+  var lastPanelSet = -1;   // последнее наше значение scrollTop панели
+  var lastPanelSetAt = 0;
+  var lastPageSet = -1;    // последнее наше значение scrollY страницы
+  var lastPageSetAt = 0;
+  var syncTimer = 0;
+  var headH = 0;
+  var drag = null;
+  var saveTimer = 0;
+  var resizeTimer = 0;
+
+  var rows = [], rowTops = [];             // блок -> верх строки
+  var colTops = [], colHeights = [];       // блок -> верх и высота EN-колонки
+  var blIndex = [], blLine = [];           // индекс блока -> строка исходника
+
+  function now() {
+    return (window.performance && window.performance.now) ? window.performance.now() : Date.now();
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function pageEl() { return document.scrollingElement || document.documentElement; }
+  function maxScroll(el) { return Math.max(0, el.scrollHeight - el.clientHeight); }
+  /* ---------- запоминание размера, позиции и автоскролла ---------- */
+
+  function loadPrefs() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      return (p && typeof p === 'object') ? p : null;
+    } catch (e) { return null; }
+  }
+  function savePrefs() {
+    try {
+      var r = panel.getBoundingClientRect();
+      if (!r.width || !r.height) return;      // панель закрыта — не запоминаем
+      window.localStorage.setItem(KEY, JSON.stringify({
+        left: Math.round(r.left), top: Math.round(r.top),
+        width: Math.round(r.width), height: Math.round(r.height),
+        auto: auto
+      }));
+    } catch (e) { /* localStorage может быть запрещён — работаем без него */ }
+  }
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(savePrefs, 300);
+  }
+  function applyPrefs(p) {
+    if (!p) return;
+    var w = parseInt(p.width, 10), h = parseInt(p.height, 10);
+    var l = parseInt(p.left, 10), t = parseInt(p.top, 10);
+    if (w > 160 && h > 100) {
+      panel.style.width = w + 'px';
+      panel.style.height = h + 'px';
+    }
+    if (isFinite(l) && isFinite(t)) {
+      panel.style.left = l + 'px';
+      panel.style.top = t + 'px';
+    }
+    if (typeof p.auto === 'boolean') {
+      auto = p.auto;
+    } else if (typeof p.mode === 'string') {
+      auto = p.mode !== 'off';              // старый формат: важен только ВКЛ/ВЫКЛ
+    }
+  }
+  function ensureVisible() {
+    if (panel.hidden) return;
+    var r = panel.getBoundingClientRect();
+    var x = Math.min(Math.max(r.left, 0), Math.max(0, window.innerWidth - 120));
+    var y = Math.min(Math.max(r.top, 0), Math.max(0, window.innerHeight - 48));
+    if (Math.round(x) !== Math.round(r.left)) panel.style.left = Math.round(x) + 'px';
+    if (Math.round(y) !== Math.round(r.top)) panel.style.top = Math.round(y) + 'px';
+  }
+
+  /* ---------- перетаскивание за заголовок ---------- */
+
+  function setPos(x, y) {
+    var minX = Math.min(0, 120 - panel.offsetWidth);
+    x = Math.min(Math.max(x, minX), Math.max(0, window.innerWidth - 120));
+    y = Math.min(Math.max(y, 0), Math.max(0, window.innerHeight - 48));
+    panel.style.left = Math.round(x) + 'px';
+    panel.style.top = Math.round(y) + 'px';
+  }
+  if (head) {
+    head.addEventListener('pointerdown', function (e) {
+      if (e.target && e.target.closest && e.target.closest('button')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var r = panel.getBoundingClientRect();
+      drag = { id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top };
+      if (head.setPointerCapture) {
+        try { head.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      e.preventDefault();
+    });
+    head.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      setPos(e.clientX - drag.dx, e.clientY - drag.dy);
+    });
+    var stopDrag = function (e) {
+      if (!drag || (e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+      drag = null;
+      if (head.releasePointerCapture) {
+        try { head.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      savePrefs();
+    };
+    head.addEventListener('pointerup', stopDrag);
+    head.addEventListener('pointercancel', stopDrag);
+  }
+  if (window.ResizeObserver) {
+    try {
+      new window.ResizeObserver(function () { if (open) saveSoon(); }).observe(panel);
+    } catch (e) {}
+  }
+
+  /* ---------- загрузка сырого текста ---------- */
+
+  function loadText() {
+    if (loading) return;
+    loading = true;
+    pre.hidden = false;
+    msg.hidden = true;
+    pre.textContent = 'Загрузка ' + SRC + ' …';
+    if (!window.fetch) {
+      loading = false;
+      showError({ message: 'браузер не поддерживает fetch' });
+      return;
+    }
+    fetch(SRC, { cache: 'no-store' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function (txt) {
+      loading = false;
+      applyText(String(txt).replace(/\r\n?/g, '\n'));
+    }).catch(function (err) {
+      loading = false;
+      showError(err);
+    });
+  }
+  function applyText(txt) {
+    pre.textContent = txt;
+    pre.hidden = false;
+    msg.hidden = true;
+    loaded = true;
+    var lh = parseFloat(window.getComputedStyle(pre).lineHeight);
+    if (isFinite(lh) && lh > 4) LH = lh;
+    positionFromPage();
+  }
+  function showError(err) {
+    pre.hidden = true;
+    msg.hidden = false;
+    msg.innerHTML =
+      'Не удалось прочитать <code>' + esc(SRC) + '</code>.<br>' +
+      'Если страница открыта как <code>file://</code>, браузер запрещает fetch локальных файлов. ' +
+      'Запустите в каталоге <code>html</code> сервер: <code>python -m http.server 8000</code> ' +
+      'и откройте <code>http://localhost:8000/rfc' + RFC + '.html</code>.<br>' +
+      '<a href="' + esc(SRC) + '" target="_blank" rel="noopener">Открыть txt напрямую ↗</a><br>' +
+      '<span class="orig-err">' + esc(err && err.message ? err.message : err) + '</span>';
+  }
+
+  /* ---------- автоскролл ---------- */
+
+  function paintAuto() {
+    if (autoBtn) {
+      autoBtn.textContent = 'Автоскролл: ' + (auto ? 'ВКЛ' : 'ВЫКЛ');
+      autoBtn.setAttribute('data-auto', auto ? 'on' : 'off');
+      autoBtn.setAttribute('aria-pressed', auto ? 'true' : 'false');
+    }
+  }
+  function setAuto(v, silent) {
+    auto = !!v;
+    if (auto) pausePanelUntil = 0;   // включили — синхронизируемся сразу
+    paintAuto();
+    if (!silent) savePrefs();
+    if (auto && open && loaded) positionFromPage();
+  }
+  if (autoBtn) {
+    autoBtn.addEventListener('click', function () { setAuto(!auto); });
+  }
+
+  /* ---------- карта «блок -> строка исходника» ---------- */
+
+  (function () {
+    var data = window.BLOCK_LINES || [];
+    var pairs = [];
+    for (var i = 0; i < data.length; i++) {
+      var pair = data[i];
+      if (!pair || pair.length < 2) continue;
+      var bi = parseInt(pair[0], 10), ln = parseInt(pair[1], 10);
+      if (!isFinite(bi) || !isFinite(ln) || bi < 0 || ln < 0) continue;
+      pairs.push([bi, ln]);
+    }
+    pairs.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < pairs.length; k++) {
+      blIndex.push(pairs[k][0]);
+      blLine.push(pairs[k][1]);
+    }
+  })();
+
+  function collectRows() {
+    var list = document.querySelectorAll('.row[id^="b"]');
+    rows = [];
+    rowTops = [];
+    colTops = [];
+    colHeights = [];
+    var top = window.pageYOffset || pageEl().scrollTop || 0;
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i];
+      var n = parseInt(String(el.id || '').slice(1), 10);
+      if (!isFinite(n)) continue;
+      // первая колонка — EN-оригинал: по её высоте считаем долю внутри блока
+      var col = (el.children && el.children[0]) ? el.children[0] : el;
+      var cr = col.getBoundingClientRect();
+      var rr = el.getBoundingClientRect();
+      rows.push(n);
+      rowTops.push(rr.top + top);
+      colTops.push(cr.top + top);
+      colHeights.push(Math.max(1, cr.height));
+    }
+    var hd = document.querySelector('header.topbar') || document.querySelector('header');
+    headH = hd ? hd.offsetHeight : 0;
+  }
+
+  // последний блок, начинающийся не ниже top (видимый сверху)
+  function blockAt(top) {
+    if (!rowTops.length) return -1;
+    var lo = 0, hi = rowTops.length - 1, k = 0;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rowTops[mid] <= top) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    return k;
+  }
+  // строка исходника для блока: между размеченными блоками — линейно
+  function lineForBlock(bi) {
+    if (!blIndex.length) return -1;
+    var lo = 0, hi = blIndex.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blIndex[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return -1;
+    if (k + 1 < blIndex.length && blIndex[k + 1] > bi) {
+      var di = blIndex[k + 1] - blIndex[k];
+      var dl = blLine[k + 1] - blLine[k];
+      if (di > 0 && dl > 0) {
+        return Math.round(blLine[k] + dl * ((bi - blIndex[k]) / di));
+      }
+    }
+    return blLine[k];
+  }
+
+  // строка исходника для точки внутри блока: frac — доля высоты EN-колонки
+  function lineForPosition(k, frac) {
+    if (k < 0 || k >= rows.length) return -1;
+    if (frac < 0) frac = 0;
+    if (frac > 1) frac = 1;
+    var l1 = lineForBlock(rows[k]);
+    if (l1 < 0) return -1;
+    var l2 = (k + 1 < rows.length) ? lineForBlock(rows[k + 1]) : -1;
+    if (l2 > l1) return l1 + (l2 - l1) * frac;
+    return l1;
+  }
+
+  // блок -> absolute offsetTop его EN-колонки
+  function colTopForBlock(bi) {
+    if (!colTops.length) collectRows();
+    if (!colTops.length) return -1;
+    if (bi <= rows[0]) return colTops[0];
+    var lo = 0, hi = rows.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (rows[mid] <= bi) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops[0];
+    if (k + 1 < rows.length && rows[k + 1] <= bi) return colTops[k + 1];
+    return colTops[k];
+  }
+
+  // обратная карта: строка исходника -> absolute Y страницы
+  function pagePositionForLine(line) {
+    if (!blIndex.length) return -1;
+    if (!colTops.length) collectRows();
+    var lo = 0, hi = blLine.length - 1, k = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (blLine[mid] <= line) { k = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (k < 0) return colTops.length ? colTops[0] : -1;
+    var pos1 = colTopForBlock(blIndex[k]);
+    if (pos1 < 0) return -1;
+    var k2 = k + 1;
+    while (k2 < blLine.length && blLine[k2] <= blLine[k]) k2++;   // дубли строк
+    if (k2 < blLine.length) {
+      var dl = blLine[k2] - blLine[k];
+      var pos2 = colTopForBlock(blIndex[k2]);
+      if (dl > 0 && pos2 > pos1) {
+        return pos1 + (pos2 - pos1) * Math.min(1, (line - blLine[k]) / dl);
+      }
+    }
+    return pos1;
+  }
+
+  /* ---------- синхронизация прокрутки оба направления ---------- */
+
+  function pageY() { return window.pageYOffset || pageEl().scrollTop || 0; }
+
+  function scrollPanelTo(top) {
+    var m = maxScroll(body);
+    if (m <= 0) return;
+    top = Math.min(Math.max(top, 0), m);
+    if (Math.abs(body.scrollTop - top) < 1) return;
+    body.scrollTop = top;
+    lastPanelSet = body.scrollTop;
+    lastPanelSetAt = now();
+  }
+
+  function scrollPageTo(y) {
+    var m = maxScroll(pageEl());
+    y = Math.min(Math.max(Math.round(y), 0), m);
+    if (Math.abs(pageY() - y) < 1) return;
+    lastPageSet = y;
+    lastPageSetAt = now();
+    window.scrollTo(0, y);
+  }
+
+  // страница -> панель
+  function positionFromPage() {
+    if (!open || !loaded || !auto) return;
+    if (now() < pausePanelUntil) return;   // только что крутили саму панель
+    var top = pageY() + headH;
+    var k = blockAt(top);
+    if (k < 0) return;
+    var line = lineForPosition(k, (top - colTops[k]) / colHeights[k]);
+    if (line < 0) return;
+    scrollPanelTo((line - 1) * LH);        // строка на экране — первой в окне
+  }
+
+  // панель -> страница
+  function positionFromPanel() {
+    if (!open || !loaded || !auto) return;
+    var line = body.scrollTop / LH + 1;    // какая строка исходника наверху окна
+    var pos = pagePositionForLine(line);
+    if (pos < 0) return;
+    scrollPageTo(pos - headH);
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!open || !loaded || !auto) return;
+    // это наш программный скролл страницы (его вызвала панель) — не отвечаем
+    if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1
+        && now() - lastPageSetAt < 1500) return;
+    if (syncTimer) return;                 // событий много — 80 мс достаточно
+    positionFromPage();
+    syncTimer = setTimeout(function () {
+      syncTimer = 0;
+      if (lastPageSet >= 0 && Math.abs(pageY() - lastPageSet) < 1) return;
+      positionFromPage();                  // догоняем позицию после серии событий
+    }, 80);
+  }, { passive: true });
+
+  // ручная прокрутка панели: 2.5 с страница её не переставляет (не «отскакивает»),
+  // но сама панель продолжает вести страницу
+  body.addEventListener('scroll', function () {
+    if (!open) return;
+    // это мы двигали панель вслед за страницей — не считаем за ручной скролл
+    if (lastPanelSet >= 0 && Math.abs(body.scrollTop - lastPanelSet) < 1
+        && now() - lastPanelSetAt < 1500) return;
+    if (!auto || !loaded) return;
+    pausePanelUntil = now() + PAUSE_MS;
+    positionFromPanel();
+  }, { passive: true });
+
+  /* ---------- открытие и закрытие ---------- */
+
+  function setOpen(v) {
+    var next = !!v;
+    if (!next && open) savePrefs();      // геометрию снимаем, пока панель видна
+    open = next;
+    panel.hidden = !open;
+    toggleBtn.textContent = open ? 'Закрыть оригинал' : 'Показать оригинал';
+    toggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+    if (!open) return;
+    pausePanelUntil = 0;                 // открыли — сразу подстраиваемся под страницу
+    ensureVisible();
+    if (!loaded && !loading) loadText();
+    if (loaded) positionFromPage();
+    saveSoon();
+  }
+
+  toggleBtn.addEventListener('click', function () { setOpen(!open); });
+  if (closeBtn) {
+    closeBtn.addEventListener('click', function () {
+      setOpen(false);
+      toggleBtn.focus();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open) setOpen(false);
+  });
+
+  function onResize() {
+    collectRows();
+    ensureVisible();
+    if (open) saveSoon();
+  }
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(onResize, 150);
+  });
+  window.addEventListener('load', collectRows);
+  setTimeout(collectRows, 600);          // шрифты догрузились — пересчёт
+
+  var saved = loadPrefs();
+  if (saved) applyPrefs(saved);
+  paintAuto();
+  collectRows();
+})();
+</script>
+</body></html>
